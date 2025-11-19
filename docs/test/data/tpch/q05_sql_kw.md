@@ -1,0 +1,398 @@
+# Keywords Index: q05.sql
+
+**Source:** `test/data/tpch/q05.sql`
+**Total Keywords:** 35
+
+---
+
+
+## A
+
+### `AMERICA`
+
+```
+    and n_regionkey = r_regionkey
+    and r_name = 'AMERICA'
+    and o_orderdate >= date '1994-01-01'
+```
+
+[↑ Back to docs](q05_sql_docs.md)
+
+### `and`
+
+```
+    c_custkey = o_custkey
+    and l_orderkey = o_orderkey
+    and l_suppkey = s_suppkey
+```
+
+[↑ Back to docs](q05_sql_docs.md)
+
+
+## C
+
+### `c_custkey`
+
+```
+where
+    c_custkey = o_custkey
+    and l_orderkey = o_orderkey
+```
+
+[↑ Back to docs](q05_sql_docs.md)
+
+### `c_nationkey`
+
+```
+    and l_suppkey = s_suppkey
+    and c_nationkey = s_nationkey
+    and s_nationkey = n_nationkey
+```
+
+[↑ Back to docs](q05_sql_docs.md)
+
+### `customer`
+
+```
+from
+    customer,
+    orders,
+```
+
+[↑ Back to docs](q05_sql_docs.md)
+
+
+## D
+
+### `date`
+
+```
+    and r_name = 'AMERICA'
+    and o_orderdate >= date '1994-01-01'
+    and o_orderdate < date '1994-01-01' + interval 1 year
+```
+
+[↑ Back to docs](q05_sql_docs.md)
+
+### `desc`
+
+```
+order by
+    revenue desc
+;
+```
+
+[↑ Back to docs](q05_sql_docs.md)
+
+
+## F
+
+### `from`
+
+```
+    sum(l_extendedprice * (1 - l_discount)) as revenue
+from
+    customer,
+```
+
+[↑ Back to docs](q05_sql_docs.md)
+
+
+## G
+
+### `group`
+
+```
+    and o_orderdate < date '1994-01-01' + interval 1 year
+group by
+    n_name
+```
+
+[↑ Back to docs](q05_sql_docs.md)
+
+
+## I
+
+### `interval`
+
+```
+    and o_orderdate >= date '1994-01-01'
+    and o_orderdate < date '1994-01-01' + interval 1 year
+group by
+```
+
+[↑ Back to docs](q05_sql_docs.md)
+
+
+## L
+
+### `l_discount`
+
+```
+    n_name,
+    sum(l_extendedprice * (1 - l_discount)) as revenue
+from
+```
+
+[↑ Back to docs](q05_sql_docs.md)
+
+### `l_extendedprice`
+
+```
+    n_name,
+    sum(l_extendedprice * (1 - l_discount)) as revenue
+from
+```
+
+[↑ Back to docs](q05_sql_docs.md)
+
+### `l_orderkey`
+
+```
+    c_custkey = o_custkey
+    and l_orderkey = o_orderkey
+    and l_suppkey = s_suppkey
+```
+
+[↑ Back to docs](q05_sql_docs.md)
+
+### `l_suppkey`
+
+```
+    and l_orderkey = o_orderkey
+    and l_suppkey = s_suppkey
+    and c_nationkey = s_nationkey
+```
+
+[↑ Back to docs](q05_sql_docs.md)
+
+### `lineitem`
+
+```
+    orders,
+    lineitem,
+    supplier,
+```
+
+[↑ Back to docs](q05_sql_docs.md)
+
+
+## N
+
+### `n_name`
+
+```
+select
+    n_name,
+    sum(l_extendedprice * (1 - l_discount)) as revenue
+```
+
+[↑ Back to docs](q05_sql_docs.md)
+
+### `n_nationkey`
+
+```
+    and c_nationkey = s_nationkey
+    and s_nationkey = n_nationkey
+    and n_regionkey = r_regionkey
+```
+
+[↑ Back to docs](q05_sql_docs.md)
+
+### `n_regionkey`
+
+```
+    and s_nationkey = n_nationkey
+    and n_regionkey = r_regionkey
+    and r_name = 'AMERICA'
+```
+
+[↑ Back to docs](q05_sql_docs.md)
+
+### `nation`
+
+```
+    supplier,
+    nation,
+    region
+```
+
+[↑ Back to docs](q05_sql_docs.md)
+
+
+## O
+
+### `o_custkey`
+
+```
+where
+    c_custkey = o_custkey
+    and l_orderkey = o_orderkey
+```
+
+[↑ Back to docs](q05_sql_docs.md)
+
+### `o_orderdate`
+
+```
+    and r_name = 'AMERICA'
+    and o_orderdate >= date '1994-01-01'
+    and o_orderdate < date '1994-01-01' + interval 1 year
+```
+
+[↑ Back to docs](q05_sql_docs.md)
+
+### `o_orderkey`
+
+```
+    c_custkey = o_custkey
+    and l_orderkey = o_orderkey
+    and l_suppkey = s_suppkey
+```
+
+[↑ Back to docs](q05_sql_docs.md)
+
+### `order`
+
+```
+    customer,
+    orders,
+    lineitem,
+```
+
+[↑ Back to docs](q05_sql_docs.md)
+
+### `orders`
+
+```
+    customer,
+    orders,
+    lineitem,
+```
+
+[↑ Back to docs](q05_sql_docs.md)
+
+
+## R
+
+### `r_name`
+
+```
+    and n_regionkey = r_regionkey
+    and r_name = 'AMERICA'
+    and o_orderdate >= date '1994-01-01'
+```
+
+[↑ Back to docs](q05_sql_docs.md)
+
+### `r_regionkey`
+
+```
+    and s_nationkey = n_nationkey
+    and n_regionkey = r_regionkey
+    and r_name = 'AMERICA'
+```
+
+[↑ Back to docs](q05_sql_docs.md)
+
+### `region`
+
+```
+    nation,
+    region
+where
+```
+
+[↑ Back to docs](q05_sql_docs.md)
+
+### `revenue`
+
+```
+    n_name,
+    sum(l_extendedprice * (1 - l_discount)) as revenue
+from
+```
+
+[↑ Back to docs](q05_sql_docs.md)
+
+
+## S
+
+### `s_nationkey`
+
+```
+    and l_suppkey = s_suppkey
+    and c_nationkey = s_nationkey
+    and s_nationkey = n_nationkey
+```
+
+[↑ Back to docs](q05_sql_docs.md)
+
+### `s_suppkey`
+
+```
+    and l_orderkey = o_orderkey
+    and l_suppkey = s_suppkey
+    and c_nationkey = s_nationkey
+```
+
+[↑ Back to docs](q05_sql_docs.md)
+
+### `select`
+
+```
+select
+    n_name,
+```
+
+[↑ Back to docs](q05_sql_docs.md)
+
+### `sum`
+
+```
+    n_name,
+    sum(l_extendedprice * (1 - l_discount)) as revenue
+from
+```
+
+[↑ Back to docs](q05_sql_docs.md)
+
+### `supplier`
+
+```
+    lineitem,
+    supplier,
+    nation,
+```
+
+[↑ Back to docs](q05_sql_docs.md)
+
+
+## W
+
+### `where`
+
+```
+    region
+where
+    c_custkey = o_custkey
+```
+
+[↑ Back to docs](q05_sql_docs.md)
+
+
+## Y
+
+### `year`
+
+```
+    and o_orderdate >= date '1994-01-01'
+    and o_orderdate < date '1994-01-01' + interval 1 year
+group by
+```
+
+[↑ Back to docs](q05_sql_docs.md)
+
+
+---
+*Generated by Repo Book Generator v1.0.0*

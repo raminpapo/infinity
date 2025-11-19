@@ -1,0 +1,368 @@
+# Keywords Index: test_bmp_restore_empty.slt
+
+**Source:** `test/sql/snapshot/test_bmp_restore_empty.slt`
+**Total Keywords:** 32
+
+---
+
+
+## A
+
+### `again`
+
+```
+
+#drop and restore again
+statement ok
+```
+
+[↑ Back to docs](test_bmp_restore_empty_slt_docs.md)
+
+### `and`
+
+```
+
+#drop and restore again
+statement ok
+```
+
+[↑ Back to docs](test_bmp_restore_empty_slt_docs.md)
+
+
+## B
+
+### `Bmp`
+
+```
+statement ok
+CREATE INDEX idx1 ON sqllogic_test_bmp (col2) USING Bmp WITH (block_size = 16);
+
+```
+
+[↑ Back to docs](test_bmp_restore_empty_slt_docs.md)
+
+### `block_size`
+
+```
+statement ok
+CREATE INDEX idx1 ON sqllogic_test_bmp (col2) USING Bmp WITH (block_size = 16);
+
+```
+
+[↑ Back to docs](test_bmp_restore_empty_slt_docs.md)
+
+
+## C
+
+### `CHECKPOINT_INTERVAL`
+
+```
+statement ok
+SET CONFIG CHECKPOINT_INTERVAL 0;
+
+```
+
+[↑ Back to docs](test_bmp_restore_empty_slt_docs.md)
+
+### `CONFIG`
+
+```
+statement ok
+SET CONFIG CHECKPOINT_INTERVAL 0;
+
+```
+
+[↑ Back to docs](test_bmp_restore_empty_slt_docs.md)
+
+### `CREATE`
+
+```
+statement ok
+CREATE TABLE sqllogic_test_bmp (col1 INT, col2 SPARSE(FLOAT,30000));
+
+```
+
+[↑ Back to docs](test_bmp_restore_empty_slt_docs.md)
+
+### `col1`
+
+```
+statement ok
+CREATE TABLE sqllogic_test_bmp (col1 INT, col2 SPARSE(FLOAT,30000));
+
+```
+
+[↑ Back to docs](test_bmp_restore_empty_slt_docs.md)
+
+### `col2`
+
+```
+statement ok
+CREATE TABLE sqllogic_test_bmp (col1 INT, col2 SPARSE(FLOAT,30000));
+
+```
+
+[↑ Back to docs](test_bmp_restore_empty_slt_docs.md)
+
+
+## D
+
+### `DROP`
+
+```
+statement ok
+DROP TABLE IF EXISTS sqllogic_test_bmp;
+
+```
+
+[↑ Back to docs](test_bmp_restore_empty_slt_docs.md)
+
+### `drop`
+
+```
+
+#drop and restore again
+statement ok
+```
+
+[↑ Back to docs](test_bmp_restore_empty_slt_docs.md)
+
+
+## E
+
+### `EXISTS`
+
+```
+statement ok
+DROP TABLE IF EXISTS sqllogic_test_bmp;
+
+```
+
+[↑ Back to docs](test_bmp_restore_empty_slt_docs.md)
+
+### `error`
+
+```
+
+statement error
+DROP SNAPSHOT sqllogic_test_bmp_backup;
+```
+
+[↑ Back to docs](test_bmp_restore_empty_slt_docs.md)
+
+
+## F
+
+### `FLOAT`
+
+```
+statement ok
+CREATE TABLE sqllogic_test_bmp (col1 INT, col2 SPARSE(FLOAT,30000));
+
+```
+
+[↑ Back to docs](test_bmp_restore_empty_slt_docs.md)
+
+### `FROM`
+
+```
+statement ok
+SELECT * FROM sqllogic_test_bmp LIMIT 1;
+
+```
+
+[↑ Back to docs](test_bmp_restore_empty_slt_docs.md)
+
+
+## I
+
+### `INDEX`
+
+```
+statement ok
+CREATE INDEX idx1 ON sqllogic_test_bmp (col2) USING Bmp WITH (block_size = 16);
+
+```
+
+[↑ Back to docs](test_bmp_restore_empty_slt_docs.md)
+
+### `INT`
+
+```
+statement ok
+SET CONFIG CHECKPOINT_INTERVAL 0;
+
+```
+
+[↑ Back to docs](test_bmp_restore_empty_slt_docs.md)
+
+### `idx1`
+
+```
+statement ok
+CREATE INDEX idx1 ON sqllogic_test_bmp (col2) USING Bmp WITH (block_size = 16);
+
+```
+
+[↑ Back to docs](test_bmp_restore_empty_slt_docs.md)
+
+
+## L
+
+### `LIMIT`
+
+```
+statement ok
+SELECT * FROM sqllogic_test_bmp LIMIT 1;
+
+```
+
+[↑ Back to docs](test_bmp_restore_empty_slt_docs.md)
+
+
+## R
+
+### `RESTORE`
+
+```
+statement ok
+RESTORE TABLE SNAPSHOT sqllogic_test_bmp_backup;
+
+```
+
+[↑ Back to docs](test_bmp_restore_empty_slt_docs.md)
+
+### `restore`
+
+```
+
+#drop and restore again
+statement ok
+```
+
+[↑ Back to docs](test_bmp_restore_empty_slt_docs.md)
+
+
+## S
+
+### `SELECT`
+
+```
+statement ok
+SELECT * FROM sqllogic_test_bmp LIMIT 1;
+
+```
+
+[↑ Back to docs](test_bmp_restore_empty_slt_docs.md)
+
+### `SET`
+
+```
+statement ok
+SET CONFIG CHECKPOINT_INTERVAL 0;
+
+```
+
+[↑ Back to docs](test_bmp_restore_empty_slt_docs.md)
+
+### `SHOW`
+
+```
+statement ok
+SHOW TABLE sqllogic_test_bmp INDEX idx1;
+
+```
+
+[↑ Back to docs](test_bmp_restore_empty_slt_docs.md)
+
+### `SNAPSHOT`
+
+```
+statement ok
+CREATE SNAPSHOT sqllogic_test_bmp_backup ON TABLE sqllogic_test_bmp;
+
+```
+
+[↑ Back to docs](test_bmp_restore_empty_slt_docs.md)
+
+### `SPARSE`
+
+```
+statement ok
+CREATE TABLE sqllogic_test_bmp (col1 INT, col2 SPARSE(FLOAT,30000));
+
+```
+
+[↑ Back to docs](test_bmp_restore_empty_slt_docs.md)
+
+### `sqllogic_test_bmp`
+
+```
+statement ok
+DROP TABLE IF EXISTS sqllogic_test_bmp;
+
+```
+
+[↑ Back to docs](test_bmp_restore_empty_slt_docs.md)
+
+### `sqllogic_test_bmp_backup`
+
+```
+statement ok
+CREATE SNAPSHOT sqllogic_test_bmp_backup ON TABLE sqllogic_test_bmp;
+
+```
+
+[↑ Back to docs](test_bmp_restore_empty_slt_docs.md)
+
+### `statement`
+
+```
+statement ok
+SET CONFIG CHECKPOINT_INTERVAL 0;
+```
+
+[↑ Back to docs](test_bmp_restore_empty_slt_docs.md)
+
+
+## T
+
+### `TABLE`
+
+```
+statement ok
+DROP TABLE IF EXISTS sqllogic_test_bmp;
+
+```
+
+[↑ Back to docs](test_bmp_restore_empty_slt_docs.md)
+
+
+## U
+
+### `USING`
+
+```
+statement ok
+CREATE INDEX idx1 ON sqllogic_test_bmp (col2) USING Bmp WITH (block_size = 16);
+
+```
+
+[↑ Back to docs](test_bmp_restore_empty_slt_docs.md)
+
+
+## W
+
+### `WITH`
+
+```
+statement ok
+CREATE INDEX idx1 ON sqllogic_test_bmp (col2) USING Bmp WITH (block_size = 16);
+
+```
+
+[↑ Back to docs](test_bmp_restore_empty_slt_docs.md)
+
+
+---
+*Generated by Repo Book Generator v1.0.0*

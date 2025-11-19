@@ -1,0 +1,373 @@
+# Keywords Index: builtin.h
+
+**Source:** `src/common/utility/builtin.h`
+**Total Keywords:** 32
+
+---
+
+
+## A
+
+### `asm`
+
+```
+#elif defined(__arm__) || defined(__aarch64__)
+#define PAUSE asm("YIELD")
+#endif
+```
+
+[↑ Back to docs](builtin_h_docs.md)
+
+
+## B
+
+### `Builtin`
+
+```
+
+class Builtin {
+public:
+```
+
+[↑ Back to docs](builtin_h_docs.md)
+
+### `bsfl`
+
+```
+    unsigned int result;
+    __asm __volatile("bsfl %0,%0" : "=r"(result) : "0"(v));
+    return result;
+```
+
+[↑ Back to docs](builtin_h_docs.md)
+
+### `bsfq`
+
+```
+    unsigned long result;
+    __asm __volatile("bsfq %0,%0" : "=r"(result) : "0"(v));
+    return result;
+```
+
+[↑ Back to docs](builtin_h_docs.md)
+
+### `bsrl`
+
+```
+    unsigned int result;
+    __asm __volatile("bsrl %0,%0" : "=r"(result) : "0"(v));
+    return result;
+```
+
+[↑ Back to docs](builtin_h_docs.md)
+
+### `bsrq`
+
+```
+    unsigned long result;
+    __asm __volatile("bsrq %0,%0" : "=r"(result) : "0"(v));
+    return result;
+```
+
+[↑ Back to docs](builtin_h_docs.md)
+
+
+## C
+
+### `class`
+
+```
+
+class Builtin {
+public:
+```
+
+[↑ Back to docs](builtin_h_docs.md)
+
+
+## D
+
+### `define`
+
+```
+
+#if defined(__x86_64__) || defined(__amd64__)
+#define PAUSE __builtin_ia32_pause()
+```
+
+[↑ Back to docs](builtin_h_docs.md)
+
+### `defined`
+
+```
+
+#if defined(__x86_64__) || defined(__amd64__)
+#define PAUSE __builtin_ia32_pause()
+```
+
+[↑ Back to docs](builtin_h_docs.md)
+
+
+## E
+
+### `elif`
+
+```
+#define PAUSE __builtin_ia32_pause()
+#elif defined(__arm__) || defined(__aarch64__)
+#define PAUSE asm("YIELD")
+```
+
+[↑ Back to docs](builtin_h_docs.md)
+
+### `else`
+
+```
+}
+#else
+inline int Builtin::msb(unsigned int v) { return v ? sizeof(unsigned int) * 8 - 1 - __builtin_clz(v) : 0; }
+```
+
+[↑ Back to docs](builtin_h_docs.md)
+
+### `endif`
+
+```
+#define PAUSE asm("YIELD")
+#endif
+
+```
+
+[↑ Back to docs](builtin_h_docs.md)
+
+
+## I
+
+### `ifdef`
+
+```
+
+#ifdef __x86_64__
+inline int Builtin::msb(unsigned int v) {
+```
+
+[↑ Back to docs](builtin_h_docs.md)
+
+### `infinity`
+
+```
+
+namespace infinity {
+
+```
+
+[↑ Back to docs](builtin_h_docs.md)
+
+### `inline`
+
+```
+#ifdef __x86_64__
+inline int Builtin::msb(unsigned int v) {
+    unsigned int result;
+```
+
+[↑ Back to docs](builtin_h_docs.md)
+
+### `int`
+
+```
+public:
+    static int msb(unsigned int v);
+    static int msb(unsigned long v);
+```
+
+[↑ Back to docs](builtin_h_docs.md)
+
+
+## L
+
+### `likely`
+
+```
+
+#define likely(x) __builtin_expect((x), 1)
+#define unlikely(x) __builtin_expect((x), 0)
+```
+
+[↑ Back to docs](builtin_h_docs.md)
+
+### `long`
+
+```
+    static int msb(unsigned int v);
+    static int msb(unsigned long v);
+    static int msb(unsigned long long v);
+```
+
+[↑ Back to docs](builtin_h_docs.md)
+
+### `lsb`
+
+```
+    static int msb(unsigned long long v);
+    static int lsb(unsigned int v);
+    static int lsb(unsigned long v);
+```
+
+[↑ Back to docs](builtin_h_docs.md)
+
+
+## M
+
+### `msb`
+
+```
+public:
+    static int msb(unsigned int v);
+    static int msb(unsigned long v);
+```
+
+[↑ Back to docs](builtin_h_docs.md)
+
+
+## N
+
+### `namespace`
+
+```
+
+namespace infinity {
+
+```
+
+[↑ Back to docs](builtin_h_docs.md)
+
+
+## O
+
+### `once`
+
+```
+#pragma once
+
+```
+
+[↑ Back to docs](builtin_h_docs.md)
+
+
+## P
+
+### `PAUSE`
+
+```
+#if defined(__x86_64__) || defined(__amd64__)
+#define PAUSE __builtin_ia32_pause()
+#elif defined(__arm__) || defined(__aarch64__)
+```
+
+[↑ Back to docs](builtin_h_docs.md)
+
+### `pragma`
+
+```
+#pragma once
+
+```
+
+[↑ Back to docs](builtin_h_docs.md)
+
+### `public`
+
+```
+class Builtin {
+public:
+    static int msb(unsigned int v);
+```
+
+[↑ Back to docs](builtin_h_docs.md)
+
+
+## R
+
+### `result`
+
+```
+inline int Builtin::msb(unsigned int v) {
+    unsigned int result;
+    __asm __volatile("bsrl %0,%0" : "=r"(result) : "0"(v));
+```
+
+[↑ Back to docs](builtin_h_docs.md)
+
+### `return`
+
+```
+    __asm __volatile("bsrl %0,%0" : "=r"(result) : "0"(v));
+    return result;
+}
+```
+
+[↑ Back to docs](builtin_h_docs.md)
+
+
+## S
+
+### `sizeof`
+
+```
+#else
+inline int Builtin::msb(unsigned int v) { return v ? sizeof(unsigned int) * 8 - 1 - __builtin_clz(v) : 0; }
+inline int Builtin::msb(unsigned lon...
+```
+
+[↑ Back to docs](builtin_h_docs.md)
+
+### `static`
+
+```
+public:
+    static int msb(unsigned int v);
+    static int msb(unsigned long v);
+```
+
+[↑ Back to docs](builtin_h_docs.md)
+
+
+## U
+
+### `unlikely`
+
+```
+#define likely(x) __builtin_expect((x), 1)
+#define unlikely(x) __builtin_expect((x), 0)
+
+```
+
+[↑ Back to docs](builtin_h_docs.md)
+
+### `unsigned`
+
+```
+public:
+    static int msb(unsigned int v);
+    static int msb(unsigned long v);
+```
+
+[↑ Back to docs](builtin_h_docs.md)
+
+
+## Y
+
+### `YIELD`
+
+```
+#elif defined(__arm__) || defined(__aarch64__)
+#define PAUSE asm("YIELD")
+#endif
+```
+
+[↑ Back to docs](builtin_h_docs.md)
+
+
+---
+*Generated by Repo Book Generator v1.0.0*

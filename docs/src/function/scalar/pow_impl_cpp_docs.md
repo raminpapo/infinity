@@ -1,0 +1,142 @@
+# Documentation: pow_impl.cpp
+
+## File Metadata
+
+- **Path:** `src/function/scalar/pow_impl.cpp`
+- **Size:** 4,212 bytes
+- **Lines:** 100
+- **Type:** text
+- **Encoding:** utf-8
+- **MIME Type:** text/x-c++src
+
+## Source Code
+
+```cpp
+// Copyright(C) 2023 InfiniFlow, Inc. All rights reserved.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     https://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+module infinity_core:pow.impl;
+
+import :pow;
+import :new_catalog;
+import :infinity_exception;
+import :scalar_function;
+import :scalar_function_set;
+
+import internal_types;
+import data_type;
+import logical_type;
+
+namespace infinity {
+
+struct PowFunction {
+    template <typename TA, typename TB, typename TC>
+    static inline bool Run(TA base, TB exponent, TC &result) {
+        result = std::pow(base, exponent);
+        return true;
+    }
+};
+
+template <>
+inline bool PowFunction::Run(Float16T base, Float16T exponent, Float16T &result) {
+    result = std::pow(static_cast<float>(base), static_cast<float>(exponent));
+    if (const auto f = static_cast<float>(result); std::isnan(f) || std::isinf(f)) {
+        return false;
+    }
+    return true;
+}
+
+template <>
+inline bool PowFunction::Run(BFloat16T base, BFloat16T exponent, BFloat16T &result) {
+    result = std::pow(static_cast<float>(base), static_cast<float>(exponent));
+    if (const auto f = static_cast<float>(result); std::isnan(f) || std::isinf(f)) {
+        return false;
+    }
+    return true;
+}
+
+template <>
+inline bool PowFunction::Run(MixedT, DoubleT, DoubleT &) {
+    UnrecoverableError("Not implement: PowFunction::Run");
+    return false;
+}
+
+void RegisterPowFunction(NewCatalog *catalog_ptr) {
+    std::string func_name = "POW";
+
+    std::shared_ptr<ScalarFunctionSet> function_set_ptr = std::make_shared<ScalarFunctionSet>(func_name);
+
+    ScalarFunction pow_function_float(func_name,
+                                      {DataType(LogicalType::kFloat), DataType(LogicalType::kFloat)},
+                                      {DataType(LogicalType::kFloat)},
+                                      &ScalarFunction::BinaryFunctionWithFailure<FloatT, FloatT, FloatT, PowFunction>);
+    function_set_ptr->AddFunction(pow_function_float);
+
+    ScalarFunction pow_function_double(func_name,
+                                       {DataType(LogicalType::kDouble), DataType(LogicalType::kDouble)},
+                                       {DataType(LogicalType::kDouble)},
+                                       &ScalarFunction::BinaryFunctionWithFailure<DoubleT, DoubleT, DoubleT, PowFunction>);
+    function_set_ptr->AddFunction(pow_function_double);
+
+    ScalarFunction pow_function_float16(func_name,
+                                        {DataType(LogicalType::kFloat16), DataType(LogicalType::kFloat16)},
+                                        {DataType(LogicalType::kFloat16)},
+                                        &ScalarFunction::BinaryFunctionWithFailure<Float16T, Float16T, Float16T, PowFunction>);
+    function_set_ptr->AddFunction(pow_function_float16);
+
+    ScalarFunction pow_function_bfloat16(func_name,
+                                         {DataType(LogicalType::kBFloat16), DataType(LogicalType::kBFloat16)},
+                                         {DataType(LogicalType::kBFloat16)},
+                                         &ScalarFunction::BinaryFunctionWithFailure<BFloat16T, BFloat16T, BFloat16T, PowFunction>);
+    function_set_ptr->AddFunction(pow_function_bfloat16);
+
+    ScalarFunction pow_function_mixed_double(func_name,
+                                             {DataType(LogicalType::kMixed), DataType(LogicalType::kDouble)},
+                                             {DataType(LogicalType::kDouble)},
+                                             &ScalarFunction::BinaryFunctionWithFailure<MixedT, DoubleT, DoubleT, PowFunction>);
+    function_set_ptr->AddFunction(pow_function_mixed_double);
+
+    NewCatalog::AddFunctionSet(catalog_ptr, function_set_ptr);
+}
+
+} // namespace infinity
+
+```
+
+
+
+## Overview
+
+C/C++ source file with header comments. See source code for implementation details.
+
+## Detailed Analysis
+
+- Contains 9 import/include statement(s)
+
+## Keywords Extracted
+
+Total keywords: 120
+
+See `pow_impl_cpp_kw.md` for detailed keyword index.
+
+## Related Files
+
+No explicit file references detected.
+
+## Testing & Usage
+
+Refer to project documentation for usage instructions.
+
+---
+*Generated by Repo Book Generator v1.0.0*

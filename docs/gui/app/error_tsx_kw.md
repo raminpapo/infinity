@@ -1,0 +1,408 @@
+# Keywords Index: error.tsx
+
+**Source:** `gui/app/error.tsx`
+**Total Keywords:** 36
+
+---
+
+
+## A
+
+### `Attempt`
+
+```
+        onClick={
+          // Attempt to recover by trying to re-render the segment
+          () => reset()
+```
+
+[↑ Back to docs](error_tsx_docs.md)
+
+### `again`
+
+```
+      >
+        Try again
+      </button>
+```
+
+[↑ Back to docs](error_tsx_docs.md)
+
+
+## B
+
+### `boundaries`
+
+```
+'use client'; // Error boundaries must be Client Components
+
+```
+
+[↑ Back to docs](error_tsx_docs.md)
+
+### `button`
+
+```
+      <h2>Something went wrong!</h2>
+      <button
+        onClick={
+```
+
+[↑ Back to docs](error_tsx_docs.md)
+
+
+## C
+
+### `Client`
+
+```
+'use client'; // Error boundaries must be Client Components
+
+```
+
+[↑ Back to docs](error_tsx_docs.md)
+
+### `Components`
+
+```
+'use client'; // Error boundaries must be Client Components
+
+```
+
+[↑ Back to docs](error_tsx_docs.md)
+
+### `client`
+
+```
+'use client'; // Error boundaries must be Client Components
+
+```
+
+[↑ Back to docs](error_tsx_docs.md)
+
+### `console`
+
+```
+    // Log the error to an error reporting service
+    console.error(error);
+  }, [error]);
+```
+
+[↑ Back to docs](error_tsx_docs.md)
+
+
+## D
+
+### `default`
+
+```
+
+export default function Error({
+  error,
+```
+
+[↑ Back to docs](error_tsx_docs.md)
+
+### `digest`
+
+```
+}: {
+  error: Error & { digest?: string };
+  reset: () => void;
+```
+
+[↑ Back to docs](error_tsx_docs.md)
+
+### `div`
+
+```
+  return (
+    <div>
+      <h2>Something went wrong!</h2>
+```
+
+[↑ Back to docs](error_tsx_docs.md)
+
+
+## E
+
+### `Error`
+
+```
+'use client'; // Error boundaries must be Client Components
+
+```
+
+[↑ Back to docs](error_tsx_docs.md)
+
+### `error`
+
+```
+export default function Error({
+  error,
+  reset
+```
+
+[↑ Back to docs](error_tsx_docs.md)
+
+### `export`
+
+```
+
+export default function Error({
+  error,
+```
+
+[↑ Back to docs](error_tsx_docs.md)
+
+
+## F
+
+### `from`
+
+```
+
+import { useEffect } from 'react';
+
+```
+
+[↑ Back to docs](error_tsx_docs.md)
+
+### `function`
+
+```
+
+export default function Error({
+  error,
+```
+
+[↑ Back to docs](error_tsx_docs.md)
+
+
+## I
+
+### `import`
+
+```
+
+import { useEffect } from 'react';
+
+```
+
+[↑ Back to docs](error_tsx_docs.md)
+
+
+## L
+
+### `Log`
+
+```
+  useEffect(() => {
+    // Log the error to an error reporting service
+    console.error(error);
+```
+
+[↑ Back to docs](error_tsx_docs.md)
+
+
+## M
+
+### `must`
+
+```
+'use client'; // Error boundaries must be Client Components
+
+```
+
+[↑ Back to docs](error_tsx_docs.md)
+
+
+## R
+
+### `react`
+
+```
+
+import { useEffect } from 'react';
+
+```
+
+[↑ Back to docs](error_tsx_docs.md)
+
+### `recover`
+
+```
+        onClick={
+          // Attempt to recover by trying to re-render the segment
+          () => reset()
+```
+
+[↑ Back to docs](error_tsx_docs.md)
+
+### `render`
+
+```
+        onClick={
+          // Attempt to recover by trying to re-render the segment
+          () => reset()
+```
+
+[↑ Back to docs](error_tsx_docs.md)
+
+### `reporting`
+
+```
+  useEffect(() => {
+    // Log the error to an error reporting service
+    console.error(error);
+```
+
+[↑ Back to docs](error_tsx_docs.md)
+
+### `reset`
+
+```
+  error,
+  reset
+}: {
+```
+
+[↑ Back to docs](error_tsx_docs.md)
+
+### `return`
+
+```
+
+  return (
+    <div>
+```
+
+[↑ Back to docs](error_tsx_docs.md)
+
+
+## S
+
+### `Something`
+
+```
+    <div>
+      <h2>Something went wrong!</h2>
+      <button
+```
+
+[↑ Back to docs](error_tsx_docs.md)
+
+### `segment`
+
+```
+        onClick={
+          // Attempt to recover by trying to re-render the segment
+          () => reset()
+```
+
+[↑ Back to docs](error_tsx_docs.md)
+
+### `service`
+
+```
+  useEffect(() => {
+    // Log the error to an error reporting service
+    console.error(error);
+```
+
+[↑ Back to docs](error_tsx_docs.md)
+
+### `string`
+
+```
+}: {
+  error: Error & { digest?: string };
+  reset: () => void;
+```
+
+[↑ Back to docs](error_tsx_docs.md)
+
+
+## T
+
+### `Try`
+
+```
+      >
+        Try again
+      </button>
+```
+
+[↑ Back to docs](error_tsx_docs.md)
+
+### `the`
+
+```
+  useEffect(() => {
+    // Log the error to an error reporting service
+    console.error(error);
+```
+
+[↑ Back to docs](error_tsx_docs.md)
+
+### `trying`
+
+```
+        onClick={
+          // Attempt to recover by trying to re-render the segment
+          () => reset()
+```
+
+[↑ Back to docs](error_tsx_docs.md)
+
+
+## U
+
+### `use`
+
+```
+'use client'; // Error boundaries must be Client Components
+
+```
+
+[↑ Back to docs](error_tsx_docs.md)
+
+
+## V
+
+### `void`
+
+```
+  error: Error & { digest?: string };
+  reset: () => void;
+}) {
+```
+
+[↑ Back to docs](error_tsx_docs.md)
+
+
+## W
+
+### `went`
+
+```
+    <div>
+      <h2>Something went wrong!</h2>
+      <button
+```
+
+[↑ Back to docs](error_tsx_docs.md)
+
+### `wrong`
+
+```
+    <div>
+      <h2>Something went wrong!</h2>
+      <button
+```
+
+[↑ Back to docs](error_tsx_docs.md)
+
+
+---
+*Generated by Repo Book Generator v1.0.0*

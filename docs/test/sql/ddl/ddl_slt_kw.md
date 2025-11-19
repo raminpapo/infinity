@@ -1,0 +1,440 @@
+# Keywords Index: ddl.slt
+
+**Source:** `test/sql/ddl/ddl.slt`
+**Total Keywords:** 39
+
+---
+
+
+## A
+
+### `age`
+
+```
+statement ok
+CREATE TABLE ddl2 (id BIGINT PRIMARY KEY, name VARCHAR, age INTEGER);
+
+```
+
+[↑ Back to docs](ddl_slt_docs.md)
+
+
+## B
+
+### `BIGINT`
+
+```
+statement ok
+CREATE TABLE ddl2 (id BIGINT PRIMARY KEY, name VARCHAR, age INTEGER);
+
+```
+
+[↑ Back to docs](ddl_slt_docs.md)
+
+
+## C
+
+### `COUNT`
+
+```
+query I
+SELECT COUNT(*) FROM ddl3;
+----
+```
+
+[↑ Back to docs](ddl_slt_docs.md)
+
+### `CREATE`
+
+```
+statement ok
+CREATE TABLE ddl1 (i INTEGER);
+
+```
+
+[↑ Back to docs](ddl_slt_docs.md)
+
+
+## D
+
+### `DATABASE`
+
+```
+statement ok
+CREATE DATABASE sqllogic_s1;
+
+```
+
+[↑ Back to docs](ddl_slt_docs.md)
+
+### `DATE`
+
+```
+statement ok
+CREATE TABLE descr1 (i INTEGER, t TIME, d DATE, ts TIMESTAMP, dt DATETIME, vc VARCHAR);
+
+```
+
+[↑ Back to docs](ddl_slt_docs.md)
+
+### `DATETIME`
+
+```
+statement ok
+CREATE TABLE descr1 (i INTEGER, t TIME, d DATE, ts TIMESTAMP, dt DATETIME, vc VARCHAR);
+
+```
+
+[↑ Back to docs](ddl_slt_docs.md)
+
+### `DROP`
+
+```
+statement ok
+DROP TABLE ddl1;
+
+```
+
+[↑ Back to docs](ddl_slt_docs.md)
+
+### `ddl`
+
+```
+# name: test/sql/ddl/ddl.slt
+# description: Test ddl statements
+```
+
+[↑ Back to docs](ddl_slt_docs.md)
+
+### `ddl1`
+
+```
+statement ok
+CREATE TABLE ddl1 (i INTEGER);
+
+```
+
+[↑ Back to docs](ddl_slt_docs.md)
+
+### `ddl2`
+
+```
+statement ok
+CREATE TABLE ddl2 (id BIGINT PRIMARY KEY, name VARCHAR, age INTEGER);
+
+```
+
+[↑ Back to docs](ddl_slt_docs.md)
+
+### `ddl3`
+
+```
+statement ok
+CREATE TABLE ddl3 (i INTEGER);
+
+```
+
+[↑ Back to docs](ddl_slt_docs.md)
+
+### `descr1`
+
+```
+statement ok
+DROP TABLE IF EXISTS descr1;
+
+```
+
+[↑ Back to docs](ddl_slt_docs.md)
+
+### `description`
+
+```
+# name: test/sql/ddl/ddl.slt
+# description: Test ddl statements
+# group: [ddl]
+```
+
+[↑ Back to docs](ddl_slt_docs.md)
+
+
+## E
+
+### `EXISTS`
+
+```
+statement ok
+DROP TABLE IF EXISTS descr1;
+
+```
+
+[↑ Back to docs](ddl_slt_docs.md)
+
+### `error`
+
+```
+
+statement error
+CREATE TABLE ddl1 (i INTEGER);
+```
+
+[↑ Back to docs](ddl_slt_docs.md)
+
+
+## F
+
+### `FROM`
+
+```
+query I
+SELECT COUNT(*) FROM ddl3;
+----
+```
+
+[↑ Back to docs](ddl_slt_docs.md)
+
+
+## G
+
+### `group`
+
+```
+# description: Test ddl statements
+# group: [ddl]
+
+```
+
+[↑ Back to docs](ddl_slt_docs.md)
+
+
+## I
+
+### `INSERT`
+
+```
+statement ok
+INSERT INTO ddl3 VALUES (42);
+
+```
+
+[↑ Back to docs](ddl_slt_docs.md)
+
+### `INTEGER`
+
+```
+statement ok
+CREATE TABLE ddl1 (i INTEGER);
+
+```
+
+[↑ Back to docs](ddl_slt_docs.md)
+
+### `INTO`
+
+```
+statement ok
+INSERT INTO ddl3 VALUES (42);
+
+```
+
+[↑ Back to docs](ddl_slt_docs.md)
+
+
+## K
+
+### `KEY`
+
+```
+statement ok
+CREATE TABLE ddl2 (id BIGINT PRIMARY KEY, name VARCHAR, age INTEGER);
+
+```
+
+[↑ Back to docs](ddl_slt_docs.md)
+
+
+## N
+
+### `name`
+
+```
+# name: test/sql/ddl/ddl.slt
+# description: Test ddl statements
+```
+
+[↑ Back to docs](ddl_slt_docs.md)
+
+
+## P
+
+### `PRIMARY`
+
+```
+statement ok
+CREATE TABLE ddl2 (id BIGINT PRIMARY KEY, name VARCHAR, age INTEGER);
+
+```
+
+[↑ Back to docs](ddl_slt_docs.md)
+
+
+## Q
+
+### `query`
+
+```
+
+query I
+SELECT COUNT(*) FROM ddl3;
+```
+
+[↑ Back to docs](ddl_slt_docs.md)
+
+
+## S
+
+### `SELECT`
+
+```
+query I
+SELECT COUNT(*) FROM ddl3;
+----
+```
+
+[↑ Back to docs](ddl_slt_docs.md)
+
+### `SHOW`
+
+```
+statement ok
+SHOW TABLE descr1;
+
+```
+
+[↑ Back to docs](ddl_slt_docs.md)
+
+### `slt`
+
+```
+# name: test/sql/ddl/ddl.slt
+# description: Test ddl statements
+```
+
+[↑ Back to docs](ddl_slt_docs.md)
+
+### `sql`
+
+```
+# name: test/sql/ddl/ddl.slt
+# description: Test ddl statements
+```
+
+[↑ Back to docs](ddl_slt_docs.md)
+
+### `sqllogic_s1`
+
+```
+statement ok
+CREATE DATABASE sqllogic_s1;
+
+```
+
+[↑ Back to docs](ddl_slt_docs.md)
+
+### `statement`
+
+```
+# name: test/sql/ddl/ddl.slt
+# description: Test ddl statements
+# group: [ddl]
+```
+
+[↑ Back to docs](ddl_slt_docs.md)
+
+### `statements`
+
+```
+# name: test/sql/ddl/ddl.slt
+# description: Test ddl statements
+# group: [ddl]
+```
+
+[↑ Back to docs](ddl_slt_docs.md)
+
+
+## T
+
+### `TABLE`
+
+```
+statement ok
+CREATE TABLE ddl1 (i INTEGER);
+
+```
+
+[↑ Back to docs](ddl_slt_docs.md)
+
+### `TIME`
+
+```
+statement ok
+CREATE TABLE descr1 (i INTEGER, t TIME, d DATE, ts TIMESTAMP, dt DATETIME, vc VARCHAR);
+
+```
+
+[↑ Back to docs](ddl_slt_docs.md)
+
+### `TIMESTAMP`
+
+```
+statement ok
+CREATE TABLE descr1 (i INTEGER, t TIME, d DATE, ts TIMESTAMP, dt DATETIME, vc VARCHAR);
+
+```
+
+[↑ Back to docs](ddl_slt_docs.md)
+
+### `Test`
+
+```
+# name: test/sql/ddl/ddl.slt
+# description: Test ddl statements
+# group: [ddl]
+```
+
+[↑ Back to docs](ddl_slt_docs.md)
+
+### `test`
+
+```
+# name: test/sql/ddl/ddl.slt
+# description: Test ddl statements
+```
+
+[↑ Back to docs](ddl_slt_docs.md)
+
+
+## V
+
+### `VALUES`
+
+```
+statement ok
+INSERT INTO ddl3 VALUES (42);
+
+```
+
+[↑ Back to docs](ddl_slt_docs.md)
+
+### `VARCHAR`
+
+```
+statement ok
+CREATE TABLE ddl2 (id BIGINT PRIMARY KEY, name VARCHAR, age INTEGER);
+
+```
+
+[↑ Back to docs](ddl_slt_docs.md)
+
+
+---
+*Generated by Repo Book Generator v1.0.0*

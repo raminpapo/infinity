@@ -1,0 +1,236 @@
+# Documentation: cast_expression_impl.cpp
+
+## File Metadata
+
+- **Path:** `src/expression/cast_expression_impl.cpp`
+- **Size:** 6,474 bytes
+- **Lines:** 194
+- **Type:** text
+- **Encoding:** utf-8
+- **MIME Type:** text/x-c++src
+
+## Source Code
+
+```cpp
+// Copyright(C) 2023 InfiniFlow, Inc. All rights reserved.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     https://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+module;
+
+module infinity_core:cast_expression.impl;
+
+import :cast_expression;
+import :base_expression;
+import :infinity_exception;
+import :bound_cast_func;
+
+import :cast_function;
+import :status;
+
+import data_type;
+import logical_type;
+
+namespace infinity {
+
+std::shared_ptr<BaseExpression> CastExpression::AddCastToType(const std::shared_ptr<BaseExpression> &source_expr_ptr, const DataType &target_type) {
+    if (source_expr_ptr->Type() == target_type) {
+        return source_expr_ptr;
+    }
+
+    if (CastExpression::CanCast(source_expr_ptr->Type(), target_type)) {
+        BoundCastFunc cast = CastFunction::GetBoundFunc(source_expr_ptr->Type(), target_type);
+        return std::make_shared<CastExpression>(cast, source_expr_ptr, target_type);
+    } else {
+        RecoverableError(Status::NotSupportedTypeConversion(source_expr_ptr->Type().ToString(), target_type.ToString()));
+    }
+    return nullptr;
+}
+
+bool CastExpression::CanCast(const DataType &source, const DataType &target) {
+    switch (target.type()) {
+        case LogicalType::kNull:
+        case LogicalType::kInvalid: {
+            UnrecoverableError("Invalid data type");
+        }
+        default:;
+    }
+
+    switch (source.type()) {
+        case LogicalType::kBoolean:
+        case LogicalType::kTinyInt:
+        case LogicalType::kSmallInt:
+        case LogicalType::kInteger:
+        case LogicalType::kBigInt:
+        case LogicalType::kFloat16:
+        case LogicalType::kBFloat16:
+        case LogicalType::kFloat:
+        case LogicalType::kDouble:
+        case LogicalType::kDecimal: {
+            switch (target.type()) {
+                case LogicalType::kBoolean:
+                case LogicalType::kTinyInt:
+                case LogicalType::kSmallInt:
+                case LogicalType::kInteger:
+                case LogicalType::kBigInt:
+                case LogicalType::kFloat16:
+                case LogicalType::kBFloat16:
+                case LogicalType::kFloat:
+                case LogicalType::kDouble:
+                case LogicalType::kDecimal:
+                case LogicalType::kVarchar:
+                    return true;
+                default:
+                    return false;
+            }
+        }
+        case LogicalType::kDate: {
+            switch (target.type()) {
+                case LogicalType::kDate:
+                case LogicalType::kDateTime:
+                case LogicalType::kVarchar:
+                    return true;
+                default:
+                    return false;
+            }
+        }
+        case LogicalType::kTime: {
+            switch (target.type()) {
+                case LogicalType::kTime:
+                case LogicalType::kVarchar:
+                    return true;
+                default:
+                    return false;
+            }
+        }
+        case LogicalType::kDateTime: {
+            switch (target.type()) {
+                case LogicalType::kDate:
+                case LogicalType::kDateTime:
+                case LogicalType::kVarchar:
+                    return true;
+                default:
+                    return false;
+            }
+        }
+        case LogicalType::kInterval: {
+            switch (target.type()) {
+                case LogicalType::kInterval:
+                case LogicalType::kVarchar:
+                    return true;
+                default:
+                    return false;
+            }
+        }
+        case LogicalType::kVarchar: {
+            switch (target.type()) {
+                case LogicalType::kBoolean:
+                case LogicalType::kTinyInt:
+                case LogicalType::kSmallInt:
+                case LogicalType::kInteger:
+                case LogicalType::kBigInt:
+                case LogicalType::kFloat16:
+                case LogicalType::kBFloat16:
+                case LogicalType::kFloat:
+                case LogicalType::kDouble:
+                case LogicalType::kDecimal:
+                case LogicalType::kDate:
+                case LogicalType::kTime:
+                case LogicalType::kDateTime:
+                case LogicalType::kTimestamp:
+                case LogicalType::kInterval:
+                case LogicalType::kVarchar:
+                    return true;
+                default:
+                    return false;
+            }
+        }
+        case LogicalType::kEmbedding: {
+            switch (target.type()) {
+                case LogicalType::kVarchar:
+                case LogicalType::kEmbedding:
+                    return true;
+                default:
+                    return false;
+            }
+        }
+        case LogicalType::kSparse: {
+            switch (target.type()) {
+                case LogicalType::kSparse:
+                    return true;
+                default:
+                    return false;
+            }
+        }
+        case LogicalType::kArray: {
+            switch (target.type()) {
+                case LogicalType::kArray:
+                    return true;
+                default:
+                    return false;
+            }
+        }
+        default: {
+            UnrecoverableError(fmt::format("Invalid cast from {} to {}", source.ToString(), target.ToString()));
+        }
+    }
+    return false;
+}
+
+std::string CastExpression::ToString() const { return fmt::format("Cast({} AS {})", arguments_[0]->Name(), target_type_.ToString()); }
+
+u64 CastExpression::Hash() const {
+    u64 h = 0;
+    h ^= std::hash<size_t>()(reinterpret_cast<size_t>(func_.function));
+    h ^= arguments_[0]->Hash();
+    return h;
+}
+
+bool CastExpression::Eq(const BaseExpression &other_base) const {
+    if (other_base.type() != ExpressionType::kCast) {
+        return false;
+    }
+    const auto &other = static_cast<const CastExpression &>(other_base);
+    return func_.function == other.func_.function && arguments_[0]->Eq(*other.arguments_[0]);
+}
+
+} // namespace infinity
+
+```
+
+
+
+## Overview
+
+C/C++ source file with header comments. See source code for implementation details.
+
+## Detailed Analysis
+
+- Contains 9 import/include statement(s)
+
+## Keywords Extracted
+
+Total keywords: 125
+
+See `cast_expression_impl_cpp_kw.md` for detailed keyword index.
+
+## Related Files
+
+No explicit file references detected.
+
+## Testing & Usage
+
+Refer to project documentation for usage instructions.
+
+---
+*Generated by Repo Book Generator v1.0.0*

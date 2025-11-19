@@ -1,0 +1,379 @@
+# Documentation: fragment_builder_impl.cpp
+
+## File Metadata
+
+- **Path:** `src/executor/fragment_builder_impl.cpp`
+- **Size:** 16,315 bytes
+- **Lines:** 337
+- **Type:** text
+- **Encoding:** utf-8
+- **MIME Type:** text/x-c++src
+
+## Source Code
+
+```cpp
+// Copyright(C) 2023 InfiniFlow, Inc. All rights reserved.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     https://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+module infinity_core:fragment_builder.impl;
+
+import :fragment_builder;
+import :plan_fragment;
+import :physical_operator;
+import :physical_operator_type;
+import :physical_sink;
+import :physical_source;
+import :physical_explain;
+import :physical_knn_scan;
+import :physical_fusion;
+import :status;
+import :infinity_exception;
+import :explain_fragment;
+import :fragment_context;
+import :logger;
+
+import std;
+import third_party;
+
+import explain_statement;
+
+namespace infinity {
+
+std::shared_ptr<PlanFragment> FragmentBuilder::BuildFragment(const std::vector<PhysicalOperator *> &phys_ops) {
+    std::shared_ptr<PlanFragment> result = nullptr;
+    for (auto *phys_op : phys_ops) {
+        auto plan_fragment = std::make_unique<PlanFragment>(GetFragmentId());
+        plan_fragment->SetSinkNode(query_context_ptr_, SinkType::kResult, phys_op->GetOutputNames(), phys_op->GetOutputTypes());
+        BuildFragments(phys_op, plan_fragment.get());
+        if (plan_fragment->GetSourceNode() == nullptr) {
+            plan_fragment->SetSourceNode(query_context_ptr_, SourceType::kEmpty, phys_op->GetOutputNames(), phys_op->GetOutputTypes());
+        }
+        if (result.get() == nullptr) {
+            result = std::move(plan_fragment);
+        } else {
+            PlanFragment::AddNext(result, plan_fragment.get());
+            result = std::move(plan_fragment);
+        }
+    }
+    return result;
+}
+
+void FragmentBuilder::BuildExplain(PhysicalOperator *phys_op, PlanFragment *current_fragment_ptr) {
+
+    PhysicalExplain *explain_op = (PhysicalExplain *)phys_op;
+    switch (explain_op->explain_type()) {
+
+        case ExplainType::kAst:
+        case ExplainType::kUnOpt:
+        case ExplainType::kOpt:
+        case ExplainType::kPhysical: {
+            current_fragment_ptr->AddOperator(phys_op);
+            break;
+        }
+        case ExplainType::kAnalyze:
+        case ExplainType::kPipeline: {
+            query_context_ptr_->set_explain_analyze();
+            query_context_ptr_->CreateQueryProfiler();
+        }
+        case ExplainType::kFragment: {
+            // Build explain pipeline fragment
+            std::shared_ptr<std::vector<std::shared_ptr<std::string>>> texts_ptr = std::make_shared<std::vector<std::shared_ptr<std::string>>>();
+            std::vector<PhysicalOperator *> phys_ops{phys_op->left()};
+            auto explain_child_fragment = this->BuildFragment(phys_ops);
+
+            // Generate explain context of the child fragment
+            ExplainFragment::Explain(explain_child_fragment.get(), texts_ptr);
+
+            explain_op->SetExplainText(texts_ptr);
+
+            // Set texts to explain physical operator
+            current_fragment_ptr->AddOperator(phys_op);
+
+            if (explain_op->explain_type() == ExplainType::kPipeline or explain_op->explain_type() == ExplainType::kAnalyze) {
+                current_fragment_ptr->AddChild(std::move(explain_child_fragment));
+            }
+            break;
+        }
+        case ExplainType::kInvalid: {
+            UnrecoverableError("Invalid explain type");
+        }
+    }
+}
+
+void FragmentBuilder::BuildFragments(PhysicalOperator *phys_op, PlanFragment *current_fragment_ptr) {
+    switch (phys_op->operator_type()) {
+        case PhysicalOperatorType::kInvalid: {
+            UnrecoverableError("Invalid physical operator type");
+        }
+        case PhysicalOperatorType::kExplain: {
+            current_fragment_ptr->SetFragmentType(FragmentType::kSerialMaterialize);
+            BuildExplain(phys_op, current_fragment_ptr);
+            return;
+        }
+        case PhysicalOperatorType::kCommand:
+        case PhysicalOperatorType::kAlter:
+        case PhysicalOperatorType::kCreateTable:
+        case PhysicalOperatorType::kCreateCollection:
+        case PhysicalOperatorType::kCreateDatabase:
+        case PhysicalOperatorType::kCreateView:
+        case PhysicalOperatorType::kInsert: {
+            current_fragment_ptr->AddOperator(phys_op);
+            if (phys_op->left() != nullptr) {
+                // INSERT SELECT case: build child operators in the same fragment (like UPDATE/DELETE)
+                BuildFragments(phys_op->left(), current_fragment_ptr);
+            } else {
+                // INSERT VALUES case: no child needed
+                current_fragment_ptr->SetSourceNode(query_context_ptr_, SourceType::kEmpty, phys_op->GetOutputNames(), phys_op->GetOutputTypes());
+            }
+            current_fragment_ptr->SetFragmentType(FragmentType::kSerialMaterialize);
+            return;
+        }
+        case PhysicalOperatorType::kDropTable:
+        case PhysicalOperatorType::kDropIndex:
+        case PhysicalOperatorType::kDropCollection:
+        case PhysicalOperatorType::kDropDatabase:
+        case PhysicalOperatorType::kDropView:
+        case PhysicalOperatorType::kPreparedPlan:
+        case PhysicalOperatorType::kShow:
+        case PhysicalOperatorType::kFlush:
+        case PhysicalOperatorType::kOptimize:
+        case PhysicalOperatorType::kImport:
+        case PhysicalOperatorType::kExport:
+        case PhysicalOperatorType::kReadCache:
+        case PhysicalOperatorType::kCheck: {
+            current_fragment_ptr->AddOperator(phys_op);
+            if (phys_op->left() != nullptr or phys_op->right() != nullptr) {
+                UnrecoverableError(fmt::format("{} shouldn't have child.", phys_op->GetName()));
+            }
+            current_fragment_ptr->SetFragmentType(FragmentType::kSerialMaterialize);
+            current_fragment_ptr->SetSourceNode(query_context_ptr_, SourceType::kEmpty, phys_op->GetOutputNames(), phys_op->GetOutputTypes());
+            return;
+        }
+        case PhysicalOperatorType::kAggregate: {
+            current_fragment_ptr->AddOperator(phys_op);
+            if (phys_op->left() == nullptr) {
+                UnrecoverableError("No input node of aggregate operator");
+            } else {
+                BuildFragments(phys_op->left(), current_fragment_ptr);
+                current_fragment_ptr->SetFragmentType(FragmentType::kParallelMaterialize);
+            }
+            return;
+        }
+        case PhysicalOperatorType::kParallelAggregate:
+        case PhysicalOperatorType::kFilter:
+        case PhysicalOperatorType::kUnnest:
+        case PhysicalOperatorType::kUnnestAggregate:
+        case PhysicalOperatorType::kHash:
+        case PhysicalOperatorType::kLimit: {
+            if (phys_op->left() == nullptr) {
+                UnrecoverableError(fmt::format("No input node of {}", phys_op->GetName()));
+            }
+            current_fragment_ptr->SetFragmentType(FragmentType::kParallelMaterialize);
+            current_fragment_ptr->AddOperator(phys_op);
+            BuildFragments(phys_op->left(), current_fragment_ptr);
+            break;
+        }
+        case PhysicalOperatorType::kTop: {
+            if (phys_op->left() == nullptr) {
+                UnrecoverableError(fmt::format("No input node of {}", phys_op->GetName()));
+            }
+            current_fragment_ptr->AddOperator(phys_op);
+            BuildFragments(phys_op->left(), current_fragment_ptr);
+            current_fragment_ptr->SetFragmentType(FragmentType::kParallelMaterialize);
+            break;
+        }
+        case PhysicalOperatorType::kUpdate:
+        case PhysicalOperatorType::kDelete:
+        case PhysicalOperatorType::kSort: {
+            if (phys_op->left() == nullptr) {
+                UnrecoverableError(fmt::format("No input node of {}", phys_op->GetName()));
+            }
+            current_fragment_ptr->AddOperator(phys_op);
+            BuildFragments(phys_op->left(), current_fragment_ptr);
+            current_fragment_ptr->SetFragmentType(FragmentType::kSerialMaterialize);
+            break;
+        }
+        case PhysicalOperatorType::kFusion: {
+            if (phys_op->left() == nullptr) {
+                UnrecoverableError(fmt::format("No input node of {}", phys_op->GetName()));
+            }
+            if (phys_op->left()->operator_type() == PhysicalOperatorType::kFusion) {
+                if (phys_op->right() != nullptr) {
+                    UnrecoverableError("Fusion operator with fusion operator child shouldn't have right child.");
+                }
+                current_fragment_ptr->AddOperator(phys_op);
+                // call next Fusion operator
+                BuildFragments(phys_op->left(), current_fragment_ptr);
+                break;
+            }
+            [[fallthrough]];
+        }
+        case PhysicalOperatorType::kMergeAggregate:
+        case PhysicalOperatorType::kMergeHash:
+        case PhysicalOperatorType::kMergeLimit:
+        case PhysicalOperatorType::kMergeTop:
+        case PhysicalOperatorType::kMergeSort:
+        case PhysicalOperatorType::kMergeMatchTensor:
+        case PhysicalOperatorType::kMergeMatchSparse:
+        case PhysicalOperatorType::kMergeKnn: {
+            current_fragment_ptr->AddOperator(phys_op);
+            current_fragment_ptr->SetSourceNode(query_context_ptr_, SourceType::kLocalQueue, phys_op->GetOutputNames(), phys_op->GetOutputTypes());
+            if (phys_op->left() == nullptr) {
+                UnrecoverableError(fmt::format("No input node of {}", phys_op->GetName()));
+            }
+            current_fragment_ptr->SetFragmentType(FragmentType::kSerialMaterialize);
+
+            auto next_plan_fragment = std::make_unique<PlanFragment>(GetFragmentId());
+            next_plan_fragment->SetSinkNode(query_context_ptr_,
+                                            SinkType::kLocalQueue,
+                                            phys_op->left()->GetOutputNames(),
+                                            phys_op->left()->GetOutputTypes());
+            BuildFragments(phys_op->left(), next_plan_fragment.get());
+            current_fragment_ptr->AddChild(std::move(next_plan_fragment));
+            if (phys_op->right() != nullptr) {
+                auto next_plan_fragment = std::make_unique<PlanFragment>(GetFragmentId());
+                next_plan_fragment->SetSinkNode(query_context_ptr_,
+                                                SinkType::kLocalQueue,
+                                                phys_op->right()->GetOutputNames(),
+                                                phys_op->right()->GetOutputTypes());
+                BuildFragments(phys_op->right(), next_plan_fragment.get());
+                current_fragment_ptr->AddChild(std::move(next_plan_fragment));
+            }
+            if (phys_op->operator_type() == PhysicalOperatorType::kFusion) {
+                PhysicalFusion *phys_fusion = static_cast<PhysicalFusion *>(phys_op);
+                for (auto &child_op : phys_fusion->other_children_) {
+                    auto next_plan_fragment = std::make_unique<PlanFragment>(GetFragmentId());
+                    next_plan_fragment->SetSinkNode(query_context_ptr_,
+                                                    SinkType::kLocalQueue,
+                                                    child_op->GetOutputNames(),
+                                                    child_op->GetOutputTypes());
+                    BuildFragments(child_op.get(), next_plan_fragment.get());
+                    current_fragment_ptr->AddChild(std::move(next_plan_fragment));
+                }
+            }
+            return;
+        }
+        case PhysicalOperatorType::kUnionAll:
+        case PhysicalOperatorType::kIntersect:
+        case PhysicalOperatorType::kExcept:
+        case PhysicalOperatorType::kDummyScan:
+        case PhysicalOperatorType::kJoinHash:
+        case PhysicalOperatorType::kJoinNestedLoop:
+        case PhysicalOperatorType::kJoinMerge:
+        case PhysicalOperatorType::kJoinIndex:
+        case PhysicalOperatorType::kCrossProduct: {
+            UnrecoverableError(fmt::format("Not support {}.", phys_op->GetName()));
+        }
+        case PhysicalOperatorType::kMatch: {
+            current_fragment_ptr->AddOperator(phys_op);
+            if (phys_op->left() != nullptr or phys_op->right() != nullptr) {
+                UnrecoverableError(fmt::format("{} shouldn't have child.", phys_op->GetName()));
+            }
+            current_fragment_ptr->SetFragmentType(FragmentType::kSerialMaterialize);
+            current_fragment_ptr->SetSourceNode(query_context_ptr_, SourceType::kTable, phys_op->GetOutputNames(), phys_op->GetOutputTypes());
+            return;
+        }
+        case PhysicalOperatorType::kMatchSparseScan:
+        case PhysicalOperatorType::kMatchTensorScan:
+        case PhysicalOperatorType::kKnnScan: {
+            if (phys_op->left() != nullptr or phys_op->right() != nullptr) {
+                UnrecoverableError(fmt::format("{} shouldn't have child.", phys_op->GetName()));
+            }
+            if (phys_op->TaskletCount() == 1) {
+                current_fragment_ptr->SetFragmentType(FragmentType::kSerialMaterialize);
+            } else {
+                current_fragment_ptr->SetFragmentType(FragmentType::kParallelMaterialize);
+            }
+            current_fragment_ptr->AddOperator(phys_op);
+            current_fragment_ptr->SetSourceNode(query_context_ptr_, SourceType::kTable, phys_op->GetOutputNames(), phys_op->GetOutputTypes());
+            return;
+        }
+        case PhysicalOperatorType::kTableScan:
+        case PhysicalOperatorType::kIndexScan: {
+            if (phys_op->left() != nullptr or phys_op->right() != nullptr) {
+                UnrecoverableError(fmt::format("{} shouldn't have child.", phys_op->GetName()));
+            }
+            current_fragment_ptr->SetFragmentType(FragmentType::kParallelStream);
+            current_fragment_ptr->AddOperator(phys_op);
+            current_fragment_ptr->SetSourceNode(query_context_ptr_, SourceType::kTable, phys_op->GetOutputNames(), phys_op->GetOutputTypes());
+            return;
+        }
+
+        case PhysicalOperatorType::kProjection: {
+            current_fragment_ptr->AddOperator(phys_op);
+            if (phys_op->left() == nullptr) {
+                // Project will be only operator
+                current_fragment_ptr->SetFragmentType(FragmentType::kSerialMaterialize);
+                current_fragment_ptr->SetSourceNode(query_context_ptr_, SourceType::kEmpty, phys_op->GetOutputNames(), phys_op->GetOutputTypes());
+
+            } else {
+                current_fragment_ptr->SetFragmentType(FragmentType::kParallelStream);
+                BuildFragments(phys_op->left(), current_fragment_ptr);
+            }
+            return;
+        }
+        case PhysicalOperatorType::kCreateIndexPrepare: {
+            if (phys_op->left() != nullptr || phys_op->right() != nullptr) {
+                UnrecoverableError(fmt::format("Invalid input node of {}", phys_op->GetName()));
+            }
+            current_fragment_ptr->AddOperator(phys_op);
+            current_fragment_ptr->SetFragmentType(FragmentType::kSerialMaterialize);
+            current_fragment_ptr->SetSourceNode(query_context_ptr_, SourceType::kEmpty, phys_op->GetOutputNames(), phys_op->GetOutputTypes());
+            return;
+        }
+        case PhysicalOperatorType::kCompact: {
+            if (phys_op->left() != nullptr || phys_op->right() != nullptr) {
+                UnrecoverableError(fmt::format("Invalid input node of {}", phys_op->GetName()));
+            }
+            current_fragment_ptr->AddOperator(phys_op);
+            current_fragment_ptr->SetFragmentType(FragmentType::kParallelMaterialize);
+            current_fragment_ptr->SetSourceNode(query_context_ptr_, SourceType::kEmpty, phys_op->GetOutputNames(), phys_op->GetOutputTypes());
+            return;
+        }
+        default: {
+            UnrecoverableError(fmt::format("Invalid operator type: {} in Fragment Builder", phys_op->GetName()));
+        }
+    }
+}
+
+} // namespace infinity
+
+```
+
+
+
+## Overview
+
+C/C++ source file with header comments. See source code for implementation details.
+
+## Detailed Analysis
+
+- Contains 18 import/include statement(s)
+
+## Keywords Extracted
+
+Total keywords: 185
+
+See `fragment_builder_impl_cpp_kw.md` for detailed keyword index.
+
+## Related Files
+
+No explicit file references detected.
+
+## Testing & Usage
+
+Refer to project documentation for usage instructions.
+
+---
+*Generated by Repo Book Generator v1.0.0*

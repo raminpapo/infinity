@@ -1,0 +1,421 @@
+# Keywords Index: jma_factory.h
+
+**Source:** `third_party/ijma/include/jma_factory.h`
+**Total Keywords:** 37
+
+---
+
+
+## A
+
+### `Analyzer`
+
+```
+
+class Analyzer;
+class Knowledge;
+```
+
+[↑ Back to docs](jma_factory_h_docs.md)
+
+### `analysis`
+
+```
+/**
+ * JMA_Factory creates instances for Japanese morphological analysis.
+ */
+```
+
+[↑ Back to docs](jma_factory_h_docs.md)
+
+### `author`
+
+```
+ *
+ * \author Jun Jiang
+ * \version 0.1
+```
+
+[↑ Back to docs](jma_factory_h_docs.md)
+
+
+## C
+
+### `Constructor`
+
+```
+    /**
+     * Constructor.
+     */
+```
+
+[↑ Back to docs](jma_factory_h_docs.md)
+
+### `Create`
+
+```
+    /**
+     * Create an instance of \e JMA_Factory.
+     * \return the pointer to instance
+```
+
+[↑ Back to docs](jma_factory_h_docs.md)
+
+### `class`
+
+```
+/** \file jma_factory.h
+ * Definition of class JMA_Factory.
+ *
+```
+
+[↑ Back to docs](jma_factory_h_docs.md)
+
+### `creates`
+
+```
+/**
+ * JMA_Factory creates instances for Japanese morphological analysis.
+ */
+```
+
+[↑ Back to docs](jma_factory_h_docs.md)
+
+
+## D
+
+### `Definition`
+
+```
+/** \file jma_factory.h
+ * Definition of class JMA_Factory.
+ *
+```
+
+[↑ Back to docs](jma_factory_h_docs.md)
+
+### `Destructor`
+
+```
+    /**
+     * Destructor.
+     */
+```
+
+[↑ Back to docs](jma_factory_h_docs.md)
+
+### `define`
+
+```
+#ifndef JMA_FACTORY_H
+#define JMA_FACTORY_H
+
+```
+
+[↑ Back to docs](jma_factory_h_docs.md)
+
+
+## E
+
+### `endif`
+
+```
+
+#endif // JMA_FACTORY_H
+
+```
+
+[↑ Back to docs](jma_factory_h_docs.md)
+
+
+## F
+
+### `factory`
+
+```
+/** \file jma_factory.h
+ * Definition of class JMA_Factory.
+```
+
+[↑ Back to docs](jma_factory_h_docs.md)
+
+### `file`
+
+```
+/** \file jma_factory.h
+ * Definition of class JMA_Factory.
+```
+
+[↑ Back to docs](jma_factory_h_docs.md)
+
+### `for`
+
+```
+/**
+ * JMA_Factory creates instances for Japanese morphological analysis.
+ */
+```
+
+[↑ Back to docs](jma_factory_h_docs.md)
+
+
+## I
+
+### `ifndef`
+
+```
+
+#ifndef JMA_FACTORY_H
+#define JMA_FACTORY_H
+```
+
+[↑ Back to docs](jma_factory_h_docs.md)
+
+### `instance`
+
+```
+/**
+ * JMA_Factory creates instances for Japanese morphological analysis.
+ */
+```
+
+[↑ Back to docs](jma_factory_h_docs.md)
+
+### `instance_`
+
+```
+    /** the instance of factory */
+    static JMA_Factory *instance_;
+};
+```
+
+[↑ Back to docs](jma_factory_h_docs.md)
+
+### `instances`
+
+```
+/**
+ * JMA_Factory creates instances for Japanese morphological analysis.
+ */
+```
+
+[↑ Back to docs](jma_factory_h_docs.md)
+
+
+## J
+
+### `JMA_FACTORY_H`
+
+```
+
+#ifndef JMA_FACTORY_H
+#define JMA_FACTORY_H
+```
+
+[↑ Back to docs](jma_factory_h_docs.md)
+
+### `JMA_Factory`
+
+```
+/** \file jma_factory.h
+ * Definition of class JMA_Factory.
+ *
+```
+
+[↑ Back to docs](jma_factory_h_docs.md)
+
+### `Japanese`
+
+```
+/**
+ * JMA_Factory creates instances for Japanese morphological analysis.
+ */
+```
+
+[↑ Back to docs](jma_factory_h_docs.md)
+
+### `Jiang`
+
+```
+ *
+ * \author Jun Jiang
+ * \version 0.1
+```
+
+[↑ Back to docs](jma_factory_h_docs.md)
+
+### `Jun`
+
+```
+ *
+ * \author Jun Jiang
+ * \version 0.1
+```
+
+[↑ Back to docs](jma_factory_h_docs.md)
+
+### `jma`
+
+```
+/** \file jma_factory.h
+ * Definition of class JMA_Factory.
+```
+
+[↑ Back to docs](jma_factory_h_docs.md)
+
+### `jma_factory`
+
+```
+/** \file jma_factory.h
+ * Definition of class JMA_Factory.
+```
+
+[↑ Back to docs](jma_factory_h_docs.md)
+
+
+## K
+
+### `Knowledge`
+
+```
+class Analyzer;
+class Knowledge;
+
+```
+
+[↑ Back to docs](jma_factory_h_docs.md)
+
+
+## M
+
+### `morphological`
+
+```
+/**
+ * JMA_Factory creates instances for Japanese morphological analysis.
+ */
+```
+
+[↑ Back to docs](jma_factory_h_docs.md)
+
+
+## N
+
+### `namespace`
+
+```
+
+namespace jma {
+
+```
+
+[↑ Back to docs](jma_factory_h_docs.md)
+
+
+## P
+
+### `pointer`
+
+```
+     * Create an instance of \e JMA_Factory.
+     * \return the pointer to instance
+     */
+```
+
+[↑ Back to docs](jma_factory_h_docs.md)
+
+### `private`
+
+```
+
+private:
+    /** the instance of factory */
+```
+
+[↑ Back to docs](jma_factory_h_docs.md)
+
+### `protected`
+
+```
+
+protected:
+    /**
+```
+
+[↑ Back to docs](jma_factory_h_docs.md)
+
+### `public`
+
+```
+class JMA_Factory {
+public:
+    /**
+```
+
+[↑ Back to docs](jma_factory_h_docs.md)
+
+
+## R
+
+### `return`
+
+```
+     * Create an instance of \e JMA_Factory.
+     * \return the pointer to instance
+     */
+```
+
+[↑ Back to docs](jma_factory_h_docs.md)
+
+
+## S
+
+### `static`
+
+```
+     */
+    static JMA_Factory *instance();
+
+```
+
+[↑ Back to docs](jma_factory_h_docs.md)
+
+
+## T
+
+### `the`
+
+```
+     * Create an instance of \e JMA_Factory.
+     * \return the pointer to instance
+     */
+```
+
+[↑ Back to docs](jma_factory_h_docs.md)
+
+
+## V
+
+### `version`
+
+```
+ * \author Jun Jiang
+ * \version 0.1
+ */
+```
+
+[↑ Back to docs](jma_factory_h_docs.md)
+
+### `virtual`
+
+```
+     */
+    virtual Analyzer *createAnalyzer();
+
+```
+
+[↑ Back to docs](jma_factory_h_docs.md)
+
+
+---
+*Generated by Repo Book Generator v1.0.0*

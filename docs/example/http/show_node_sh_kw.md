@@ -1,0 +1,351 @@
+# Keywords Index: show_node.sh
+
+**Source:** `example/http/show_node.sh`
+**Total Keywords:** 30
+
+---
+
+
+## A
+
+### `about`
+
+```
+
+# Show information about the current node
+echo -e '-- Show information about the current node'
+```
+
+[↑ Back to docs](show_node_sh_docs.md)
+
+### `accept`
+
+```
+     --url "${BASE_URL}/admin/node/current" \
+     --header 'accept: application/json' \
+     --header 'content-type: application/json'
+```
+
+[↑ Back to docs](show_node_sh_docs.md)
+
+### `admin`
+
+```
+curl --request GET \
+     --url "${BASE_URL}/admin/node/current" \
+     --header 'accept: application/json' \
+```
+
+[↑ Back to docs](show_node_sh_docs.md)
+
+### `application`
+
+```
+     --url "${BASE_URL}/admin/node/current" \
+     --header 'accept: application/json' \
+     --header 'content-type: application/json'
+```
+
+[↑ Back to docs](show_node_sh_docs.md)
+
+
+## B
+
+### `BASE_URL`
+
+```
+# Define base URL for the Infinity instance
+BASE_URL="http://127.0.0.1:23820"
+
+```
+
+[↑ Back to docs](show_node_sh_docs.md)
+
+### `base`
+
+```
+
+# Define base URL for the Infinity instance
+BASE_URL="http://127.0.0.1:23820"
+```
+
+[↑ Back to docs](show_node_sh_docs.md)
+
+### `bash`
+
+```
+#!/bin/bash
+
+```
+
+[↑ Back to docs](show_node_sh_docs.md)
+
+### `bin`
+
+```
+#!/bin/bash
+
+```
+
+[↑ Back to docs](show_node_sh_docs.md)
+
+
+## C
+
+### `content`
+
+```
+     --header 'accept: application/json' \
+     --header 'content-type: application/json'
+echo ""
+```
+
+[↑ Back to docs](show_node_sh_docs.md)
+
+### `curl`
+
+```
+echo -e '-- Show information about the current node'
+curl --request GET \
+     --url "${BASE_URL}/admin/node/current" \
+```
+
+[↑ Back to docs](show_node_sh_docs.md)
+
+### `current`
+
+```
+
+# Show information about the current node
+echo -e '-- Show information about the current node'
+```
+
+[↑ Back to docs](show_node_sh_docs.md)
+
+
+## D
+
+### `Define`
+
+```
+
+# Define base URL for the Infinity instance
+BASE_URL="http://127.0.0.1:23820"
+```
+
+[↑ Back to docs](show_node_sh_docs.md)
+
+### `done`
+
+```
+
+echo -e '-- Test done'
+```
+
+[↑ Back to docs](show_node_sh_docs.md)
+
+
+## E
+
+### `echo`
+
+```
+# Show information about the current node
+echo -e '-- Show information about the current node'
+curl --request GET \
+```
+
+[↑ Back to docs](show_node_sh_docs.md)
+
+
+## F
+
+### `for`
+
+```
+
+# Define base URL for the Infinity instance
+BASE_URL="http://127.0.0.1:23820"
+```
+
+[↑ Back to docs](show_node_sh_docs.md)
+
+
+## G
+
+### `GET`
+
+```
+echo -e '-- Show information about the current node'
+curl --request GET \
+     --url "${BASE_URL}/admin/node/current" \
+```
+
+[↑ Back to docs](show_node_sh_docs.md)
+
+
+## H
+
+### `header`
+
+```
+     --url "${BASE_URL}/admin/node/current" \
+     --header 'accept: application/json' \
+     --header 'content-type: application/json'
+```
+
+[↑ Back to docs](show_node_sh_docs.md)
+
+### `http`
+
+```
+# Define base URL for the Infinity instance
+BASE_URL="http://127.0.0.1:23820"
+
+```
+
+[↑ Back to docs](show_node_sh_docs.md)
+
+
+## I
+
+### `Infinity`
+
+```
+
+# Define base URL for the Infinity instance
+BASE_URL="http://127.0.0.1:23820"
+```
+
+[↑ Back to docs](show_node_sh_docs.md)
+
+### `information`
+
+```
+
+# Show information about the current node
+echo -e '-- Show information about the current node'
+```
+
+[↑ Back to docs](show_node_sh_docs.md)
+
+### `instance`
+
+```
+
+# Define base URL for the Infinity instance
+BASE_URL="http://127.0.0.1:23820"
+```
+
+[↑ Back to docs](show_node_sh_docs.md)
+
+
+## J
+
+### `json`
+
+```
+     --url "${BASE_URL}/admin/node/current" \
+     --header 'accept: application/json' \
+     --header 'content-type: application/json'
+```
+
+[↑ Back to docs](show_node_sh_docs.md)
+
+
+## N
+
+### `node`
+
+```
+
+# Show information about the current node
+echo -e '-- Show information about the current node'
+```
+
+[↑ Back to docs](show_node_sh_docs.md)
+
+
+## R
+
+### `request`
+
+```
+echo -e '-- Show information about the current node'
+curl --request GET \
+     --url "${BASE_URL}/admin/node/current" \
+```
+
+[↑ Back to docs](show_node_sh_docs.md)
+
+
+## S
+
+### `Show`
+
+```
+
+# Show information about the current node
+echo -e '-- Show information about the current node'
+```
+
+[↑ Back to docs](show_node_sh_docs.md)
+
+
+## T
+
+### `Test`
+
+```
+
+echo -e '-- Test done'
+```
+
+[↑ Back to docs](show_node_sh_docs.md)
+
+### `the`
+
+```
+
+# Define base URL for the Infinity instance
+BASE_URL="http://127.0.0.1:23820"
+```
+
+[↑ Back to docs](show_node_sh_docs.md)
+
+### `type`
+
+```
+     --header 'accept: application/json' \
+     --header 'content-type: application/json'
+echo ""
+```
+
+[↑ Back to docs](show_node_sh_docs.md)
+
+
+## U
+
+### `URL`
+
+```
+
+# Define base URL for the Infinity instance
+BASE_URL="http://127.0.0.1:23820"
+```
+
+[↑ Back to docs](show_node_sh_docs.md)
+
+### `url`
+
+```
+echo -e '-- Show information about the current node'
+curl --request GET \
+     --url "${BASE_URL}/admin/node/current" \
+```
+
+[↑ Back to docs](show_node_sh_docs.md)
+
+
+---
+*Generated by Repo Book Generator v1.0.0*

@@ -1,0 +1,296 @@
+# Keywords Index: version.h
+
+**Source:** `third_party/spdlog/include/spdlog/version.h`
+**Total Keywords:** 26
+
+---
+
+
+## C
+
+### `Copyright`
+
+```
+// Copyright(c) 2015-present, Gabi Melman & spdlog contributors.
+// Distributed under the MIT License (http://opensource.org/licenses/MIT)
+```
+
+[↑ Back to docs](version_h_docs.md)
+
+### `contributors`
+
+```
+// Copyright(c) 2015-present, Gabi Melman & spdlog contributors.
+// Distributed under the MIT License (http://opensource.org/licenses/MIT)
+```
+
+[↑ Back to docs](version_h_docs.md)
+
+
+## D
+
+### `Distributed`
+
+```
+// Copyright(c) 2015-present, Gabi Melman & spdlog contributors.
+// Distributed under the MIT License (http://opensource.org/licenses/MIT)
+
+```
+
+[↑ Back to docs](version_h_docs.md)
+
+### `define`
+
+```
+
+#define SPDLOG_VER_MAJOR 1
+#define SPDLOG_VER_MINOR 15
+```
+
+[↑ Back to docs](version_h_docs.md)
+
+
+## G
+
+### `Gabi`
+
+```
+// Copyright(c) 2015-present, Gabi Melman & spdlog contributors.
+// Distributed under the MIT License (http://opensource.org/licenses/MIT)
+```
+
+[↑ Back to docs](version_h_docs.md)
+
+
+## H
+
+### `http`
+
+```
+// Copyright(c) 2015-present, Gabi Melman & spdlog contributors.
+// Distributed under the MIT License (http://opensource.org/licenses/MIT)
+
+```
+
+[↑ Back to docs](version_h_docs.md)
+
+
+## L
+
+### `License`
+
+```
+// Copyright(c) 2015-present, Gabi Melman & spdlog contributors.
+// Distributed under the MIT License (http://opensource.org/licenses/MIT)
+
+```
+
+[↑ Back to docs](version_h_docs.md)
+
+### `licenses`
+
+```
+// Copyright(c) 2015-present, Gabi Melman & spdlog contributors.
+// Distributed under the MIT License (http://opensource.org/licenses/MIT)
+
+```
+
+[↑ Back to docs](version_h_docs.md)
+
+
+## M
+
+### `MIT`
+
+```
+// Copyright(c) 2015-present, Gabi Melman & spdlog contributors.
+// Distributed under the MIT License (http://opensource.org/licenses/MIT)
+
+```
+
+[↑ Back to docs](version_h_docs.md)
+
+### `Melman`
+
+```
+// Copyright(c) 2015-present, Gabi Melman & spdlog contributors.
+// Distributed under the MIT License (http://opensource.org/licenses/MIT)
+```
+
+[↑ Back to docs](version_h_docs.md)
+
+### `major`
+
+```
+
+#define SPDLOG_TO_VERSION(major, minor, patch) (major * 10000 + minor * 100 + patch)
+#define SPDLOG_VERSION SPDLOG_TO_VERSION(SPDLOG_VER_MAJOR, SPDLO...
+```
+
+[↑ Back to docs](version_h_docs.md)
+
+### `minor`
+
+```
+
+#define SPDLOG_TO_VERSION(major, minor, patch) (major * 10000 + minor * 100 + patch)
+#define SPDLOG_VERSION SPDLOG_TO_VERSION(SPDLOG_VER_MAJOR, SPDLO...
+```
+
+[↑ Back to docs](version_h_docs.md)
+
+
+## O
+
+### `once`
+
+```
+
+#pragma once
+
+```
+
+[↑ Back to docs](version_h_docs.md)
+
+### `opensource`
+
+```
+// Copyright(c) 2015-present, Gabi Melman & spdlog contributors.
+// Distributed under the MIT License (http://opensource.org/licenses/MIT)
+
+```
+
+[↑ Back to docs](version_h_docs.md)
+
+### `org`
+
+```
+// Copyright(c) 2015-present, Gabi Melman & spdlog contributors.
+// Distributed under the MIT License (http://opensource.org/licenses/MIT)
+
+```
+
+[↑ Back to docs](version_h_docs.md)
+
+
+## P
+
+### `patch`
+
+```
+
+#define SPDLOG_TO_VERSION(major, minor, patch) (major * 10000 + minor * 100 + patch)
+#define SPDLOG_VERSION SPDLOG_TO_VERSION(SPDLOG_VER_MAJOR, SPDLO...
+```
+
+[↑ Back to docs](version_h_docs.md)
+
+### `pragma`
+
+```
+
+#pragma once
+
+```
+
+[↑ Back to docs](version_h_docs.md)
+
+### `present`
+
+```
+// Copyright(c) 2015-present, Gabi Melman & spdlog contributors.
+// Distributed under the MIT License (http://opensource.org/licenses/MIT)
+```
+
+[↑ Back to docs](version_h_docs.md)
+
+
+## S
+
+### `SPDLOG_TO_VERSION`
+
+```
+
+#define SPDLOG_TO_VERSION(major, minor, patch) (major * 10000 + minor * 100 + patch)
+#define SPDLOG_VERSION SPDLOG_TO_VERSION(SPDLOG_VER_MAJOR, SPDLO...
+```
+
+[↑ Back to docs](version_h_docs.md)
+
+### `SPDLOG_VERSION`
+
+```
+#define SPDLOG_TO_VERSION(major, minor, patch) (major * 10000 + minor * 100 + patch)
+#define SPDLOG_VERSION SPDLOG_TO_VERSION(SPDLOG_VER_MAJOR, SPDLOG...
+```
+
+[↑ Back to docs](version_h_docs.md)
+
+### `SPDLOG_VER_MAJOR`
+
+```
+
+#define SPDLOG_VER_MAJOR 1
+#define SPDLOG_VER_MINOR 15
+```
+
+[↑ Back to docs](version_h_docs.md)
+
+### `SPDLOG_VER_MINOR`
+
+```
+#define SPDLOG_VER_MAJOR 1
+#define SPDLOG_VER_MINOR 15
+#define SPDLOG_VER_PATCH 3
+```
+
+[↑ Back to docs](version_h_docs.md)
+
+### `SPDLOG_VER_PATCH`
+
+```
+#define SPDLOG_VER_MINOR 15
+#define SPDLOG_VER_PATCH 3
+
+```
+
+[↑ Back to docs](version_h_docs.md)
+
+### `spdlog`
+
+```
+// Copyright(c) 2015-present, Gabi Melman & spdlog contributors.
+// Distributed under the MIT License (http://opensource.org/licenses/MIT)
+```
+
+[↑ Back to docs](version_h_docs.md)
+
+
+## T
+
+### `the`
+
+```
+// Copyright(c) 2015-present, Gabi Melman & spdlog contributors.
+// Distributed under the MIT License (http://opensource.org/licenses/MIT)
+
+```
+
+[↑ Back to docs](version_h_docs.md)
+
+
+## U
+
+### `under`
+
+```
+// Copyright(c) 2015-present, Gabi Melman & spdlog contributors.
+// Distributed under the MIT License (http://opensource.org/licenses/MIT)
+
+```
+
+[↑ Back to docs](version_h_docs.md)
+
+
+---
+*Generated by Repo Book Generator v1.0.0*

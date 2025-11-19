@@ -1,0 +1,1572 @@
+# Keywords Index: knn_flat_l2_top1.cppm
+
+**Source:** `src/storage/knn_index/knn_flat/knn_flat_l2_top1.cppm`
+**Total Keywords:** 150
+
+---
+
+
+## A
+
+### `ANY`
+
+```
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// Se...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `AddResult`
+
+```
+                auto l2_distance = L2Distance<DistType>(x_i, y_j, this->dimension_);
+                result_handler_->AddResult(i, l2_distance, RowID{...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `All`
+
+```
+// Copyright(C) 2023 InfiniFlow, Inc. All rights reserved.
+//
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `Apache`
+
+```
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `agreed`
+
+```
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `and`
+
+```
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// ...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `apache`
+
+```
+//
+//     https://www.apache.org/licenses/LICENSE-2.0
+//
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `applicable`
+
+```
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `auto`
+
+```
+
+                auto l2_distance = L2Distance<DistType>(x_i, y_j, this->dimension_);
+                result_handler_->AddResult(i, l2_distance, RowID...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+
+## B
+
+### `BASIS`
+
+```
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `Begin`
+
+```
+
+    void Begin() final {
+        if (begin_ || this->query_count_ == 0) {
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `Bitmask`
+
+```
+
+    void Search(const DistType *base, u16 base_count, u32 segment_id, u16 block_id, Bitmask &bitmask) final {
+        if (bitmask.IsAllTrue()) {
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `base`
+
+```
+
+    void Search(const DistType *base, u16 base_count, u32 segment_id, u16 block_id) final {
+        if (!begin_) {
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `base_count`
+
+```
+
+    void Search(const DistType *base, u16 base_count, u32 segment_id, u16 block_id) final {
+        if (!begin_) {
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `begin`
+
+```
+    void Begin() final {
+        if (begin_ || this->query_count_ == 0) {
+            return;
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `begin_`
+
+```
+    void Begin() final {
+        if (begin_ || this->query_count_ == 0) {
+            return;
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `bitmask`
+
+```
+
+    void Search(const DistType *base, u16 base_count, u32 segment_id, u16 block_id, Bitmask &bitmask) final {
+        if (bitmask.IsAllTrue()) {
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `block_id`
+
+```
+
+    void Search(const DistType *base, u16 base_count, u32 segment_id, u16 block_id) final {
+        if (!begin_) {
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `bool`
+
+```
+    const DistType *queries_{};
+    bool begin_{false};
+};
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+
+## C
+
+### `CONDITIONS`
+
+```
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// Se...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `CompareMax`
+
+```
+
+    using ResultHandler = SingleBestResultHandler<CompareMax<DistType, RowID>>;
+
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `Copyright`
+
+```
+// Copyright(C) 2023 InfiniFlow, Inc. All rights reserved.
+//
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `class`
+
+```
+export template <typename DistType>
+class KnnFlatL2Top1 final : public KnnDistance<DistType> {
+
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `compliance`
+
+```
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obta...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `const`
+
+```
+public:
+    explicit KnnFlatL2Top1(const DistType *queries, i64 query_count, i64 dimension, EmbeddingDataType elem_data_type)
+        : KnnDistance<Di...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `copy`
+
+```
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+
+## D
+
+### `DEFAULT_BLOCK_CAPACITY`
+
+```
+
+        u32 segment_offset_start = block_id * DEFAULT_BLOCK_CAPACITY;
+        for (u64 i = 0; i < this->query_count_; ++i) {
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `DistType`
+
+```
+
+export template <typename DistType>
+class KnnFlatL2Top1 final : public KnnDistance<DistType> {
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `default_values`
+
+```
+import :infinity_exception;
+import :default_values;
+import :vector_distance;
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `deprecated_knn_distance`
+
+```
+import :knn_result_handler;
+import :deprecated_knn_distance;
+import :logger;
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `deprecated_knn_flat_l2_top1`
+
+```
+
+export module infinity_core:deprecated_knn_flat_l2_top1;
+
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `dimension`
+
+```
+public:
+    explicit KnnFlatL2Top1(const DistType *queries, i64 query_count, i64 dimension, EmbeddingDataType elem_data_type)
+        : KnnDistance<Di...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `dimension_`
+
+```
+        for (u64 i = 0; i < this->query_count_; ++i) {
+            const DistType *x_i = queries_ + i * this->dimension_;
+            const DistType *...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `distance_array_`
+
+```
+        id_array_ = std::make_unique_for_overwrite<RowID[]>(this->query_count_);
+        distance_array_ = std::make_unique_for_overwrite<DistType[]>(...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `distributed`
+
+```
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+
+## E
+
+### `EmbeddingDataType`
+
+```
+public:
+    explicit KnnFlatL2Top1(const DistType *queries, i64 query_count, i64 dimension, EmbeddingDataType elem_data_type)
+        : KnnDistance<Di...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `End`
+
+```
+
+    void End() final {
+        if (!begin_)
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `either`
+
+```
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// Se...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `elem_data_type`
+
+```
+public:
+    explicit KnnFlatL2Top1(const DistType *queries, i64 query_count, i64 dimension, EmbeddingDataType elem_data_type)
+        : KnnDistance<Di...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `exceeds`
+
+```
+        if (idx >= this->query_count_) {
+            UnrecoverableError("Query index exceeds the limit");
+        }
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `except`
+
+```
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obta...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `explicit`
+
+```
+public:
+    explicit KnnFlatL2Top1(const DistType *queries, i64 query_count, i64 dimension, EmbeddingDataType elem_data_type)
+        : KnnDistance<Di...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `export`
+
+```
+
+export module infinity_core:deprecated_knn_flat_l2_top1;
+
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `express`
+
+```
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// Se...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+
+## F
+
+### `f32`
+
+```
+
+template class KnnFlatL2Top1<f32>;
+
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `false`
+
+```
+
+        begin_ = false;
+    }
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `file`
+
+```
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obta...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `final`
+
+```
+export template <typename DistType>
+class KnnFlatL2Top1 final : public KnnDistance<DistType> {
+
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `for`
+
+```
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// ...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+
+## G
+
+### `GetDistanceByIdx`
+
+```
+
+    [[nodiscard]] inline DistType *GetDistanceByIdx(u64 idx) const final {
+        if (idx >= this->query_count_) {
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `GetDistances`
+
+```
+
+    [[nodiscard]] inline DistType *GetDistances() const final { return distance_array_.get(); }
+
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `GetIDByIdx`
+
+```
+
+    [[nodiscard]] inline RowID *GetIDByIdx(u64 idx) const final {
+        if (idx >= this->query_count_) {
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `GetIDs`
+
+```
+
+    [[nodiscard]] inline RowID *GetIDs() const final { return id_array_.get(); }
+
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `get`
+
+```
+
+        result_handler_ = std::make_unique<ResultHandler>(query_count, distance_array_.get(), id_array_.get());
+    }
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `governing`
+
+```
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// ...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+
+## H
+
+### `https`
+
+```
+//
+//     https://www.apache.org/licenses/LICENSE-2.0
+//
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+
+## I
+
+### `Inc`
+
+```
+// Copyright(C) 2023 InfiniFlow, Inc. All rights reserved.
+//
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `InfiniFlow`
+
+```
+// Copyright(C) 2023 InfiniFlow, Inc. All rights reserved.
+//
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `IsAllTrue`
+
+```
+    void Search(const DistType *base, u16 base_count, u32 segment_id, u16 block_id, Bitmask &bitmask) final {
+        if (bitmask.IsAllTrue()) {
+     ...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `IsTrue`
+
+```
+                auto segment_offset = segment_offset_start + j;
+                if (bitmask.IsTrue(segment_offset)) {
+                    auto l2_dist...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `i64`
+
+```
+public:
+    explicit KnnFlatL2Top1(const DistType *queries, i64 query_count, i64 dimension, EmbeddingDataType elem_data_type)
+        : KnnDistance<Di...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `id_array_`
+
+```
+
+        id_array_ = std::make_unique_for_overwrite<RowID[]>(this->query_count_);
+        distance_array_ = std::make_unique_for_overwrite<DistType[]>...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `idx`
+
+```
+
+    [[nodiscard]] inline DistType *GetDistanceByIdx(u64 idx) const final {
+        if (idx >= this->query_count_) {
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `implied`
+
+```
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// Se...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `import`
+
+```
+
+import :knn_result_handler;
+import :deprecated_knn_distance;
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `index`
+
+```
+        if (idx >= this->query_count_) {
+            UnrecoverableError("Query index exceeds the limit");
+        }
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `infinity`
+
+```
+
+export module infinity_core:deprecated_knn_flat_l2_top1;
+
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `infinity_core`
+
+```
+
+export module infinity_core:deprecated_knn_flat_l2_top1;
+
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `infinity_exception`
+
+```
+import :logger;
+import :infinity_exception;
+import :default_values;
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `inline`
+
+```
+
+    [[nodiscard]] inline DistType *GetDistances() const final { return distance_array_.get(); }
+
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `internal_types`
+
+```
+import knn_expr;
+import internal_types;
+
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `isn`
+
+```
+        if (!begin_) {
+            UnrecoverableError("KnnFlatL2Top1 isn't begin");
+        }
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+
+## K
+
+### `KIND`
+
+```
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// Se...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `KnnDistance`
+
+```
+export template <typename DistType>
+class KnnFlatL2Top1 final : public KnnDistance<DistType> {
+
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `KnnDistanceAlgoType`
+
+```
+    explicit KnnFlatL2Top1(const DistType *queries, i64 query_count, i64 dimension, EmbeddingDataType elem_data_type)
+        : KnnDistance<DistType>(...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `KnnFlatL2Top1`
+
+```
+export template <typename DistType>
+class KnnFlatL2Top1 final : public KnnDistance<DistType> {
+
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `knn_expr`
+
+```
+
+import knn_expr;
+import internal_types;
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `knn_result_handler`
+
+```
+
+import :knn_result_handler;
+import :deprecated_knn_distance;
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+
+## L
+
+### `L2Distance`
+
+```
+
+                auto l2_distance = L2Distance<DistType>(x_i, y_j, this->dimension_);
+                result_handler_->AddResult(i, l2_distance, RowID...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `LICENSE`
+
+```
+//
+//     https://www.apache.org/licenses/LICENSE-2.0
+//
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `License`
+
+```
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `Licensed`
+
+```
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `l2_distance`
+
+```
+
+                auto l2_distance = L2Distance<DistType>(x_i, y_j, this->dimension_);
+                result_handler_->AddResult(i, l2_distance, RowID...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `language`
+
+```
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// ...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `law`
+
+```
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `licenses`
+
+```
+//
+//     https://www.apache.org/licenses/LICENSE-2.0
+//
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `limit`
+
+```
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `limitations`
+
+```
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `logger`
+
+```
+import :deprecated_knn_distance;
+import :logger;
+import :infinity_exception;
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+
+## M
+
+### `make_unique`
+
+```
+
+        id_array_ = std::make_unique_for_overwrite<RowID[]>(this->query_count_);
+        distance_array_ = std::make_unique_for_overwrite<DistType[]>...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `make_unique_for_overwrite`
+
+```
+
+        id_array_ = std::make_unique_for_overwrite<RowID[]>(this->query_count_);
+        distance_array_ = std::make_unique_for_overwrite<DistType[]>...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `may`
+
+```
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obta...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `module`
+
+```
+
+export module infinity_core:deprecated_knn_flat_l2_top1;
+
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+
+## N
+
+### `namespace`
+
+```
+
+namespace infinity {
+
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `nodiscard`
+
+```
+
+    [[nodiscard]] inline DistType *GetDistances() const final { return distance_array_.get(); }
+
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `not`
+
+```
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obta...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+
+## O
+
+### `obtain`
+
+```
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `org`
+
+```
+//
+//     https://www.apache.org/licenses/LICENSE-2.0
+//
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+
+## P
+
+### `permissions`
+
+```
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// ...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `private`
+
+```
+
+private:
+    std::unique_ptr<RowID[]> id_array_{};
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `public`
+
+```
+export template <typename DistType>
+class KnnFlatL2Top1 final : public KnnDistance<DistType> {
+
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+
+## Q
+
+### `Query`
+
+```
+        if (idx >= this->query_count_) {
+            UnrecoverableError("Query index exceeds the limit");
+        }
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `queries`
+
+```
+public:
+    explicit KnnFlatL2Top1(const DistType *queries, i64 query_count, i64 dimension, EmbeddingDataType elem_data_type)
+        : KnnDistance<Di...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `queries_`
+
+```
+    explicit KnnFlatL2Top1(const DistType *queries, i64 query_count, i64 dimension, EmbeddingDataType elem_data_type)
+        : KnnDistance<DistType>(...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `query_count`
+
+```
+public:
+    explicit KnnFlatL2Top1(const DistType *queries, i64 query_count, i64 dimension, EmbeddingDataType elem_data_type)
+        : KnnDistance<Di...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `query_count_`
+
+```
+
+        id_array_ = std::make_unique_for_overwrite<RowID[]>(this->query_count_);
+        distance_array_ = std::make_unique_for_overwrite<DistType[]>...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+
+## R
+
+### `ResultHandler`
+
+```
+
+    using ResultHandler = SingleBestResultHandler<CompareMax<DistType, RowID>>;
+
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `RowID`
+
+```
+
+    using ResultHandler = SingleBestResultHandler<CompareMax<DistType, RowID>>;
+
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `required`
+
+```
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `reserved`
+
+```
+// Copyright(C) 2023 InfiniFlow, Inc. All rights reserved.
+//
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `result_handler_`
+
+```
+
+        result_handler_ = std::make_unique<ResultHandler>(query_count, distance_array_.get(), id_array_.get());
+    }
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `return`
+
+```
+        if (begin_ || this->query_count_ == 0) {
+            return;
+        }
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `rights`
+
+```
+// Copyright(C) 2023 InfiniFlow, Inc. All rights reserved.
+//
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `roaring_bitmap`
+
+```
+import :vector_distance;
+import :roaring_bitmap;
+
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+
+## S
+
+### `Search`
+
+```
+
+    void Search(const DistType *base, u16 base_count, u32 segment_id, u16 block_id) final {
+        if (!begin_) {
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `See`
+
+```
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// ...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `SingleBestResultHandler`
+
+```
+
+    using ResultHandler = SingleBestResultHandler<CompareMax<DistType, RowID>>;
+
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `segment_id`
+
+```
+
+    void Search(const DistType *base, u16 base_count, u32 segment_id, u16 block_id) final {
+        if (!begin_) {
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `segment_offset`
+
+```
+
+        u32 segment_offset_start = block_id * DEFAULT_BLOCK_CAPACITY;
+        for (u64 i = 0; i < this->query_count_; ++i) {
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `segment_offset_start`
+
+```
+
+        u32 segment_offset_start = block_id * DEFAULT_BLOCK_CAPACITY;
+        for (u64 i = 0; i < this->query_count_; ++i) {
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `software`
+
+```
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `specific`
+
+```
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// ...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `std`
+
+```
+
+        id_array_ = std::make_unique_for_overwrite<RowID[]>(this->query_count_);
+        distance_array_ = std::make_unique_for_overwrite<DistType[]>...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+
+## T
+
+### `template`
+
+```
+
+export template <typename DistType>
+class KnnFlatL2Top1 final : public KnnDistance<DistType> {
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `the`
+
+```
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `this`
+
+```
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obta...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `total_base_count_`
+
+```
+
+        this->total_base_count_ += base_count;
+
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `true`
+
+```
+
+        begin_ = true;
+    }
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `typename`
+
+```
+
+export template <typename DistType>
+class KnnFlatL2Top1 final : public KnnDistance<DistType> {
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+
+## U
+
+### `Unless`
+
+```
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `UnrecoverableError`
+
+```
+        if (!begin_) {
+            UnrecoverableError("KnnFlatL2Top1 isn't begin");
+        }
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `u16`
+
+```
+
+    void Search(const DistType *base, u16 base_count, u32 segment_id, u16 block_id) final {
+        if (!begin_) {
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `u32`
+
+```
+
+    void Search(const DistType *base, u16 base_count, u32 segment_id, u16 block_id) final {
+        if (!begin_) {
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `u64`
+
+```
+        u32 segment_offset_start = block_id * DEFAULT_BLOCK_CAPACITY;
+        for (u64 i = 0; i < this->query_count_; ++i) {
+            const DistTyp...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `under`
+
+```
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `unique_ptr`
+
+```
+private:
+    std::unique_ptr<RowID[]> id_array_{};
+    std::unique_ptr<DistType[]> distance_array_{};
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `use`
+
+```
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obta...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `using`
+
+```
+
+    using ResultHandler = SingleBestResultHandler<CompareMax<DistType, RowID>>;
+
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+
+## V
+
+### `Version`
+
+```
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `vector_distance`
+
+```
+import :default_values;
+import :vector_distance;
+import :roaring_bitmap;
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `void`
+
+```
+
+    void Begin() final {
+        if (begin_ || this->query_count_ == 0) {
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+
+## W
+
+### `WARRANTIES`
+
+```
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// Se...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `WITHOUT`
+
+```
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// Se...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `with`
+
+```
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obta...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `writing`
+
+```
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `www`
+
+```
+//
+//     https://www.apache.org/licenses/LICENSE-2.0
+//
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+
+## X
+
+### `x_i`
+
+```
+        for (u64 i = 0; i < this->query_count_; ++i) {
+            const DistType *x_i = queries_ + i * this->dimension_;
+            const DistType *...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+
+## Y
+
+### `You`
+
+```
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `y_j`
+
+```
+            const DistType *x_i = queries_ + i * this->dimension_;
+            const DistType *y_j = base;
+
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+### `you`
+
+```
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obta...
+```
+
+[↑ Back to docs](knn_flat_l2_top1_cppm_docs.md)
+
+
+---
+*Generated by Repo Book Generator v1.0.0*

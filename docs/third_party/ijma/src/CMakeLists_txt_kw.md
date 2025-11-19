@@ -1,0 +1,384 @@
+# Keywords Index: CMakeLists.txt
+
+**Source:** `third_party/ijma/src/CMakeLists.txt`
+**Total Keywords:** 33
+
+---
+
+
+## A
+
+### `APPLE`
+
+```
+add_library(jma STATIC ${jma_SRC})
+if(APPLE)
+    target_link_libraries(jma
+```
+
+[↑ Back to docs](CMakeLists_txt_docs.md)
+
+### `add_definitions`
+
+```
+# preprocessor definitions for libiconv
+add_definitions(-DLIBDIR="/usr/local/lib")
+
+```
+
+[↑ Back to docs](CMakeLists_txt_docs.md)
+
+### `add_library`
+
+```
+
+add_library(jma STATIC ${jma_SRC})
+if(APPLE)
+```
+
+[↑ Back to docs](CMakeLists_txt_docs.md)
+
+
+## C
+
+### `CHECK_INCLUDE_FILES`
+
+```
+# include modules
+# usage: CHECK_INCLUDE_FILES (<header> <RESULT_VARIABLE> )
+INCLUDE (CheckIncludeFiles)
+```
+
+[↑ Back to docs](CMakeLists_txt_docs.md)
+
+### `CheckIncludeFiles`
+
+```
+# usage: CHECK_INCLUDE_FILES (<header> <RESULT_VARIABLE> )
+INCLUDE (CheckIncludeFiles)
+
+```
+
+[↑ Back to docs](CMakeLists_txt_docs.md)
+
+### `ConfigureChecks`
+
+```
+# check libmecab configurations
+INCLUDE(libmecab/ConfigureChecks.cmake)
+
+```
+
+[↑ Back to docs](CMakeLists_txt_docs.md)
+
+### `check`
+
+```
+
+# check libmecab configurations
+INCLUDE(libmecab/ConfigureChecks.cmake)
+```
+
+[↑ Back to docs](CMakeLists_txt_docs.md)
+
+### `cmake`
+
+```
+# check libmecab configurations
+INCLUDE(libmecab/ConfigureChecks.cmake)
+
+```
+
+[↑ Back to docs](CMakeLists_txt_docs.md)
+
+### `configurations`
+
+```
+
+# check libmecab configurations
+INCLUDE(libmecab/ConfigureChecks.cmake)
+```
+
+[↑ Back to docs](CMakeLists_txt_docs.md)
+
+### `cpp`
+
+```
+FILE(GLOB_RECURSE jma_SRC "*.cpp")
+
+```
+
+[↑ Back to docs](CMakeLists_txt_docs.md)
+
+
+## D
+
+### `DLIBDIR`
+
+```
+# preprocessor definitions for libiconv
+add_definitions(-DLIBDIR="/usr/local/lib")
+
+```
+
+[↑ Back to docs](CMakeLists_txt_docs.md)
+
+### `definitions`
+
+```
+
+# preprocessor definitions for libiconv
+add_definitions(-DLIBDIR="/usr/local/lib")
+```
+
+[↑ Back to docs](CMakeLists_txt_docs.md)
+
+
+## E
+
+### `else`
+
+```
+    )
+else()
+    target_link_libraries(jma
+```
+
+[↑ Back to docs](CMakeLists_txt_docs.md)
+
+### `endif`
+
+```
+    )
+endif()
+
+```
+
+[↑ Back to docs](CMakeLists_txt_docs.md)
+
+
+## F
+
+### `FILE`
+
+```
+FILE(GLOB_RECURSE jma_SRC "*.cpp")
+
+```
+
+[↑ Back to docs](CMakeLists_txt_docs.md)
+
+### `for`
+
+```
+
+# preprocessor definitions for libiconv
+add_definitions(-DLIBDIR="/usr/local/lib")
+```
+
+[↑ Back to docs](CMakeLists_txt_docs.md)
+
+
+## G
+
+### `GLOB_RECURSE`
+
+```
+FILE(GLOB_RECURSE jma_SRC "*.cpp")
+
+```
+
+[↑ Back to docs](CMakeLists_txt_docs.md)
+
+
+## H
+
+### `header`
+
+```
+# include modules
+# usage: CHECK_INCLUDE_FILES (<header> <RESULT_VARIABLE> )
+INCLUDE (CheckIncludeFiles)
+```
+
+[↑ Back to docs](CMakeLists_txt_docs.md)
+
+
+## I
+
+### `INCLUDE`
+
+```
+# include modules
+# usage: CHECK_INCLUDE_FILES (<header> <RESULT_VARIABLE> )
+INCLUDE (CheckIncludeFiles)
+```
+
+[↑ Back to docs](CMakeLists_txt_docs.md)
+
+### `iconv`
+
+```
+
+# preprocessor definitions for libiconv
+add_definitions(-DLIBDIR="/usr/local/lib")
+```
+
+[↑ Back to docs](CMakeLists_txt_docs.md)
+
+### `include`
+
+```
+
+# include modules
+# usage: CHECK_INCLUDE_FILES (<header> <RESULT_VARIABLE> )
+```
+
+[↑ Back to docs](CMakeLists_txt_docs.md)
+
+
+## J
+
+### `jma`
+
+```
+FILE(GLOB_RECURSE jma_SRC "*.cpp")
+
+```
+
+[↑ Back to docs](CMakeLists_txt_docs.md)
+
+
+## L
+
+### `lib`
+
+```
+
+# check libmecab configurations
+INCLUDE(libmecab/ConfigureChecks.cmake)
+```
+
+[↑ Back to docs](CMakeLists_txt_docs.md)
+
+### `libiconv`
+
+```
+
+# preprocessor definitions for libiconv
+add_definitions(-DLIBDIR="/usr/local/lib")
+```
+
+[↑ Back to docs](CMakeLists_txt_docs.md)
+
+### `libmecab`
+
+```
+
+# check libmecab configurations
+INCLUDE(libmecab/ConfigureChecks.cmake)
+```
+
+[↑ Back to docs](CMakeLists_txt_docs.md)
+
+### `local`
+
+```
+# preprocessor definitions for libiconv
+add_definitions(-DLIBDIR="/usr/local/lib")
+
+```
+
+[↑ Back to docs](CMakeLists_txt_docs.md)
+
+
+## M
+
+### `modules`
+
+```
+
+# include modules
+# usage: CHECK_INCLUDE_FILES (<header> <RESULT_VARIABLE> )
+```
+
+[↑ Back to docs](CMakeLists_txt_docs.md)
+
+
+## P
+
+### `preprocessor`
+
+```
+
+# preprocessor definitions for libiconv
+add_definitions(-DLIBDIR="/usr/local/lib")
+```
+
+[↑ Back to docs](CMakeLists_txt_docs.md)
+
+
+## R
+
+### `RESULT_VARIABLE`
+
+```
+# include modules
+# usage: CHECK_INCLUDE_FILES (<header> <RESULT_VARIABLE> )
+INCLUDE (CheckIncludeFiles)
+```
+
+[↑ Back to docs](CMakeLists_txt_docs.md)
+
+
+## S
+
+### `STATIC`
+
+```
+
+add_library(jma STATIC ${jma_SRC})
+if(APPLE)
+```
+
+[↑ Back to docs](CMakeLists_txt_docs.md)
+
+
+## T
+
+### `target_link_libraries`
+
+```
+if(APPLE)
+    target_link_libraries(jma
+        z
+```
+
+[↑ Back to docs](CMakeLists_txt_docs.md)
+
+
+## U
+
+### `usage`
+
+```
+# include modules
+# usage: CHECK_INCLUDE_FILES (<header> <RESULT_VARIABLE> )
+INCLUDE (CheckIncludeFiles)
+```
+
+[↑ Back to docs](CMakeLists_txt_docs.md)
+
+### `usr`
+
+```
+# preprocessor definitions for libiconv
+add_definitions(-DLIBDIR="/usr/local/lib")
+
+```
+
+[↑ Back to docs](CMakeLists_txt_docs.md)
+
+
+---
+*Generated by Repo Book Generator v1.0.0*

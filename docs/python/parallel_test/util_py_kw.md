@@ -1,0 +1,350 @@
+# Keywords Index: util.py
+
+**Source:** `python/parallel_test/util.py`
+**Total Keywords:** 30
+
+---
+
+
+## A
+
+### `args`
+
+```
+class RtnThread(threading.Thread):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+```
+
+[↑ Back to docs](util_py_docs.md)
+
+
+## C
+
+### `class`
+
+```
+
+class RtnThread(threading.Thread):
+    def __init__(self, *args, **kwargs):
+```
+
+[↑ Back to docs](util_py_docs.md)
+
+
+## D
+
+### `def`
+
+```
+class RtnThread(threading.Thread):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+```
+
+[↑ Back to docs](util_py_docs.md)
+
+
+## E
+
+### `Exception`
+
+```
+            self._rtn = self._target(*self._args, **self._kwargs)
+        except Exception as e:
+            e.thread_id = self.ident
+```
+
+[↑ Back to docs](util_py_docs.md)
+
+### `except`
+
+```
+        self._rtn = None
+        self.exception_ = None
+
+```
+
+[↑ Back to docs](util_py_docs.md)
+
+### `exception_`
+
+```
+        self._rtn = None
+        self.exception_ = None
+
+```
+
+[↑ Back to docs](util_py_docs.md)
+
+
+## I
+
+### `ident`
+
+```
+        except Exception as e:
+            e.thread_id = self.ident
+            self.exception_ = e
+```
+
+[↑ Back to docs](util_py_docs.md)
+
+### `import`
+
+```
+import threading
+
+```
+
+[↑ Back to docs](util_py_docs.md)
+
+
+## J
+
+### `join`
+
+```
+
+    def join(self, *args):
+        super().join(*args)
+```
+
+[↑ Back to docs](util_py_docs.md)
+
+
+## K
+
+### `kwargs`
+
+```
+class RtnThread(threading.Thread):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+```
+
+[↑ Back to docs](util_py_docs.md)
+
+
+## N
+
+### `None`
+
+```
+        super().__init__(*args, **kwargs)
+        self._rtn = None
+        self.exception_ = None
+```
+
+[↑ Back to docs](util_py_docs.md)
+
+
+## P
+
+### `python3`
+
+```
+        if self._target is None:
+            raise RuntimeError("Should use python3")
+        try:
+```
+
+[↑ Back to docs](util_py_docs.md)
+
+
+## R
+
+### `RtnThread`
+
+```
+
+class RtnThread(threading.Thread):
+    def __init__(self, *args, **kwargs):
+```
+
+[↑ Back to docs](util_py_docs.md)
+
+### `RuntimeError`
+
+```
+        if self._target is None:
+            raise RuntimeError("Should use python3")
+        try:
+```
+
+[↑ Back to docs](util_py_docs.md)
+
+### `raise`
+
+```
+        if self._target is None:
+            raise RuntimeError("Should use python3")
+        try:
+```
+
+[↑ Back to docs](util_py_docs.md)
+
+### `return`
+
+```
+        #     raise self.exception_
+        return self._rtn
+
+```
+
+[↑ Back to docs](util_py_docs.md)
+
+### `run`
+
+```
+
+    def run(self):
+        if self._target is None:
+```
+
+[↑ Back to docs](util_py_docs.md)
+
+
+## S
+
+### `Should`
+
+```
+        if self._target is None:
+            raise RuntimeError("Should use python3")
+        try:
+```
+
+[↑ Back to docs](util_py_docs.md)
+
+### `self`
+
+```
+class RtnThread(threading.Thread):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+```
+
+[↑ Back to docs](util_py_docs.md)
+
+### `super`
+
+```
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._rtn = None
+```
+
+[↑ Back to docs](util_py_docs.md)
+
+
+## T
+
+### `Thread`
+
+```
+
+class RtnThread(threading.Thread):
+    def __init__(self, *args, **kwargs):
+```
+
+[↑ Back to docs](util_py_docs.md)
+
+### `thread_id`
+
+```
+        except Exception as e:
+            e.thread_id = self.ident
+            self.exception_ = e
+```
+
+[↑ Back to docs](util_py_docs.md)
+
+### `threading`
+
+```
+import threading
+
+```
+
+[↑ Back to docs](util_py_docs.md)
+
+### `try`
+
+```
+            raise RuntimeError("Should use python3")
+        try:
+            self._rtn = self._target(*self._args, **self._kwargs)
+```
+
+[↑ Back to docs](util_py_docs.md)
+
+
+## U
+
+### `use`
+
+```
+        if self._target is None:
+            raise RuntimeError("Should use python3")
+        try:
+```
+
+[↑ Back to docs](util_py_docs.md)
+
+
+## _
+
+### `__init__`
+
+```
+class RtnThread(threading.Thread):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+```
+
+[↑ Back to docs](util_py_docs.md)
+
+### `_args`
+
+```
+        try:
+            self._rtn = self._target(*self._args, **self._kwargs)
+        except Exception as e:
+```
+
+[↑ Back to docs](util_py_docs.md)
+
+### `_kwargs`
+
+```
+        try:
+            self._rtn = self._target(*self._args, **self._kwargs)
+        except Exception as e:
+```
+
+[↑ Back to docs](util_py_docs.md)
+
+### `_rtn`
+
+```
+        super().__init__(*args, **kwargs)
+        self._rtn = None
+        self.exception_ = None
+```
+
+[↑ Back to docs](util_py_docs.md)
+
+### `_target`
+
+```
+    def run(self):
+        if self._target is None:
+            raise RuntimeError("Should use python3")
+```
+
+[↑ Back to docs](util_py_docs.md)
+
+
+---
+*Generated by Repo Book Generator v1.0.0*

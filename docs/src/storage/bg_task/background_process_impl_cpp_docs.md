@@ -1,0 +1,196 @@
+# Documentation: background_process_impl.cpp
+
+## File Metadata
+
+- **Path:** `src/storage/bg_task/background_process_impl.cpp`
+- **Size:** 6,367 bytes
+- **Lines:** 154
+- **Type:** text
+- **Encoding:** utf-8
+- **MIME Type:** text/x-c++src
+
+## Source Code
+
+```cpp
+// Copyright(C) 2023 InfiniFlow, Inc. All rights reserved.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     https://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+module infinity_core:background_process.impl;
+
+import :background_process;
+import :bg_task;
+import :logger;
+import :blocking_queue;
+import :infinity_exception;
+import :infinity_context;
+import :status;
+import :new_txn;
+import :bg_task_type;
+import :wal_manager;
+import :new_txn_manager;
+import :base_txn_store;
+import :txn_state;
+
+import std;
+import third_party;
+
+import global_resource_usage;
+
+namespace infinity {
+
+BGTaskProcessor::BGTaskProcessor() = default;
+BGTaskProcessor::~BGTaskProcessor() = default;
+
+void BGTaskProcessor::Start() {
+    processor_thread_ = std::thread([this] { Process(); });
+    LOG_INFO("Background processor is started.");
+}
+
+void BGTaskProcessor::Stop() {
+    LOG_INFO("Background processor is stopping.");
+    std::shared_ptr<StopProcessorTask> stop_task = std::make_shared<StopProcessorTask>();
+    task_queue_.Enqueue(stop_task);
+    stop_task->Wait();
+    processor_thread_.join();
+    LOG_INFO("Background processor is stopped.");
+}
+
+void BGTaskProcessor::Submit(std::shared_ptr<BGTask> bg_task) {
+    ++task_count_;
+    task_queue_.Enqueue(std::move(bg_task));
+}
+
+void BGTaskProcessor::Process() {
+    bool running{true};
+    std::deque<std::shared_ptr<BGTask>> tasks;
+    while (running) {
+        task_queue_.DequeueBulk(tasks);
+
+        for (const auto &bg_task : tasks) {
+            switch (bg_task->type_) {
+                case BGTaskType::kStopProcessor: {
+                    LOG_INFO("Stop the background processor");
+                    {
+                        std::unique_lock<std::mutex> locker(task_mutex_);
+                        task_text_ = bg_task->ToString();
+                    }
+                    running = false;
+                    break;
+                }
+                case BGTaskType::kCheckpoint: {
+                    StorageMode storage_mode = InfinityContext::instance().storage()->GetStorageMode();
+                    if (storage_mode == StorageMode::kUnInitialized) {
+                        UnrecoverableError("Uninitialized storage mode");
+                    }
+                    if (storage_mode == StorageMode::kWritable) {
+                        LOG_DEBUG("Checkpoint in background");
+
+                        {
+                            std::unique_lock<std::mutex> locker(task_mutex_);
+                            task_text_ = bg_task->ToString();
+                        }
+
+                        Status status = Status::OK();
+                        auto *checkpoint_task = static_cast<NewCheckpointTask *>(bg_task.get());
+                        if (checkpoint_task->new_txn_ == nullptr) {
+                            status = checkpoint_task->ExecuteWithNewTxn();
+                        } else {
+                            status = checkpoint_task->ExecuteWithinTxn();
+                        }
+                        if (!status.ok()) {
+                            UnrecoverableError(fmt::format("Fail to checkpoint: {}", status.message()));
+                        }
+                        LOG_DEBUG("Checkpoint in background done");
+                    }
+                    break;
+                }
+                case BGTaskType::kCleanup: {
+                    StorageMode storage_mode = InfinityContext::instance().storage()->GetStorageMode();
+                    if (storage_mode == StorageMode::kUnInitialized) {
+                        UnrecoverableError("Uninitialized storage mode");
+                    }
+                    if (storage_mode == StorageMode::kWritable or storage_mode == StorageMode::kReadable) {
+                        auto *new_txn_mgr = InfinityContext::instance().storage()->new_txn_manager();
+                        auto new_txn_shared = new_txn_mgr->BeginTxnShared(std::make_unique<std::string>("clean up"), TransactionType::kCleanup);
+                        Status status = new_txn_shared->Cleanup();
+                        if (!status.ok()) {
+                            UnrecoverableError(status.message());
+                        }
+                        status = new_txn_mgr->CommitTxn(new_txn_shared.get());
+                        if (!status.ok()) {
+                            UnrecoverableError(status.message());
+                        }
+
+                        CleanupTxnStore *cleanup_txn_store = static_cast<CleanupTxnStore *>(new_txn_shared->GetTxnStore());
+                        if (cleanup_txn_store != nullptr) {
+                            TxnTimeStamp clean_ts = cleanup_txn_store->timestamp_;
+                            std::shared_ptr<BGTaskInfo> bg_task_info = std::make_shared<BGTaskInfo>(BGTaskType::kCleanup);
+                            std::string task_text = fmt::format("Cleanup task, cleanup timestamp: {}", clean_ts);
+                            bg_task_info->task_info_list_.emplace_back(task_text);
+                            if (status.ok()) {
+                                bg_task_info->status_list_.emplace_back("OK");
+                            } else {
+                                RecoverableError(status);
+                                bg_task_info->status_list_.emplace_back(status.message());
+                            }
+                            new_txn_mgr->AddTaskInfo(bg_task_info);
+                        }
+                        LOG_DEBUG("Cleanup task in background done");
+                    }
+                    break;
+                }
+                default: {
+                    UnrecoverableError(fmt::format("Invalid background task: {}", static_cast<u8>(bg_task->type_)));
+                    break;
+                }
+            }
+            task_text_.clear();
+            bg_task->Complete();
+            LOG_FLUSH();
+        }
+        task_count_ -= tasks.size();
+        tasks.clear();
+    }
+}
+
+} // namespace infinity
+
+```
+
+
+
+## Overview
+
+C/C++ source file with header comments. See source code for implementation details.
+
+## Detailed Analysis
+
+- Contains 17 import/include statement(s)
+
+## Keywords Extracted
+
+Total keywords: 183
+
+See `background_process_impl_cpp_kw.md` for detailed keyword index.
+
+## Related Files
+
+No explicit file references detected.
+
+## Testing & Usage
+
+Refer to project documentation for usage instructions.
+
+---
+*Generated by Repo Book Generator v1.0.0*

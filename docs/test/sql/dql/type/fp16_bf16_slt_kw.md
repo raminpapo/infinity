@@ -1,0 +1,424 @@
+# Keywords Index: fp16_bf16.slt
+
+**Source:** `test/sql/dql/type/fp16_bf16.slt`
+**Total Keywords:** 37
+
+---
+
+
+## A
+
+### `ASC`
+
+```
+query XI
+SELECT * FROM test_fp16_bf16 ORDER BY c2 + c3 DESC, c1 * c2 ASC;
+----
+```
+
+[↑ Back to docs](fp16_bf16_slt_docs.md)
+
+### `agg`
+
+```
+
+# agg
+
+```
+
+[↑ Back to docs](fp16_bf16_slt_docs.md)
+
+### `and`
+
+```
+query V
+SELECT * FROM test_fp16_bf16 WHERE c1 > 0 and c2 > 0;
+----
+```
+
+[↑ Back to docs](fp16_bf16_slt_docs.md)
+
+### `avg`
+
+```
+query XII
+SELECT sum(c1), sum(c2), sum(c3), avg(c1), avg(c2), avg(c3), count(c1), count(c2), count(c3) FROM test_fp16_bf16;
+----
+```
+
+[↑ Back to docs](fp16_bf16_slt_docs.md)
+
+
+## B
+
+### `bfloat16`
+
+```
+statement ok
+CREATE TABLE test_fp16_bf16 (c1 float, c2 float16, c3 bfloat16);
+
+```
+
+[↑ Back to docs](fp16_bf16_slt_docs.md)
+
+
+## C
+
+### `CREATE`
+
+```
+statement ok
+CREATE TABLE test_fp16_bf16 (c1 float, c2 float16, c3 bfloat16);
+
+```
+
+[↑ Back to docs](fp16_bf16_slt_docs.md)
+
+### `compare`
+
+```
+
+# compare
+
+```
+
+[↑ Back to docs](fp16_bf16_slt_docs.md)
+
+### `count`
+
+```
+query XII
+SELECT sum(c1), sum(c2), sum(c3), avg(c1), avg(c2), avg(c3), count(c1), count(c2), count(c3) FROM test_fp16_bf16;
+----
+```
+
+[↑ Back to docs](fp16_bf16_slt_docs.md)
+
+
+## D
+
+### `DELETE`
+
+```
+statement ok
+DELETE FROM test_fp16_bf16 WHERE (-c2 > 0 or -c1 > 4);
+
+```
+
+[↑ Back to docs](fp16_bf16_slt_docs.md)
+
+### `DESC`
+
+```
+query IX
+SELECT * FROM test_fp16_bf16 ORDER BY c3 DESC;
+----
+```
+
+[↑ Back to docs](fp16_bf16_slt_docs.md)
+
+### `DROP`
+
+```
+statement ok
+DROP TABLE IF EXISTS test_fp16_bf16;
+
+```
+
+[↑ Back to docs](fp16_bf16_slt_docs.md)
+
+### `delete`
+
+```
+
+# delete
+
+```
+
+[↑ Back to docs](fp16_bf16_slt_docs.md)
+
+
+## E
+
+### `EXISTS`
+
+```
+statement ok
+DROP TABLE IF EXISTS test_fp16_bf16;
+
+```
+
+[↑ Back to docs](fp16_bf16_slt_docs.md)
+
+
+## F
+
+### `FROM`
+
+```
+query I
+SELECT * FROM test_fp16_bf16;
+----
+```
+
+[↑ Back to docs](fp16_bf16_slt_docs.md)
+
+### `float`
+
+```
+statement ok
+CREATE TABLE test_fp16_bf16 (c1 float, c2 float16, c3 bfloat16);
+
+```
+
+[↑ Back to docs](fp16_bf16_slt_docs.md)
+
+### `float16`
+
+```
+statement ok
+CREATE TABLE test_fp16_bf16 (c1 float, c2 float16, c3 bfloat16);
+
+```
+
+[↑ Back to docs](fp16_bf16_slt_docs.md)
+
+
+## I
+
+### `III`
+
+```
+
+query III
+SELECT * FROM test_fp16_bf16 WHERE c2 > 0;
+```
+
+[↑ Back to docs](fp16_bf16_slt_docs.md)
+
+### `INSERT`
+
+```
+statement ok
+INSERT INTO test_fp16_bf16 VALUES (-1, 1, -1), (2, -2, 2), (-3, 3, -3), (4, -4, 4), (-5, 5, -5);
+
+```
+
+[↑ Back to docs](fp16_bf16_slt_docs.md)
+
+### `INTO`
+
+```
+statement ok
+INSERT INTO test_fp16_bf16 VALUES (-1, 1, -1), (2, -2, 2), (-3, 3, -3), (4, -4, 4), (-5, 5, -5);
+
+```
+
+[↑ Back to docs](fp16_bf16_slt_docs.md)
+
+### `insert`
+
+```
+
+# insert
+
+```
+
+[↑ Back to docs](fp16_bf16_slt_docs.md)
+
+
+## M
+
+### `multiply`
+
+```
+
+# multiply
+
+```
+
+[↑ Back to docs](fp16_bf16_slt_docs.md)
+
+
+## O
+
+### `ORDER`
+
+```
+query VII
+SELECT * FROM test_fp16_bf16 ORDER BY c1;
+----
+```
+
+[↑ Back to docs](fp16_bf16_slt_docs.md)
+
+### `output`
+
+```
+
+# output
+
+```
+
+[↑ Back to docs](fp16_bf16_slt_docs.md)
+
+
+## Q
+
+### `query`
+
+```
+
+query I
+SELECT * FROM test_fp16_bf16;
+```
+
+[↑ Back to docs](fp16_bf16_slt_docs.md)
+
+
+## S
+
+### `SELECT`
+
+```
+query I
+SELECT * FROM test_fp16_bf16;
+----
+```
+
+[↑ Back to docs](fp16_bf16_slt_docs.md)
+
+### `sort`
+
+```
+
+# sort
+
+```
+
+[↑ Back to docs](fp16_bf16_slt_docs.md)
+
+### `statement`
+
+```
+statement ok
+DROP TABLE IF EXISTS test_fp16_bf16;
+```
+
+[↑ Back to docs](fp16_bf16_slt_docs.md)
+
+### `sum`
+
+```
+query XII
+SELECT sum(c1), sum(c2), sum(c3), avg(c1), avg(c2), avg(c3), count(c1), count(c2), count(c3) FROM test_fp16_bf16;
+----
+```
+
+[↑ Back to docs](fp16_bf16_slt_docs.md)
+
+
+## T
+
+### `TABLE`
+
+```
+statement ok
+DROP TABLE IF EXISTS test_fp16_bf16;
+
+```
+
+[↑ Back to docs](fp16_bf16_slt_docs.md)
+
+### `test_fp16_bf16`
+
+```
+statement ok
+DROP TABLE IF EXISTS test_fp16_bf16;
+
+```
+
+[↑ Back to docs](fp16_bf16_slt_docs.md)
+
+
+## V
+
+### `VALUES`
+
+```
+statement ok
+INSERT INTO test_fp16_bf16 VALUES (-1, 1, -1), (2, -2, 2), (-3, 3, -3), (4, -4, 4), (-5, 5, -5);
+
+```
+
+[↑ Back to docs](fp16_bf16_slt_docs.md)
+
+### `VII`
+
+```
+
+query VII
+SELECT * FROM test_fp16_bf16 ORDER BY c1;
+```
+
+[↑ Back to docs](fp16_bf16_slt_docs.md)
+
+### `VIII`
+
+```
+
+query VIII
+SELECT * FROM test_fp16_bf16 ORDER BY c2;
+```
+
+[↑ Back to docs](fp16_bf16_slt_docs.md)
+
+
+## W
+
+### `WHERE`
+
+```
+query II
+SELECT * FROM test_fp16_bf16 WHERE c1 > 0;
+----
+```
+
+[↑ Back to docs](fp16_bf16_slt_docs.md)
+
+
+## X
+
+### `XII`
+
+```
+
+query XII
+SELECT sum(c1), sum(c2), sum(c3), avg(c1), avg(c2), avg(c3), count(c1), count(c2), count(c3) FROM test_fp16_bf16;
+```
+
+[↑ Back to docs](fp16_bf16_slt_docs.md)
+
+### `XIII`
+
+```
+
+query XIII
+SELECT * FROM test_fp16_bf16;
+```
+
+[↑ Back to docs](fp16_bf16_slt_docs.md)
+
+### `XIV`
+
+```
+
+query XIV
+SELECT * FROM test_fp16_bf16;
+```
+
+[↑ Back to docs](fp16_bf16_slt_docs.md)
+
+
+---
+*Generated by Repo Book Generator v1.0.0*

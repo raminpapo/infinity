@@ -1,0 +1,1759 @@
+# Keywords Index: SgemmKernelM1Avx.S
+
+**Source:** `third_party/mlas/lib/x86_64/SgemmKernelM1Avx.S`
+**Total Keywords:** 168
+
+---
+
+
+## A
+
+### `AVX`
+
+```
+
+    This implementation uses AVX instructions.
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `Abstract`
+
+```
+
+Abstract:
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `All`
+
+```
+
+Copyright (c) Microsoft Corporation. All rights reserved.
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `Arguments`
+
+```
+
+Arguments:
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `accumulate`
+
+```
+//
+// Compute the initial results mask for zeroing or accumulate mode.
+//
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `add`
+
+```
+
+    A (rdi) - Supplies the address of matrix A.
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `address`
+
+```
+
+    A (rdi) - Supplies the address of matrix A.
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `advance`
+
+```
+        vbroadcastss ymm5,DWORD PTR [rdi+12]
+        add     rdi,4*4                     # advance matrix A by 4 columns
+        lea     r11,[rsi+r9*4...
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `and`
+
+```
+    This module implements the kernels for the single precision matrix/matrix
+    multiply operation (SGEMM). This handles the special case of M=1.
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `are`
+
+```
+
+    The elements in matrix B are not transposed.
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `asmmacro`
+
+```
+
+#include "asmmacro.h"
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+
+## B
+
+### `Beta`
+
+```
+
+    Beta (xmm0) - Supplies the scalar beta multiplier (see SGEMM definition).
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `beta`
+
+```
+
+    Beta (xmm0) - Supplies the scalar beta multiplier (see SGEMM definition).
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `bytes`
+
+```
+        push    rbx
+        shl     r9,2                        # convert ldb to bytes
+        mov     r10,rdx
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+
+## C
+
+### `C_UNDERSCORE`
+
+```
+        vshufps xmm7,xmm7,xmm7,0
+        vpcmpgtd xmm6,xmm7,XMMWORD PTR C_UNDERSCORE(MlasMaskMoveAvx)[rip+16]
+        vpcmpgtd xmm7,xmm7,XMMWORD PTR C...
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `Compute`
+
+```
+//
+// Compute the initial results mask for zeroing or accumulate mode.
+//
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `Copyright`
+
+```
+
+Copyright (c) Microsoft Corporation. All rights reserved.
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `Corporation`
+
+```
+
+Copyright (c) Microsoft Corporation. All rights reserved.
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `CountK`
+
+```
+
+    CountK (rcx) - Supplies the number of columns from matrix A and the number
+        of rows from matrix B to iterate over.
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `CountN`
+
+```
+
+    CountN (r8) - Supplies the number of columns from matrix B and matrix C to
+        iterate over.
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `case`
+
+```
+    This module implements the kernels for the single precision matrix/matrix
+    multiply operation (SGEMM). This handles the special case of M=1.
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `columns`
+
+```
+
+    CountK (rcx) - Supplies the number of columns from matrix A and the number
+        of rows from matrix B to iterate over.
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `compute`
+
+```
+
+    This routine is an inner kernel to compute matrix multiplication for a
+    set of rows. This handles the special case of M=1.
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `conditional`
+
+```
+//
+// Compute the conditional load/store mask for an unaligned CountN.
+//
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `convert`
+
+```
+        push    rbx
+        shl     r9,2                        # convert ldb to bytes
+        mov     r10,rdx
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+
+## D
+
+### `DWORD`
+
+```
+.LProcessRowLoop4:
+        vbroadcastss ymm2,DWORD PTR [rdi]
+        mov     rax,r8                      # reload CountN
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `Description`
+
+```
+
+Routine Description:
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `definition`
+
+```
+
+    Beta (xmm0) - Supplies the scalar beta multiplier (see SGEMM definition).
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `dimension`
+
+```
+
+    ldb (r9) - Supplies the first dimension of matrix B.
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+
+## E
+
+### `eax`
+
+```
+
+        mov     eax,r8d
+        and     eax,7
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `elements`
+
+```
+
+    The elements in matrix B are not transposed.
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `end`
+
+```
+
+        .end
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+
+## F
+
+### `FUNCTION_ENTRY`
+
+```
+
+        FUNCTION_ENTRY MlasSgemmKernelM1Avx
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `first`
+
+```
+
+    ldb (r9) - Supplies the first dimension of matrix B.
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `for`
+
+```
+
+    This module implements the kernels for the single precision matrix/matrix
+    multiply operation (SGEMM). This handles the special case of M=1.
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `from`
+
+```
+
+    CountK (rcx) - Supplies the number of columns from matrix A and the number
+        of rows from matrix B to iterate over.
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+
+## H
+
+### `handles`
+
+```
+    This module implements the kernels for the single precision matrix/matrix
+    multiply operation (SGEMM). This handles the special case of M=1.
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+
+## I
+
+### `implementation`
+
+```
+
+    This implementation uses AVX instructions.
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `implements`
+
+```
+
+    This module implements the kernels for the single precision matrix/matrix
+    multiply operation (SGEMM). This handles the special case of M=1.
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `include`
+
+```
+
+#include "asmmacro.h"
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `initial`
+
+```
+//
+// Compute the initial results mask for zeroing or accumulate mode.
+//
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `inner`
+
+```
+
+    This routine is an inner kernel to compute matrix multiplication for a
+    set of rows. This handles the special case of M=1.
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `instructions`
+
+```
+
+    This implementation uses AVX instructions.
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `intel_syntax`
+
+```
+
+        .intel_syntax noprefix
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `iterate`
+
+```
+    CountK (rcx) - Supplies the number of columns from matrix A and the number
+        of rows from matrix B to iterate over.
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+
+## J
+
+### `jae`
+
+```
+        sub     rax,16
+        jae     .LProcessColumnLoop4
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `jmp`
+
+```
+        vmaskmovps YMMWORD PTR [rdx],ymm7,ymm1
+        jmp     .LExitKernel
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `jnz`
+
+```
+        test    cl,2
+        jnz     .LProcessRowLoop2
+        test    cl,1
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+
+## K
+
+### `kernel`
+
+```
+
+    This module implements the kernels for the single precision matrix/matrix
+    multiply operation (SGEMM). This handles the special case of M=1.
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `kernels`
+
+```
+
+    This module implements the kernels for the single precision matrix/matrix
+    multiply operation (SGEMM). This handles the special case of M=1.
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+
+## L
+
+### `LExitKernel`
+
+```
+
+.LExitKernel:
+        vzeroupper
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `LProcessColumnLoop1`
+
+```
+
+.LProcessColumnLoop1:
+        vmulps  ymm1,ymm2,YMMWORD PTR [rsi]
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `LProcessColumnLoop2`
+
+```
+
+.LProcessColumnLoop2:
+        vmulps  ymm1,ymm2,YMMWORD PTR [rsi]
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `LProcessColumnLoop4`
+
+```
+
+.LProcessColumnLoop4:
+        lea     rbx,[rsi+r9*2]              # compute matrix B plus 2 rows
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `LProcessRemainingCountK`
+
+```
+        sub     rcx,4
+        jb      .LProcessRemainingCountK
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `LProcessRemainingCountN1`
+
+```
+        sub     rax,8
+        jb      .LProcessRemainingCountN1
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `LProcessRemainingCountN2`
+
+```
+        sub     rax,8
+        jb      .LProcessRemainingCountN2
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `LProcessRemainingCountN4`
+
+```
+        sub     rax,16
+        jb      .LProcessRemainingCountN4
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `LProcessRemainingCountNSmall4`
+
+```
+        test    al,8                        # CountN >= 8?
+        jz      .LProcessRemainingCountNSmall4
+        lea     rbx,[rsi+r9*2]              ...
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `LProcessRowLoop1`
+
+```
+        test    cl,1
+        jnz     .LProcessRowLoop1
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `LProcessRowLoop2`
+
+```
+        test    cl,2
+        jnz     .LProcessRowLoop2
+        test    cl,1
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `LProcessRowLoop4`
+
+```
+
+.LProcessRowLoop4:
+        vbroadcastss ymm2,DWORD PTR [rdi]
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `LProcessedRemainingCountN2`
+
+```
+        test    al,7                        # test for unaligned columns
+        jz      .LProcessedRemainingCountN2
+        vmaskmovps ymm6,ymm7,YMMW...
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `LProcessedRemainingCountN4`
+
+```
+        test    al,15                       # test for unaligned columns
+        jz      .LProcessedRemainingCountN4
+        test    al,8             ...
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `License`
+
+```
+
+Licensed under the MIT License.
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `Licensed`
+
+```
+
+Licensed under the MIT License.
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `ldb`
+
+```
+
+    ldb (r9) - Supplies the first dimension of matrix B.
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `lea`
+
+```
+        add     rdi,4*4                     # advance matrix A by 4 columns
+        lea     r11,[rsi+r9*4]              # advance matrix B by 4 rows
+ ...
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `load`
+
+```
+//
+// Compute the conditional load/store mask for an unaligned CountN.
+//
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `loop`
+
+```
+//
+// Process 4 rows of the matrices in a loop.
+//
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+
+## M
+
+### `MIT`
+
+```
+
+Licensed under the MIT License.
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `Microsoft`
+
+```
+
+Copyright (c) Microsoft Corporation. All rights reserved.
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `MlasMaskMoveAvx`
+
+```
+        vshufps xmm7,xmm7,xmm7,0
+        vpcmpgtd xmm6,xmm7,XMMWORD PTR C_UNDERSCORE(MlasMaskMoveAvx)[rip+16]
+        vpcmpgtd xmm7,xmm7,XMMWORD PTR C...
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `MlasSgemmKernelM1Avx`
+
+```
+
+        FUNCTION_ENTRY MlasSgemmKernelM1Avx
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `Module`
+
+```
+
+Module Name:
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `mask`
+
+```
+//
+// Compute the initial results mask for zeroing or accumulate mode.
+//
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `matrices`
+
+```
+//
+// Process 4 rows of the matrices in a loop.
+//
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `matrix`
+
+```
+
+    This module implements the kernels for the single precision matrix/matrix
+    multiply operation (SGEMM). This handles the special case of M=1.
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `mode`
+
+```
+//
+// Compute the initial results mask for zeroing or accumulate mode.
+//
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `module`
+
+```
+
+    This module implements the kernels for the single precision matrix/matrix
+    multiply operation (SGEMM). This handles the special case of M=1.
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `mov`
+
+```
+        shl     r9,2                        # convert ldb to bytes
+        mov     r10,rdx
+        mov     r11,rsi
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `multiplication`
+
+```
+
+    This routine is an inner kernel to compute matrix multiplication for a
+    set of rows. This handles the special case of M=1.
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `multiplier`
+
+```
+
+    Beta (xmm0) - Supplies the scalar beta multiplier (see SGEMM definition).
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `multiply`
+
+```
+    This module implements the kernels for the single precision matrix/matrix
+    multiply operation (SGEMM). This handles the special case of M=1.
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+
+## N
+
+### `Name`
+
+```
+
+Module Name:
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `None`
+
+```
+
+    None.
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `noprefix`
+
+```
+
+        .intel_syntax noprefix
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `not`
+
+```
+
+    The elements in matrix B are not transposed.
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `number`
+
+```
+
+    CountK (rcx) - Supplies the number of columns from matrix A and the number
+        of rows from matrix B to iterate over.
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+
+## O
+
+### `operation`
+
+```
+    This module implements the kernels for the single precision matrix/matrix
+    multiply operation (SGEMM). This handles the special case of M=1.
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `over`
+
+```
+    CountK (rcx) - Supplies the number of columns from matrix A and the number
+        of rows from matrix B to iterate over.
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+
+## P
+
+### `PTR`
+
+```
+        vshufps xmm7,xmm7,xmm7,0
+        vpcmpgtd xmm6,xmm7,XMMWORD PTR C_UNDERSCORE(MlasMaskMoveAvx)[rip+16]
+        vpcmpgtd xmm7,xmm7,XMMWORD PTR C...
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `Process`
+
+```
+//
+// Process 4 rows of the matrices in a loop.
+//
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `plus`
+
+```
+.LProcessColumnLoop4:
+        lea     rbx,[rsi+r9*2]              # compute matrix B plus 2 rows
+        vmulps  ymm1,ymm2,YMMWORD PTR [rsi]
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `pop`
+
+```
+        vzeroupper
+        pop     rbx
+        ret
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `precision`
+
+```
+
+    This module implements the kernels for the single precision matrix/matrix
+    multiply operation (SGEMM). This handles the special case of M=1.
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `push`
+
+```
+
+        push    rbx
+        shl     r9,2                        # convert ldb to bytes
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+
+## R
+
+### `Return`
+
+```
+
+Return Value:
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `Routine`
+
+```
+
+Routine Description:
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `r10`
+
+```
+        shl     r9,2                        # convert ldb to bytes
+        mov     r10,rdx
+        mov     r11,rsi
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `r11`
+
+```
+        mov     r10,rdx
+        mov     r11,rsi
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `r8d`
+
+```
+
+        mov     eax,r8d
+        and     eax,7
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `rax`
+
+```
+        vbroadcastss ymm2,DWORD PTR [rdi]
+        mov     rax,r8                      # reload CountN
+        vbroadcastss ymm3,DWORD PTR [rdi+4]
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `rbx`
+
+```
+
+        push    rbx
+        shl     r9,2                        # convert ldb to bytes
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `rcx`
+
+```
+
+    CountK (rcx) - Supplies the number of columns from matrix A and the number
+        of rows from matrix B to iterate over.
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `rdi`
+
+```
+
+    A (rdi) - Supplies the address of matrix A.
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `rdx`
+
+```
+
+    C (rdx) - Supplies the address of matrix C.
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `reload`
+
+```
+        vbroadcastss ymm2,DWORD PTR [rdi]
+        mov     rax,r8                      # reload CountN
+        vbroadcastss ymm3,DWORD PTR [rdi+4]
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `reserved`
+
+```
+
+Copyright (c) Microsoft Corporation. All rights reserved.
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `results`
+
+```
+//
+// Compute the initial results mask for zeroing or accumulate mode.
+//
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `ret`
+
+```
+        pop     rbx
+        ret
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `rights`
+
+```
+
+Copyright (c) Microsoft Corporation. All rights reserved.
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `rip`
+
+```
+
+Routine Description:
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `routine`
+
+```
+
+    This routine is an inner kernel to compute matrix multiplication for a
+    set of rows. This handles the special case of M=1.
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `row`
+
+```
+    This routine is an inner kernel to compute matrix multiplication for a
+    set of rows. This handles the special case of M=1.
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `rows`
+
+```
+    This routine is an inner kernel to compute matrix multiplication for a
+    set of rows. This handles the special case of M=1.
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `rsi`
+
+```
+
+    B (rsi) - Supplies the address of matrix B.
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+
+## S
+
+### `SGEMM`
+
+```
+    This module implements the kernels for the single precision matrix/matrix
+    multiply operation (SGEMM). This handles the special case of M=1.
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `SgemmKernelM1Avx`
+
+```
+
+    SgemmKernelM1Avx.s
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `Supplies`
+
+```
+
+    A (rdi) - Supplies the address of matrix A.
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `scalar`
+
+```
+
+    Beta (xmm0) - Supplies the scalar beta multiplier (see SGEMM definition).
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `see`
+
+```
+
+    Beta (xmm0) - Supplies the scalar beta multiplier (see SGEMM definition).
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `set`
+
+```
+    This routine is an inner kernel to compute matrix multiplication for a
+    set of rows. This handles the special case of M=1.
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `shl`
+
+```
+        push    rbx
+        shl     r9,2                        # convert ldb to bytes
+        mov     r10,rdx
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `single`
+
+```
+
+    This module implements the kernels for the single precision matrix/matrix
+    multiply operation (SGEMM). This handles the special case of M=1.
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `special`
+
+```
+    This module implements the kernels for the single precision matrix/matrix
+    multiply operation (SGEMM). This handles the special case of M=1.
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `store`
+
+```
+//
+// Compute the conditional load/store mask for an unaligned CountN.
+//
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `sub`
+
+```
+
+        sub     rcx,4
+        jb      .LProcessRemainingCountK
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `switch`
+
+```
+.LProcessedRemainingCountN4:
+        vxorps  xmm0,xmm0,xmm0              # switch to accumulate mode
+        sub     rcx,4
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+
+## T
+
+### `The`
+
+```
+
+    The elements in matrix B are not transposed.
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `This`
+
+```
+
+    This module implements the kernels for the single precision matrix/matrix
+    multiply operation (SGEMM). This handles the special case of M=1.
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `test`
+
+```
+.LProcessRemainingCountN4:
+        test    al,15                       # test for unaligned columns
+        jz      .LProcessedRemainingCountN4
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `text`
+
+```
+
+        .text
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `the`
+
+```
+
+Licensed under the MIT License.
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `transposed`
+
+```
+
+    The elements in matrix B are not transposed.
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+
+## U
+
+### `unaligned`
+
+```
+//
+// Compute the conditional load/store mask for an unaligned CountN.
+//
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `under`
+
+```
+
+Licensed under the MIT License.
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `uses`
+
+```
+
+    This implementation uses AVX instructions.
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+
+## V
+
+### `Value`
+
+```
+
+Return Value:
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `vaddps`
+
+```
+        vmulps  ymm8,ymm3,YMMWORD PTR [rsi+r9]
+        vaddps  ymm1,ymm1,ymm8
+        vmulps  ymm8,ymm3,YMMWORD PTR [rsi+r9+32]
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `vandnps`
+
+```
+        vaddps  ymm6,ymm6,ymm8
+        vandnps ymm8,ymm0,YMMWORD PTR [rdx]
+        vaddps  ymm1,ymm1,ymm8
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `vbroadcastss`
+
+```
+.LProcessRowLoop4:
+        vbroadcastss ymm2,DWORD PTR [rdi]
+        mov     rax,r8                      # reload CountN
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `vcmpeqss`
+
+```
+        vxorps  xmm1,xmm1,xmm1
+        vcmpeqss xmm0,xmm1,xmm0
+        vshufps xmm0,xmm0,xmm0,0
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `vinsertf128`
+
+```
+        vshufps xmm0,xmm0,xmm0,0
+        vinsertf128 ymm0,ymm0,xmm0,1
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `vmaskmovps`
+
+```
+        lea     rbx,[rsi+r9*2]              # compute matrix B plus 2 rows
+        vmaskmovps ymm6,ymm7,YMMWORD PTR [rsi]
+        vmulps  ymm1,ymm2,ym...
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `vmovd`
+
+```
+        and     eax,7
+        vmovd   xmm7,eax
+        vshufps xmm7,xmm7,xmm7,0
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `vmovups`
+
+```
+        vaddps  ymm6,ymm6,ymm8
+        vmovups YMMWORD PTR [rdx],ymm1
+        vmovups YMMWORD PTR [rdx+32],ymm6
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `vmulps`
+
+```
+        lea     rbx,[rsi+r9*2]              # compute matrix B plus 2 rows
+        vmulps  ymm1,ymm2,YMMWORD PTR [rsi]
+        vmulps  ymm6,ymm2,YMMWO...
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `vpcmpgtd`
+
+```
+        vshufps xmm7,xmm7,xmm7,0
+        vpcmpgtd xmm6,xmm7,XMMWORD PTR C_UNDERSCORE(MlasMaskMoveAvx)[rip+16]
+        vpcmpgtd xmm7,xmm7,XMMWORD PTR C...
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `vshufps`
+
+```
+        vcmpeqss xmm0,xmm1,xmm0
+        vshufps xmm0,xmm0,xmm0,0
+        vinsertf128 ymm0,ymm0,xmm0,1
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `vxorps`
+
+```
+
+        vxorps  xmm1,xmm1,xmm1
+        vcmpeqss xmm0,xmm1,xmm0
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `vzeroupper`
+
+```
+.LExitKernel:
+        vzeroupper
+        pop     rbx
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+
+## X
+
+### `XMMWORD`
+
+```
+        vshufps xmm7,xmm7,xmm7,0
+        vpcmpgtd xmm6,xmm7,XMMWORD PTR C_UNDERSCORE(MlasMaskMoveAvx)[rip+16]
+        vpcmpgtd xmm7,xmm7,XMMWORD PTR C...
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `xmm0`
+
+```
+
+    Beta (xmm0) - Supplies the scalar beta multiplier (see SGEMM definition).
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `xmm1`
+
+```
+
+        vxorps  xmm1,xmm1,xmm1
+        vcmpeqss xmm0,xmm1,xmm0
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `xmm6`
+
+```
+        vshufps xmm7,xmm7,xmm7,0
+        vpcmpgtd xmm6,xmm7,XMMWORD PTR C_UNDERSCORE(MlasMaskMoveAvx)[rip+16]
+        vpcmpgtd xmm7,xmm7,XMMWORD PTR C...
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `xmm7`
+
+```
+        and     eax,7
+        vmovd   xmm7,eax
+        vshufps xmm7,xmm7,xmm7,0
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+
+## Y
+
+### `YMMWORD`
+
+```
+        lea     rbx,[rsi+r9*2]              # compute matrix B plus 2 rows
+        vmulps  ymm1,ymm2,YMMWORD PTR [rsi]
+        vmulps  ymm6,ymm2,YMMWO...
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `ymm0`
+
+```
+        vshufps xmm0,xmm0,xmm0,0
+        vinsertf128 ymm0,ymm0,xmm0,1
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `ymm1`
+
+```
+        lea     rbx,[rsi+r9*2]              # compute matrix B plus 2 rows
+        vmulps  ymm1,ymm2,YMMWORD PTR [rsi]
+        vmulps  ymm6,ymm2,YMMWO...
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `ymm2`
+
+```
+.LProcessRowLoop4:
+        vbroadcastss ymm2,DWORD PTR [rdi]
+        mov     rax,r8                      # reload CountN
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `ymm3`
+
+```
+        mov     rax,r8                      # reload CountN
+        vbroadcastss ymm3,DWORD PTR [rdi+4]
+        mov     rsi,r11                     # ...
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `ymm4`
+
+```
+        mov     rsi,r11                     # reload matrix B
+        vbroadcastss ymm4,DWORD PTR [rdi+8]
+        mov     rdx,r10                     ...
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `ymm5`
+
+```
+        mov     rdx,r10                     # reload matrix C
+        vbroadcastss ymm5,DWORD PTR [rdi+12]
+        add     rdi,4*4                    ...
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `ymm6`
+
+```
+        vmulps  ymm1,ymm2,YMMWORD PTR [rsi]
+        vmulps  ymm6,ymm2,YMMWORD PTR [rsi+32]
+        vmulps  ymm8,ymm3,YMMWORD PTR [rsi+r9]
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `ymm7`
+
+```
+        vpcmpgtd xmm7,xmm7,XMMWORD PTR C_UNDERSCORE(MlasMaskMoveAvx)[rip]
+        vinsertf128 ymm7,ymm7,xmm6,1
+
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+### `ymm8`
+
+```
+        vmulps  ymm6,ymm2,YMMWORD PTR [rsi+32]
+        vmulps  ymm8,ymm3,YMMWORD PTR [rsi+r9]
+        vaddps  ymm1,ymm1,ymm8
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+
+## Z
+
+### `zeroing`
+
+```
+//
+// Compute the initial results mask for zeroing or accumulate mode.
+//
+```
+
+[↑ Back to docs](SgemmKernelM1Avx_S_docs.md)
+
+
+---
+*Generated by Repo Book Generator v1.0.0*

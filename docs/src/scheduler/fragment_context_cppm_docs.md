@@ -1,0 +1,277 @@
+# Documentation: fragment_context.cppm
+
+## File Metadata
+
+- **Path:** `src/scheduler/fragment_context.cppm`
+- **Size:** 6,936 bytes
+- **Lines:** 234
+- **Type:** text
+- **Encoding:** utf-8
+- **MIME Type:** None
+
+## Source Code
+
+```
+// Copyright(C) 2023 InfiniFlow, Inc. All rights reserved.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     https://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+export module infinity_core:fragment_context;
+
+import :fragment_task;
+import :profiler;
+import :physical_operator;
+import :physical_source;
+import :physical_sink;
+import :data_table;
+import :data_block;
+import :knn_scan_data;
+import :create_index_data;
+import :compact_state_data;
+import :query_context;
+
+import std.compat;
+import third_party;
+
+namespace infinity {
+
+export class PlanFragment;
+export class FragmentContext;
+
+export enum class FragmentType {
+    kInvalid,
+    kSerialMaterialize,
+    kParallelMaterialize,
+    kParallelStream,
+};
+
+export std::string FragmentType2String(FragmentType type) {
+    switch (type) {
+        case FragmentType::kInvalid:
+            return std::string("Invalid");
+        case FragmentType::kSerialMaterialize:
+            return std::string("SerialMaterialize");
+        case FragmentType::kParallelMaterialize:
+            return std::string("ParallelMaterialize");
+        case FragmentType::kParallelStream:
+            return std::string("ParallelStream");
+    }
+}
+
+export class Notifier {
+    size_t all_task_n_ = 0;
+    bool error_ = false;
+    FragmentContext *error_fragment_ctx_ = nullptr;
+
+    std::mutex locker_{};
+    std::condition_variable cv_{};
+
+    bool Check() const { return all_task_n_ == 0; };
+
+public:
+    void SetTaskN(size_t all_task_n) { all_task_n_ = all_task_n; }
+
+    void Wait() {
+        std::unique_lock<std::mutex> lk(locker_);
+        cv_.wait(lk, [&] { return this->Check(); });
+    }
+
+    bool StartTask() {
+        std::unique_lock<std::mutex> lk(locker_);
+        return !error_;
+    }
+
+    void SetError(FragmentContext *fragment_ctx) {
+        std::unique_lock<std::mutex> lk(locker_);
+        if (!error_) {
+            error_fragment_ctx_ = fragment_ctx;
+            error_ = true;
+        }
+    }
+
+    void FinishTask() {
+        std::unique_lock<std::mutex> lk(locker_);
+        --all_task_n_;
+        if (this->Check()) {
+            cv_.notify_one();
+        }
+    }
+
+    FragmentContext *error_fragment_ctx() const { return error_fragment_ctx_; }
+};
+
+export class FragmentContext {
+public:
+    static void BuildTask(QueryContext *query_context, FragmentContext *parent_context, PlanFragment *plan_fragment_ptr, Notifier *notifier);
+
+public:
+    explicit FragmentContext(PlanFragment *plan_fragment_ptr, QueryContext *query_context, Notifier *notifier);
+
+    virtual ~FragmentContext();
+
+    inline void IncreaseTask() { unfinished_task_n_.fetch_add(1); }
+
+    inline void FlushProfiler(TaskProfiler &profiler) {
+        if (profiler.Enable()) {
+            query_context_->FlushProfiler(std::move(profiler));
+        }
+    }
+
+    bool TryFinishFragment();
+
+    std::vector<PhysicalOperator *> &GetOperators();
+
+    [[nodiscard]] PhysicalSink *GetSinkOperator() const;
+
+    [[nodiscard]] PhysicalSource *GetSourceOperator() const;
+
+    void CreateTasks(i64 parallel_count, i64 operator_count, FragmentContext *parent_context);
+
+    inline std::vector<std::unique_ptr<FragmentTask>> &Tasks() { return tasks_; }
+
+    [[nodiscard]] inline bool IsMaterialize() const {
+        return fragment_type_ == FragmentType::kSerialMaterialize || fragment_type_ == FragmentType::kParallelMaterialize;
+    }
+
+    inline std::shared_ptr<DataTable> GetResult() {
+        notifier_->Wait();
+
+        if (notifier_->error_fragment_ctx() != nullptr) {
+            return notifier_->error_fragment_ctx()->GetResultInternal();
+        }
+
+        return GetResultInternal();
+    }
+
+    inline QueryContext *query_context() { return query_context_; }
+
+    inline PlanFragment *plan_fragment_ptr() { return plan_fragment_ptr_; }
+
+    [[nodiscard]] inline FragmentType ContextType() const { return fragment_type_; }
+
+    void DumpFragmentCtx();
+
+    Notifier *notifier() { return notifier_; }
+
+private:
+    bool TryStartFragment() {
+        u64 unfinished_child = unfinished_child_n_.fetch_sub(1);
+        return unfinished_child == 1;
+    }
+
+    bool TryFinishFragmentInner() {
+        u64 unfinished_task = unfinished_task_n_.fetch_sub(1);
+        return unfinished_task == 1;
+    }
+
+    void MakeSourceState(i64 parallel_count);
+
+    void MakeSinkState(i64 parallel_count);
+
+protected:
+    virtual std::shared_ptr<DataTable> GetResultInternal() = 0;
+
+protected:
+    Notifier *notifier_{};
+
+    PlanFragment *plan_fragment_ptr_{};
+
+    QueryContext *query_context_{};
+
+    std::vector<std::unique_ptr<FragmentTask>> tasks_{};
+
+    std::vector<std::shared_ptr<DataBlock>> data_array_{};
+
+    FragmentType fragment_type_{FragmentType::kInvalid};
+
+    std::atomic_uint64_t unfinished_task_n_{0};
+    std::atomic_uint64_t unfinished_child_n_{0};
+};
+
+export class SerialMaterializedFragmentCtx final : public FragmentContext {
+public:
+    explicit inline SerialMaterializedFragmentCtx(PlanFragment *plan_fragment_ptr, QueryContext *query_context, Notifier *notifier)
+        : FragmentContext(plan_fragment_ptr, query_context, notifier) {}
+
+    ~SerialMaterializedFragmentCtx() final = default;
+
+    std::shared_ptr<DataTable> GetResultInternal() final;
+
+public:
+    std::unique_ptr<KnnScanSharedData> knn_scan_shared_data_{};
+
+    std::shared_ptr<CompactStateData> compact_state_data_{};
+};
+
+export class ParallelMaterializedFragmentCtx final : public FragmentContext {
+public:
+    explicit inline ParallelMaterializedFragmentCtx(PlanFragment *plan_fragment_ptr, QueryContext *query_context, Notifier *notifier)
+        : FragmentContext(plan_fragment_ptr, query_context, notifier) {}
+
+    ~ParallelMaterializedFragmentCtx() final = default;
+
+    std::shared_ptr<DataTable> GetResultInternal() final;
+
+public:
+    std::unique_ptr<KnnScanSharedData> knn_scan_shared_data_{};
+
+    std::shared_ptr<CompactStateData> compact_state_data_{};
+
+protected:
+    std::unordered_map<u64, std::vector<std::shared_ptr<DataBlock>>> task_results_{};
+};
+
+export class ParallelStreamFragmentCtx final : public FragmentContext {
+public:
+    explicit inline ParallelStreamFragmentCtx(PlanFragment *plan_fragment_ptr, QueryContext *query_context, Notifier *notifier)
+        : FragmentContext(plan_fragment_ptr, query_context, notifier) {}
+
+    ~ParallelStreamFragmentCtx() final = default;
+
+    std::shared_ptr<DataTable> GetResultInternal() final;
+
+protected:
+    std::unordered_map<u64, std::vector<std::shared_ptr<DataBlock>>> task_results_{};
+};
+
+} // namespace infinity
+
+```
+
+
+
+## Overview
+
+Source file containing 565 words across 234 lines.
+
+## Detailed Analysis
+
+- Contains 8 class definition(s)
+- Contains 14 import/include statement(s)
+
+## Keywords Extracted
+
+Total keywords: 188
+
+See `fragment_context_cppm_kw.md` for detailed keyword index.
+
+## Related Files
+
+No explicit file references detected.
+
+## Testing & Usage
+
+Refer to project documentation for usage instructions.
+
+---
+*Generated by Repo Book Generator v1.0.0*

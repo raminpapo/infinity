@@ -1,0 +1,639 @@
+# Documentation: integer_cast.cppm
+
+## File Metadata
+
+- **Path:** `src/function/cast/integer_cast.cppm`
+- **Size:** 17,146 bytes
+- **Lines:** 596
+- **Type:** text
+- **Encoding:** utf-8
+- **MIME Type:** None
+
+## Source Code
+
+```
+// Copyright(C) 2023 InfiniFlow, Inc. All rights reserved.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     https://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+export module infinity_core:integer_cast;
+
+import :bound_cast_func;
+import :column_vector_cast;
+import :infinity_exception;
+import :column_vector;
+import :vector_buffer;
+import :status;
+
+import internal_types;
+import data_type;
+import logical_type;
+
+namespace infinity {
+
+export struct IntegerTryCastToFixlen;
+export struct IntegerTryCastToVarlen;
+
+export template <class SourceType>
+inline BoundCastFunc BindIntegerCast(const DataType &source, const DataType &target) {
+    if (source.type() == target.type()) {
+        UnrecoverableError("Can't cast from the same type");
+    }
+    switch (target.type()) {
+        case LogicalType::kTinyInt: {
+            return BoundCastFunc(&ColumnVectorCast::TryCastColumnVector<SourceType, TinyIntT, IntegerTryCastToFixlen>);
+        }
+        case LogicalType::kSmallInt: {
+            return BoundCastFunc(&ColumnVectorCast::TryCastColumnVector<SourceType, SmallIntT, IntegerTryCastToFixlen>);
+        }
+        case LogicalType::kInteger: {
+            return BoundCastFunc(&ColumnVectorCast::TryCastColumnVector<SourceType, IntegerT, IntegerTryCastToFixlen>);
+        }
+        case LogicalType::kBigInt: {
+            return BoundCastFunc(&ColumnVectorCast::TryCastColumnVector<SourceType, BigIntT, IntegerTryCastToFixlen>);
+        }
+        case LogicalType::kHugeInt: {
+            return BoundCastFunc(&ColumnVectorCast::TryCastColumnVector<SourceType, HugeIntT, IntegerTryCastToFixlen>);
+        }
+        case LogicalType::kFloat: {
+            return BoundCastFunc(&ColumnVectorCast::TryCastColumnVector<SourceType, FloatT, IntegerTryCastToFixlen>);
+        }
+        case LogicalType::kDouble: {
+            return BoundCastFunc(&ColumnVectorCast::TryCastColumnVector<SourceType, DoubleT, IntegerTryCastToFixlen>);
+        }
+        case LogicalType::kFloat16: {
+            return BoundCastFunc(&ColumnVectorCast::TryCastColumnVector<SourceType, Float16T, IntegerTryCastToFixlen>);
+        }
+        case LogicalType::kBFloat16: {
+            return BoundCastFunc(&ColumnVectorCast::TryCastColumnVector<SourceType, BFloat16T, IntegerTryCastToFixlen>);
+        }
+        case LogicalType::kDecimal: {
+            return BoundCastFunc(&ColumnVectorCast::TryCastColumnVector<SourceType, DecimalT, IntegerTryCastToFixlen>);
+        }
+        case LogicalType::kVarchar: {
+            return BoundCastFunc(&ColumnVectorCast::TryCastColumnVectorToVarlen<SourceType, VarcharT, IntegerTryCastToVarlen>);
+        }
+        default: {
+            RecoverableError(Status::NotSupport(fmt::format("Attempt to cast from {} to {}", source.ToString(), target.ToString())));
+        }
+    }
+    return BoundCastFunc(nullptr);
+}
+
+struct IntegerTryCastToFixlen {
+    template <typename SourceType, typename TargetType>
+    static inline bool Run(SourceType, TargetType &) {
+        UnrecoverableError(
+            fmt::format("Not support to cast from {} to {}", DataType::TypeToString<SourceType>(), DataType::TypeToString<TargetType>()));
+        return false;
+    }
+};
+
+struct IntegerTryCastToVarlen {
+    template <typename SourceType, typename TargetType>
+    static inline bool Run(SourceType, TargetType &, ColumnVector *) {
+        UnrecoverableError(
+            fmt::format("Not support to cast from {} to {}", DataType::TypeToString<SourceType>(), DataType::TypeToString<TargetType>()));
+        return false;
+    }
+};
+
+// Cast u8 to other numeric type
+template <>
+inline bool IntegerTryCastToFixlen::Run(u8 source, TinyIntT &target) {
+    target = source;
+    return true;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(u8 source, SmallIntT &target) {
+    target = source;
+    return true;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(u8 source, IntegerT &target) {
+    target = source;
+    return true;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(u8 source, BigIntT &target) {
+    target = source;
+    return true;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(u8 source, HugeIntT &target) {
+    target.lower = source;
+    target.upper = (source < 0) * -1;
+    return true;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(u8 source, FloatT &target) {
+    target = source;
+    return true;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(u8 source, DoubleT &target) {
+    target = source;
+    return true;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(u8 source, Float16T &target) {
+    target = static_cast<float>(source);
+    return true;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(u8 source, BFloat16T &target) {
+    target = static_cast<float>(source);
+    return true;
+}
+
+// TODO
+template <>
+inline bool IntegerTryCastToFixlen::Run(u8, DecimalT &) {
+    UnrecoverableError("Not implemented");
+    return false;
+}
+
+// Cast u8 to VarcharT type
+template <>
+inline bool IntegerTryCastToVarlen::Run(u8 source, VarcharT &target, ColumnVector *) {
+    if (source == 0) {
+        target.short_.data_[0] = '0';
+        target.length_ = 1;
+        return true;
+    }
+    // TODO: High performance itoa needed here.
+    std::string tmp_str = std::to_string(source);
+    target.length_ = static_cast<u32>(tmp_str.size());
+    if (target.length_ > VARCHAR_INLINE_LEN) {
+        UnrecoverableError("Integer digits number should less than 14.");
+    }
+    std::memcpy(target.short_.data_, tmp_str.c_str(), target.length_);
+    return true;
+}
+
+// Cast TinyInt to other numeric type
+template <>
+inline bool IntegerTryCastToFixlen::Run(TinyIntT source, u8 &target) {
+    target = source;
+    return true;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(TinyIntT source, SmallIntT &target) {
+    target = source;
+    return true;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(TinyIntT source, IntegerT &target) {
+    target = source;
+    return true;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(TinyIntT source, BigIntT &target) {
+    target = source;
+    return true;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(TinyIntT source, HugeIntT &target) {
+    target.lower = source;
+    target.upper = (source < 0) * -1;
+    return true;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(TinyIntT source, FloatT &target) {
+    target = source;
+    return true;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(TinyIntT source, DoubleT &target) {
+    target = source;
+    return true;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(TinyIntT source, Float16T &target) {
+    target = static_cast<float>(source);
+    return true;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(TinyIntT source, BFloat16T &target) {
+    target = static_cast<float>(source);
+    return true;
+}
+
+// TODO
+template <>
+inline bool IntegerTryCastToFixlen::Run(TinyIntT, DecimalT &) {
+    UnrecoverableError("Not implemented");
+    return false;
+}
+
+// Cast TinyIntT to VarcharT type
+template <>
+inline bool IntegerTryCastToVarlen::Run(TinyIntT source, VarcharT &target, ColumnVector *) {
+    if (source == 0) {
+        target.short_.data_[0] = '0';
+        target.length_ = 1;
+        return true;
+    }
+    // TODO: High performance itoa needed here.
+    std::string tmp_str = std::to_string(source);
+    target.length_ = static_cast<u32>(tmp_str.size());
+    if (target.length_ > VARCHAR_INLINE_LEN) {
+        UnrecoverableError("Integer digits number should less than 14.");
+    }
+    std::memcpy(target.short_.data_, tmp_str.c_str(), target.length_);
+    return true;
+}
+
+// Cast SmallInt to other numeric type
+template <>
+inline bool IntegerTryCastToFixlen::Run(SmallIntT source, u8 &target) {
+    if (source < 0 || source > std::numeric_limits<u8>::max()) {
+        return false;
+    }
+    target = static_cast<u8>(source);
+    return true;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(SmallIntT source, TinyIntT &target) {
+    if (source < std::numeric_limits<i8>::min() || source > std::numeric_limits<i8>::max()) {
+        return false;
+    }
+    target = static_cast<TinyIntT>(source);
+    return true;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(SmallIntT source, IntegerT &target) {
+    target = source;
+    return true;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(SmallIntT source, BigIntT &target) {
+    target = source;
+    return true;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(SmallIntT source, HugeIntT &target) {
+    target.lower = source;
+    target.upper = (source < 0) * -1;
+    return true;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(SmallIntT source, FloatT &target) {
+    target = source;
+    return true;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(SmallIntT source, DoubleT &target) {
+    target = source;
+    return true;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(SmallIntT source, Float16T &target) {
+    target = static_cast<float>(source);
+    return true;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(SmallIntT source, BFloat16T &target) {
+    target = static_cast<float>(source);
+    return true;
+}
+
+// TODO
+template <>
+inline bool IntegerTryCastToFixlen::Run(SmallIntT, DecimalT &) {
+    UnrecoverableError("Not implement: IntegerTryCastToFixlen::Run");
+    return false;
+}
+
+// Cast SmallIntT to VarcharT type
+template <>
+inline bool IntegerTryCastToVarlen::Run(SmallIntT source, VarcharT &target, ColumnVector *) {
+    if (source == 0) {
+        target.short_.data_[0] = '0';
+        target.length_ = 1;
+        return true;
+    }
+    // TODO: High performance itoa needed here.
+    std::string tmp_str = std::to_string(source);
+    target.length_ = static_cast<u32>(tmp_str.size());
+    if (target.length_ > VARCHAR_INLINE_LEN) {
+        UnrecoverableError("Integer digits number should less than 14.");
+    }
+    std::memcpy(target.short_.data_, tmp_str.c_str(), target.length_);
+    return true;
+}
+
+// Cast Integer to other numeric type
+template <>
+inline bool IntegerTryCastToFixlen::Run(IntegerT source, u8 &target) {
+    if (source < 0 || source > std::numeric_limits<u8>::max()) {
+        return false;
+    }
+    target = static_cast<u8>(source);
+    return true;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(IntegerT source, TinyIntT &target) {
+    if (source < std::numeric_limits<i8>::min() || source > std::numeric_limits<i8>::max()) {
+        return false;
+    }
+    target = static_cast<TinyIntT>(source);
+    return true;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(IntegerT source, SmallIntT &target) {
+    if (source < std::numeric_limits<i16>::min() || source > std::numeric_limits<i16>::max()) {
+        return false;
+    }
+    target = static_cast<SmallIntT>(source);
+    return true;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(IntegerT source, BigIntT &target) {
+    target = source;
+    return true;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(IntegerT source, HugeIntT &target) {
+    target.lower = source;
+    target.upper = (source < 0) * -1;
+    return true;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(IntegerT source, FloatT &target) {
+    target = source;
+    return true;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(IntegerT source, DoubleT &target) {
+    target = source;
+    return true;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(IntegerT source, Float16T &target) {
+    target = static_cast<float>(source);
+    return true;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(IntegerT source, BFloat16T &target) {
+    target = static_cast<float>(source);
+    return true;
+}
+
+// TODO
+template <>
+inline bool IntegerTryCastToFixlen::Run(IntegerT, DecimalT &) {
+    UnrecoverableError("Not implement: IntegerTryCastToFixlen::Run");
+    return false;
+}
+
+// Cast IntegerT to VarcharT type
+template <>
+inline bool IntegerTryCastToVarlen::Run(IntegerT source, VarcharT &target, ColumnVector *) {
+    if (source == 0) {
+        target.short_.data_[0] = '0';
+        target.length_ = 1;
+        return true;
+    }
+    // TODO: High performance itoa needed here.
+    std::string tmp_str = std::to_string(source);
+    target.length_ = static_cast<u32>(tmp_str.size());
+    if (target.length_ > VARCHAR_INLINE_LEN) {
+        UnrecoverableError("Integer digits number should less than 14.");
+    }
+    std::memcpy(target.short_.data_, tmp_str.c_str(), target.length_);
+    return true;
+}
+
+// Cast BigInt to other numeric type
+template <>
+inline bool IntegerTryCastToFixlen::Run(BigIntT source, u8 &target) {
+    if (source < 0 || source > std::numeric_limits<u8>::max()) {
+        return false;
+    }
+    target = static_cast<u8>(source);
+    return true;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(BigIntT source, TinyIntT &target) {
+    if (source < std::numeric_limits<i8>::min() || source > std::numeric_limits<i8>::max()) {
+        return false;
+    }
+    target = static_cast<TinyIntT>(source);
+    return true;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(BigIntT source, SmallIntT &target) {
+    if (source < std::numeric_limits<i16>::min() || source > std::numeric_limits<i16>::max()) {
+        return false;
+    }
+    target = static_cast<SmallIntT>(source);
+    return true;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(BigIntT source, IntegerT &target) {
+    if (source < std::numeric_limits<i32>::min() || source > std::numeric_limits<i32>::max()) {
+        return false;
+    }
+    target = static_cast<IntegerT>(source);
+    return true;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(BigIntT source, HugeIntT &target) {
+    target.lower = source;
+    target.upper = (source < 0) * -1;
+    return true;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(BigIntT source, FloatT &target) {
+    target = source;
+    return true;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(BigIntT source, DoubleT &target) {
+    target = source;
+    return true;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(BigIntT source, Float16T &target) {
+    target = static_cast<float>(source);
+    return true;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(BigIntT source, BFloat16T &target) {
+    target = static_cast<float>(source);
+    return true;
+}
+
+// TODO
+template <>
+inline bool IntegerTryCastToFixlen::Run(BigIntT, DecimalT &) {
+    UnrecoverableError("Not implement: IntegerTryCastToFixlen::Run");
+    return false;
+}
+
+// Cast integer to varlen type
+template <>
+inline bool IntegerTryCastToVarlen::Run(BigIntT source, VarcharT &target, ColumnVector *vector_ptr) {
+    if (source == 0) {
+        target.short_.data_[0] = '0';
+        target.length_ = 1;
+        return true;
+    }
+    // TODO: High performance itoa needed here.
+    std::string tmp_str = std::to_string(source);
+    vector_ptr->AppendVarcharInner({tmp_str.data(), tmp_str.size()}, target);
+
+    return true;
+}
+
+// TODO: Cast HugeInt to other numeric type
+template <>
+inline bool IntegerTryCastToFixlen::Run(HugeIntT, u8 &) {
+    UnrecoverableError("Not implement: IntegerTryCastToFixlen::Run");
+    return false;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(HugeIntT, TinyIntT &) {
+    UnrecoverableError("Not implement: IntegerTryCastToFixlen::Run");
+    return false;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(HugeIntT, SmallIntT &) {
+    UnrecoverableError("Not implement: IntegerTryCastToFixlen::Run");
+    return false;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(HugeIntT, IntegerT &) {
+    UnrecoverableError("Not implement: IntegerTryCastToFixlen::Run");
+    return false;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(HugeIntT, BigIntT &) {
+    UnrecoverableError("Not implement: IntegerTryCastToFixlen::Run");
+    return false;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(HugeIntT, FloatT &) {
+    UnrecoverableError("Not implement: IntegerTryCastToFixlen::Run");
+    return false;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(HugeIntT, DoubleT &) {
+    UnrecoverableError("Not implemented");
+    return false;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(HugeIntT, Float16T &) {
+    UnrecoverableError("Not implemented");
+    return false;
+}
+
+template <>
+inline bool IntegerTryCastToFixlen::Run(HugeIntT, BFloat16T &) {
+    UnrecoverableError("Not implemented");
+    return false;
+}
+
+// TODO
+template <>
+inline bool IntegerTryCastToFixlen::Run(HugeIntT, DecimalT &) {
+    UnrecoverableError("Not implemented");
+    return false;
+}
+
+// Cast integer to varlen type
+template <>
+inline bool IntegerTryCastToVarlen::Run(HugeIntT, VarcharT &, ColumnVector *) {
+    UnrecoverableError("Not implemented");
+    return false;
+}
+
+} // namespace infinity
+
+```
+
+
+
+## Overview
+
+Source file containing 1728 words across 596 lines.
+
+## Detailed Analysis
+
+- Contains 1 class definition(s)
+- Contains 10 import/include statement(s)
+
+## Keywords Extracted
+
+Total keywords: 175
+
+See `integer_cast_cppm_kw.md` for detailed keyword index.
+
+## Related Files
+
+No explicit file references detected.
+
+## Testing & Usage
+
+Refer to project documentation for usage instructions.
+
+---
+*Generated by Repo Book Generator v1.0.0*

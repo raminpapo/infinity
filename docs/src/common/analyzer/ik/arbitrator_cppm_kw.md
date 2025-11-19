@@ -1,0 +1,397 @@
+# Keywords Index: arbitrator.cppm
+
+**Source:** `src/common/analyzer/ik/arbitrator.cppm`
+**Total Keywords:** 34
+
+---
+
+
+## A
+
+### `AnalyzeContext`
+
+```
+
+    void Process(AnalyzeContext *context, bool use_smart);
+
+```
+
+[↑ Back to docs](arbitrator_cppm_docs.md)
+
+### `analyze_context`
+
+```
+
+import :analyze_context;
+import :lexeme;
+```
+
+[↑ Back to docs](arbitrator_cppm_docs.md)
+
+### `arbitrator`
+
+```
+
+export module infinity_core:arbitrator;
+
+```
+
+[↑ Back to docs](arbitrator_cppm_docs.md)
+
+
+## B
+
+### `BackPath`
+
+```
+
+    void BackPath(Lexeme *l, LexemePath *option);
+};
+```
+
+[↑ Back to docs](arbitrator_cppm_docs.md)
+
+### `bool`
+
+```
+
+    void Process(AnalyzeContext *context, bool use_smart);
+
+```
+
+[↑ Back to docs](arbitrator_cppm_docs.md)
+
+
+## C
+
+### `Cell`
+
+```
+private:
+    LexemePath *Judge(QuickSortSet::Cell *lexeme_cell, int fulltext_length);
+
+```
+
+[↑ Back to docs](arbitrator_cppm_docs.md)
+
+### `class`
+
+```
+
+export class IKArbitrator {
+public:
+```
+
+[↑ Back to docs](arbitrator_cppm_docs.md)
+
+### `context`
+
+```
+
+import :analyze_context;
+import :lexeme;
+```
+
+[↑ Back to docs](arbitrator_cppm_docs.md)
+
+
+## E
+
+### `export`
+
+```
+
+export module infinity_core:arbitrator;
+
+```
+
+[↑ Back to docs](arbitrator_cppm_docs.md)
+
+
+## F
+
+### `ForwardPath`
+
+```
+
+    std::stack<QuickSortSet::Cell *> ForwardPath(QuickSortSet::Cell *lexeme_cell, LexemePath *option);
+
+```
+
+[↑ Back to docs](arbitrator_cppm_docs.md)
+
+### `fulltext_length`
+
+```
+private:
+    LexemePath *Judge(QuickSortSet::Cell *lexeme_cell, int fulltext_length);
+
+```
+
+[↑ Back to docs](arbitrator_cppm_docs.md)
+
+
+## I
+
+### `IKArbitrator`
+
+```
+
+export class IKArbitrator {
+public:
+```
+
+[↑ Back to docs](arbitrator_cppm_docs.md)
+
+### `import`
+
+```
+
+import :analyze_context;
+import :lexeme;
+```
+
+[↑ Back to docs](arbitrator_cppm_docs.md)
+
+### `infinity`
+
+```
+
+export module infinity_core:arbitrator;
+
+```
+
+[↑ Back to docs](arbitrator_cppm_docs.md)
+
+### `infinity_core`
+
+```
+
+export module infinity_core:arbitrator;
+
+```
+
+[↑ Back to docs](arbitrator_cppm_docs.md)
+
+### `int`
+
+```
+private:
+    LexemePath *Judge(QuickSortSet::Cell *lexeme_cell, int fulltext_length);
+
+```
+
+[↑ Back to docs](arbitrator_cppm_docs.md)
+
+
+## J
+
+### `Judge`
+
+```
+private:
+    LexemePath *Judge(QuickSortSet::Cell *lexeme_cell, int fulltext_length);
+
+```
+
+[↑ Back to docs](arbitrator_cppm_docs.md)
+
+
+## L
+
+### `Lexeme`
+
+```
+private:
+    LexemePath *Judge(QuickSortSet::Cell *lexeme_cell, int fulltext_length);
+
+```
+
+[↑ Back to docs](arbitrator_cppm_docs.md)
+
+### `LexemePath`
+
+```
+private:
+    LexemePath *Judge(QuickSortSet::Cell *lexeme_cell, int fulltext_length);
+
+```
+
+[↑ Back to docs](arbitrator_cppm_docs.md)
+
+### `lexeme`
+
+```
+import :analyze_context;
+import :lexeme;
+import :lexeme_path;
+```
+
+[↑ Back to docs](arbitrator_cppm_docs.md)
+
+### `lexeme_cell`
+
+```
+private:
+    LexemePath *Judge(QuickSortSet::Cell *lexeme_cell, int fulltext_length);
+
+```
+
+[↑ Back to docs](arbitrator_cppm_docs.md)
+
+### `lexeme_path`
+
+```
+import :lexeme;
+import :lexeme_path;
+import :quick_sort_set;
+```
+
+[↑ Back to docs](arbitrator_cppm_docs.md)
+
+
+## M
+
+### `module`
+
+```
+module;
+
+```
+
+[↑ Back to docs](arbitrator_cppm_docs.md)
+
+
+## N
+
+### `namespace`
+
+```
+
+namespace infinity {
+
+```
+
+[↑ Back to docs](arbitrator_cppm_docs.md)
+
+
+## O
+
+### `option`
+
+```
+
+    std::stack<QuickSortSet::Cell *> ForwardPath(QuickSortSet::Cell *lexeme_cell, LexemePath *option);
+
+```
+
+[↑ Back to docs](arbitrator_cppm_docs.md)
+
+
+## P
+
+### `Process`
+
+```
+
+    void Process(AnalyzeContext *context, bool use_smart);
+
+```
+
+[↑ Back to docs](arbitrator_cppm_docs.md)
+
+### `private`
+
+```
+
+private:
+    LexemePath *Judge(QuickSortSet::Cell *lexeme_cell, int fulltext_length);
+```
+
+[↑ Back to docs](arbitrator_cppm_docs.md)
+
+### `public`
+
+```
+export class IKArbitrator {
+public:
+    IKArbitrator() {}
+```
+
+[↑ Back to docs](arbitrator_cppm_docs.md)
+
+
+## Q
+
+### `QuickSortSet`
+
+```
+private:
+    LexemePath *Judge(QuickSortSet::Cell *lexeme_cell, int fulltext_length);
+
+```
+
+[↑ Back to docs](arbitrator_cppm_docs.md)
+
+### `quick_sort_set`
+
+```
+import :lexeme_path;
+import :quick_sort_set;
+
+```
+
+[↑ Back to docs](arbitrator_cppm_docs.md)
+
+
+## S
+
+### `stack`
+
+```
+
+    std::stack<QuickSortSet::Cell *> ForwardPath(QuickSortSet::Cell *lexeme_cell, LexemePath *option);
+
+```
+
+[↑ Back to docs](arbitrator_cppm_docs.md)
+
+### `std`
+
+```
+
+import std;
+
+```
+
+[↑ Back to docs](arbitrator_cppm_docs.md)
+
+
+## U
+
+### `use_smart`
+
+```
+
+    void Process(AnalyzeContext *context, bool use_smart);
+
+```
+
+[↑ Back to docs](arbitrator_cppm_docs.md)
+
+
+## V
+
+### `void`
+
+```
+
+    void Process(AnalyzeContext *context, bool use_smart);
+
+```
+
+[↑ Back to docs](arbitrator_cppm_docs.md)
+
+
+---
+*Generated by Repo Book Generator v1.0.0*

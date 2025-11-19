@@ -1,0 +1,162 @@
+# Documentation: compact_segments_task_ut.cpp
+
+## File Metadata
+
+- **Path:** `src/unit_test/storage/bg_task/compact_segments_task_ut.cpp`
+- **Size:** 4,675 bytes
+- **Lines:** 119
+- **Type:** text
+- **Encoding:** utf-8
+- **MIME Type:** text/x-c++src
+
+## Source Code
+
+```cpp
+// Copyright(C) 2023 InfiniFlow, Inc. All rights reserved.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     https://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+module;
+
+#include "unit_test/gtest_expand.h"
+
+module infinity_core:ut.compact_segments_task;
+
+import :ut.base_test;
+import :storage;
+import :infinity_context;
+import :status;
+import :buffer_manager;
+import :column_vector;
+import :table_def;
+import :value;
+import :physical_import;
+import :default_values;
+import :infinity_exception;
+import :base_table_ref;
+import :compaction_process;
+import :logger;
+import third_party;
+import :txn_state;
+import :data_block;
+import :new_txn_manager;
+import :new_txn;
+import :db_meta;
+import :table_meta;
+
+import global_resource_usage;
+import logical_type;
+import internal_types;
+import extra_ddl_info;
+import column_def;
+import data_type;
+import compilation_config;
+
+using namespace infinity;
+
+class CompactTaskTest : public BaseTestParamStr {
+protected:
+    void AddSegments(NewTxnManager *txn_mgr, const std::string &table_name, const std::vector<size_t> &segment_sizes) {
+        for (size_t segment_size : segment_sizes) {
+            for (size_t i = 0; i < segment_size; ++i) {
+                auto *txn = txn_mgr->BeginTxn(std::make_unique<std::string>("import"), TransactionType::kImport);
+                auto input_block = MakeInputBlock(Value::MakeInt(1), Value::MakeVarchar("abcdefghijklmnopqrstuvwxyz"), 8192);
+                std::vector<std::shared_ptr<DataBlock>> input_blocks = {input_block};
+                Status status = txn->Import("default_db", table_name, input_blocks);
+                EXPECT_TRUE(status.ok());
+                status = txn_mgr->CommitTxn(txn);
+                EXPECT_TRUE(status.ok());
+            }
+        }
+    }
+};
+
+INSTANTIATE_TEST_SUITE_P(TestWithDifferentParams,
+                         CompactTaskTest,
+                         ::testing::Values(BaseTestParamStr::NEW_BG_ON_CONFIG_PATH, BaseTestParamStr::NEW_VFS_OFF_BG_ON_CONFIG_PATH));
+
+TEST_P(CompactTaskTest, bg_compact) {
+    auto *storage = infinity::InfinityContext::instance().storage();
+    auto *txn_mgr = storage->new_txn_manager();
+
+    auto db_name = std::make_shared<std::string>("default_db");
+    auto column_def1 = std::make_shared<ColumnDef>(0, std::make_shared<DataType>(LogicalType::kInteger), "col1", std::set<ConstraintType>());
+    auto column_def2 = std::make_shared<ColumnDef>(1, std::make_shared<DataType>(LogicalType::kVarchar), "col2", std::set<ConstraintType>());
+    auto table_name = std::make_shared<std::string>("tb1");
+    auto table_def = TableDef::Make(db_name, table_name, std::make_shared<std::string>(), {column_def1, column_def2});
+
+    {
+        // create table
+        auto *txn = txn_mgr->BeginTxn(std::make_unique<std::string>("create table"), TransactionType::kCreateTable);
+        auto status = txn->CreateTable(*db_name, std::move(table_def), ConflictType::kIgnore);
+        EXPECT_TRUE(status.ok());
+
+        status = txn_mgr->CommitTxn(txn);
+        EXPECT_TRUE(status.ok());
+    }
+    std::vector<size_t> segment_sizes{1, 10};
+    size_t segment_count = std::accumulate(segment_sizes.begin(), segment_sizes.end(), 0);
+    this->AddSegments(txn_mgr, *table_name, segment_sizes);
+
+    i64 compact_interval = InfinityContext::instance().storage()->config()->CompactInterval();
+    LOG_INFO(fmt::format("compact_interval: {} seconds", compact_interval));
+    size_t last_seg_count = segment_count;
+
+    // Wait for the compact task to run
+    LOG_INFO("Wait for compact task to run");
+    sleep(compact_interval + 1);
+
+    // Check if the segment count has been reduced
+    auto *txn = txn_mgr->BeginTxn(std::make_unique<std::string>("check"), TransactionType::kRead);
+    std::shared_ptr<DBMeta> db_meta;
+    std::shared_ptr<TableMeta> table_meta;
+    TxnTimeStamp create_timestamp;
+    auto status = txn->GetTableMeta(*db_name, *table_name, db_meta, table_meta, create_timestamp);
+    EXPECT_TRUE(status.ok());
+
+    std::vector<SegmentID> *segment_ids_ptr = nullptr;
+    std::tie(segment_ids_ptr, status) = table_meta->GetSegmentIDs1();
+    EXPECT_TRUE(status.ok());
+    EXPECT_LT(segment_ids_ptr->size(), last_seg_count);
+    last_seg_count = segment_ids_ptr->size();
+}
+
+```
+
+
+
+## Overview
+
+C/C++ source file with header comments. See source code for implementation details.
+
+## Detailed Analysis
+
+- Contains 1 class definition(s)
+- Contains 30 import/include statement(s)
+
+## Keywords Extracted
+
+Total keywords: 195
+
+See `compact_segments_task_ut_cpp_kw.md` for detailed keyword index.
+
+## Related Files
+
+- `unit_test/gtest_expand.h`
+
+## Testing & Usage
+
+Refer to project documentation for usage instructions.
+
+---
+*Generated by Repo Book Generator v1.0.0*

@@ -1,0 +1,287 @@
+# Keywords Index: test_import_default.slt
+
+**Source:** `test/sql/dml/import/test_import_default.slt`
+**Total Keywords:** 25
+
+---
+
+
+## C
+
+### `COPY`
+
+```
+statement ok
+COPY test_import_default FROM '/var/infinity/test_data/pysdk_test_import_default.csv' WITH ( DELIMITER ',', FORMAT CSV );
+
+```
+
+[↑ Back to docs](test_import_default_slt_docs.md)
+
+### `CREATE`
+
+```
+statement ok
+CREATE TABLE test_import_default (c1 integer default 1, c2 integer default 4, c3 embedding(float, 3) default [1,2,3], c4 TensorArray(floa...
+```
+
+[↑ Back to docs](test_import_default_slt_docs.md)
+
+### `CSV`
+
+```
+statement ok
+COPY test_import_default FROM '/var/infinity/test_data/pysdk_test_import_default.csv' WITH ( DELIMITER ',', FORMAT CSV );
+
+```
+
+[↑ Back to docs](test_import_default_slt_docs.md)
+
+### `csv`
+
+```
+statement ok
+COPY test_import_default FROM '/var/infinity/test_data/pysdk_test_import_default.csv' WITH ( DELIMITER ',', FORMAT CSV );
+
+```
+
+[↑ Back to docs](test_import_default_slt_docs.md)
+
+
+## D
+
+### `DELIMITER`
+
+```
+statement ok
+COPY test_import_default FROM '/var/infinity/test_data/pysdk_test_import_default.csv' WITH ( DELIMITER ',', FORMAT CSV );
+
+```
+
+[↑ Back to docs](test_import_default_slt_docs.md)
+
+### `DROP`
+
+```
+statement ok
+DROP TABLE IF EXISTS test_import_default;
+
+```
+
+[↑ Back to docs](test_import_default_slt_docs.md)
+
+### `default`
+
+```
+statement ok
+DROP TABLE IF EXISTS test_import_default;
+
+```
+
+[↑ Back to docs](test_import_default_slt_docs.md)
+
+
+## E
+
+### `EXISTS`
+
+```
+statement ok
+DROP TABLE IF EXISTS test_import_default;
+
+```
+
+[↑ Back to docs](test_import_default_slt_docs.md)
+
+### `embedding`
+
+```
+statement ok
+CREATE TABLE test_import_default (c1 integer default 1, c2 integer default 4, c3 embedding(float, 3) default [1,2,3], c4 TensorArray(floa...
+```
+
+[↑ Back to docs](test_import_default_slt_docs.md)
+
+
+## F
+
+### `FORMAT`
+
+```
+statement ok
+COPY test_import_default FROM '/var/infinity/test_data/pysdk_test_import_default.csv' WITH ( DELIMITER ',', FORMAT CSV );
+
+```
+
+[↑ Back to docs](test_import_default_slt_docs.md)
+
+### `FROM`
+
+```
+statement ok
+COPY test_import_default FROM '/var/infinity/test_data/pysdk_test_import_default.csv' WITH ( DELIMITER ',', FORMAT CSV );
+
+```
+
+[↑ Back to docs](test_import_default_slt_docs.md)
+
+### `float`
+
+```
+statement ok
+CREATE TABLE test_import_default (c1 integer default 1, c2 integer default 4, c3 embedding(float, 3) default [1,2,3], c4 TensorArray(floa...
+```
+
+[↑ Back to docs](test_import_default_slt_docs.md)
+
+
+## I
+
+### `infinity`
+
+```
+statement ok
+COPY test_import_default FROM '/var/infinity/test_data/pysdk_test_import_default.csv' WITH ( DELIMITER ',', FORMAT CSV );
+
+```
+
+[↑ Back to docs](test_import_default_slt_docs.md)
+
+### `int`
+
+```
+statement ok
+CREATE TABLE test_import_default (c1 integer default 1, c2 integer default 4, c3 embedding(float, 3) default [1,2,3], c4 TensorArray(floa...
+```
+
+[↑ Back to docs](test_import_default_slt_docs.md)
+
+### `integer`
+
+```
+statement ok
+CREATE TABLE test_import_default (c1 integer default 1, c2 integer default 4, c3 embedding(float, 3) default [1,2,3], c4 TensorArray(floa...
+```
+
+[↑ Back to docs](test_import_default_slt_docs.md)
+
+
+## P
+
+### `pysdk_test_import_default`
+
+```
+statement ok
+COPY test_import_default FROM '/var/infinity/test_data/pysdk_test_import_default.csv' WITH ( DELIMITER ',', FORMAT CSV );
+
+```
+
+[↑ Back to docs](test_import_default_slt_docs.md)
+
+
+## Q
+
+### `query`
+
+```
+
+query I
+SELECT * FROM test_import_default;
+```
+
+[↑ Back to docs](test_import_default_slt_docs.md)
+
+
+## S
+
+### `SELECT`
+
+```
+query I
+SELECT * FROM test_import_default;
+----
+```
+
+[↑ Back to docs](test_import_default_slt_docs.md)
+
+### `statement`
+
+```
+
+statement ok
+DROP TABLE IF EXISTS test_import_default;
+```
+
+[↑ Back to docs](test_import_default_slt_docs.md)
+
+
+## T
+
+### `TABLE`
+
+```
+statement ok
+DROP TABLE IF EXISTS test_import_default;
+
+```
+
+[↑ Back to docs](test_import_default_slt_docs.md)
+
+### `TensorArray`
+
+```
+statement ok
+CREATE TABLE test_import_default (c1 integer default 1, c2 integer default 4, c3 embedding(float, 3) default [1,2,3], c4 TensorArray(floa...
+```
+
+[↑ Back to docs](test_import_default_slt_docs.md)
+
+### `test_data`
+
+```
+statement ok
+COPY test_import_default FROM '/var/infinity/test_data/pysdk_test_import_default.csv' WITH ( DELIMITER ',', FORMAT CSV );
+
+```
+
+[↑ Back to docs](test_import_default_slt_docs.md)
+
+### `test_import_default`
+
+```
+statement ok
+DROP TABLE IF EXISTS test_import_default;
+
+```
+
+[↑ Back to docs](test_import_default_slt_docs.md)
+
+
+## V
+
+### `var`
+
+```
+statement ok
+COPY test_import_default FROM '/var/infinity/test_data/pysdk_test_import_default.csv' WITH ( DELIMITER ',', FORMAT CSV );
+
+```
+
+[↑ Back to docs](test_import_default_slt_docs.md)
+
+
+## W
+
+### `WITH`
+
+```
+statement ok
+COPY test_import_default FROM '/var/infinity/test_data/pysdk_test_import_default.csv' WITH ( DELIMITER ',', FORMAT CSV );
+
+```
+
+[↑ Back to docs](test_import_default_slt_docs.md)
+
+
+---
+*Generated by Repo Book Generator v1.0.0*

@@ -1,0 +1,215 @@
+# Documentation: group_binder_impl.cpp
+
+## File Metadata
+
+- **Path:** `src/planner/binder/group_binder_impl.cpp`
+- **Size:** 6,792 bytes
+- **Lines:** 172
+- **Type:** text
+- **Encoding:** utf-8
+- **MIME Type:** text/x-c++src
+
+## Source Code
+
+```cpp
+// Copyright(C) 2023 InfiniFlow, Inc. All rights reserved.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     https://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+module infinity_core:group_binder.impl;
+
+import :group_binder;
+import :base_expression;
+import :subquery_expression;
+import :bind_context;
+import :function;
+import :expression_binder;
+import :status;
+import :infinity_exception;
+import :function_set;
+import :bind_alias_proxy;
+import :new_catalog;
+import :query_context;
+
+import third_party;
+
+import parsed_expr;
+import constant_expr;
+import column_expr;
+import function_expr;
+import subquery_expr;
+import knn_expr;
+
+namespace infinity {
+
+std::shared_ptr<BaseExpression> GroupBinder::BuildExpression(const ParsedExpr &expr, BindContext *bind_context_ptr, i64 depth, bool root) {
+    std::shared_ptr<BaseExpression> result = nullptr;
+
+    if (depth == 0 && root) {
+        switch (expr.type_) {
+            case ParsedExprType::kConstant: {
+                auto &const_expr = (ConstantExpr &)expr;
+                if (const_expr.literal_type_ == LiteralType::kInteger) {
+                    // Group by the expression of the given index in select list;
+                    // For example: select a, sum(a) from t1 group by 1; # group by a
+                    result = BindConstantExpression(const_expr, bind_context_ptr);
+                }
+                break;
+            }
+            case ParsedExprType::kColumn: {
+                // Group by the column expression.
+                // For example: select a as x from t1 group by x;
+                result = BindColumnReference((ColumnExpr &)expr, bind_context_ptr);
+                break;
+            }
+            default: {
+                LOG_TRACE("Go to bind non-constant and column expression in group binder");
+                break;
+            }
+        }
+    }
+
+    if (result.get() == nullptr) {
+        // Group by expr isn't constant int or column expression same as select list.
+        result = ExpressionBinder::BuildExpression(expr, bind_context_ptr, depth, root);
+    }
+
+    if (root) {
+        std::string expr_name = expr.GetName();
+
+        if (bind_context_ptr->group_index_by_name_.contains(expr_name)) {
+            RecoverableError(Status::SyntaxError(fmt::format("Duplicated group by expression: {}", expr_name)));
+        }
+
+        // Add the group by expression into bind context
+        bind_context_ptr->group_exprs_.emplace_back(result);
+        bind_context_ptr->group_index_by_name_[expr_name] = this->group_by_expr_index;
+    }
+
+    return result;
+}
+
+std::shared_ptr<BaseExpression> GroupBinder::BindColumnReference(const ColumnExpr &expr, BindContext *bind_context_ptr) {
+    // TODO: refactor:
+    // - Check if the column is from base table.
+    // - Check if the column is from an alias of select list expression.
+    // - Check if the column is from outer queries.
+
+    // Either the expr is a column or a alias
+    std::string column_name = expr.GetName();
+
+    // Check if the column is from select list alias
+    if (bind_context_ptr->select_alias2index_.contains(column_name)) {
+        // Save this item is from group by output
+        i64 select_expr_index = bind_context_ptr->select_alias2index_[column_name];
+        bind_context_ptr->select_index_to_group_by_index_[select_expr_index] = this->group_by_expr_index;
+    }
+
+    // Check if the column is from select list column
+    if (bind_context_ptr->select_expr_name2index_.contains(column_name)) {
+        // Save this item is from group by output
+        i64 select_expr_index = bind_context_ptr->select_expr_name2index_[column_name];
+        bind_context_ptr->select_index_to_group_by_index_[select_expr_index] = this->group_by_expr_index;
+    }
+
+    // Bind it anyway.
+    std::shared_ptr<BaseExpression> result = this->Bind(expr, bind_context_ptr, 0, false);
+    return result;
+}
+
+std::shared_ptr<BaseExpression> GroupBinder::BindConstantExpression(const ConstantExpr &expr, BindContext *bind_context_ptr) {
+    if (expr.literal_type_ != LiteralType::kInteger) {
+        UnrecoverableError("Not an integer.");
+    }
+    i64 select_idx = expr.integer_value_;
+
+    std::vector<ParsedExpr *> &expr_array = bind_context_ptr->select_expression_;
+    if (select_idx > static_cast<i64>(expr_array.size()) or select_idx < 1) {
+        RecoverableError(Status::SyntaxError(fmt::format("GROUP BY clause out of range - should be from 1 to {}", expr_array.size())));
+    }
+
+    select_idx -= 1;
+
+    auto &col_expr = static_cast<ColumnExpr &>(*expr_array[select_idx]);
+
+    std::shared_ptr<BaseExpression> result = ExpressionBinder::BuildColExpr(col_expr, bind_context_ptr, 0, false);
+    return result;
+}
+
+std::shared_ptr<BaseExpression> GroupBinder::BuildColExpr(const ColumnExpr &expr, BindContext *bind_context_ptr, i64 depth, bool root) {
+
+    // Check if the column is using an alias from select list.
+    auto result = bind_alias_proxy_->BindAlias(*this, expr, bind_context_ptr, depth, root);
+
+    if (result.get() == nullptr) {
+        result = ExpressionBinder::BuildColExpr(expr, bind_context_ptr, depth, root);
+    }
+
+    return result;
+}
+
+std::shared_ptr<BaseExpression> GroupBinder::BuildFuncExpr(const FunctionExpr &expr, BindContext *bind_context_ptr, i64 depth, bool root) {
+    std::shared_ptr<FunctionSet> function_set_ptr = FunctionSet::GetFunctionSet(query_context_->storage()->new_catalog(), expr);
+    if (function_set_ptr->type_ != FunctionType::kScalar) {
+        RecoverableError(Status::SyntaxError("Only scalar function is supported in group by list."));
+    }
+    return ExpressionBinder::BuildFuncExpr(expr, bind_context_ptr, depth, root);
+}
+
+void GroupBinder::CheckFuncType(FunctionType func_type) const {
+    if (func_type != FunctionType::kScalar) {
+        RecoverableError(Status::SyntaxError("Only scalar function is supported in group by list."));
+    }
+}
+
+std::shared_ptr<SubqueryExpression> GroupBinder::BuildSubquery(const SubqueryExpr &, BindContext *, SubqueryType, i64, bool) {
+    RecoverableError(Status::SyntaxError("Subquery isn't supported in group by list."));
+    return nullptr;
+}
+
+std::shared_ptr<BaseExpression> GroupBinder::BuildKnnExpr(const KnnExpr &, BindContext *, i64, bool) {
+    RecoverableError(Status::SyntaxError("KNN expression isn't supported in group by list"));
+    return nullptr;
+}
+
+} // namespace infinity
+
+```
+
+
+
+## Overview
+
+C/C++ source file with header comments. See source code for implementation details.
+
+## Detailed Analysis
+
+- Contains 2 function definition(s)
+- Contains 20 import/include statement(s)
+
+## Keywords Extracted
+
+Total keywords: 213
+
+See `group_binder_impl_cpp_kw.md` for detailed keyword index.
+
+## Related Files
+
+No explicit file references detected.
+
+## Testing & Usage
+
+Refer to project documentation for usage instructions.
+
+---
+*Generated by Repo Book Generator v1.0.0*

@@ -1,0 +1,345 @@
+# Keywords: generate_util
+
+**Path:** `tools/generate_util`
+**Total Keywords:** 55
+
+---
+
+
+## A
+
+### `all`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+### `and`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+### `append`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+### `astype`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+
+## B
+
+### `break`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+
+## D
+
+### `data`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+### `def`
+
+Found in:
+- [format_data.py](format_data_py_docs.md)
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+### `dist`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+
+## E
+
+### `end`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+
+## F
+
+### `find_topk`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+### `float`
+
+Found in:
+- [format_data.py](format_data_py_docs.md)
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+### `float32`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+### `for`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+### `format`
+
+Found in:
+- [format_data.py](format_data_py_docs.md)
+
+### `format_float`
+
+Found in:
+- [format_data.py](format_data_py_docs.md)
+
+### `format_float1`
+
+Found in:
+- [format_data.py](format_data_py_docs.md)
+
+
+## G
+
+### `generate_sparse_data`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+
+## I
+
+### `import`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+### `indices`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+### `indptr`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+### `int`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+### `int32`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+### `int64`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+
+## K
+
+### `key`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+
+## L
+
+### `lambda`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+### `len`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+### `list`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+
+## M
+
+### `max_col`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+### `max_dim`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+
+## N
+
+### `nnz`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+### `numpy`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+
+## P
+
+### `print`
+
+Found in:
+- [format_data.py](format_data_py_docs.md)
+
+
+## Q
+
+### `qdata`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+### `qindices`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+### `qnnz`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+
+## R
+
+### `random`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+### `range`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+### `return`
+
+Found in:
+- [format_data.py](format_data_py_docs.md)
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+### `reverse`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+### `row_id`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+### `row_n`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+
+## S
+
+### `sample`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+### `sort`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+### `sparse_format_float`
+
+Found in:
+- [format_data.py](format_data_py_docs.md)
+
+### `sparsity`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+### `start`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+### `str`
+
+Found in:
+- [format_data.py](format_data_py_docs.md)
+
+
+## T
+
+### `True`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+### `test_helper_float32_to_chars`
+
+Found in:
+- [format_data.py](format_data_py_docs.md)
+
+### `topk`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+
+## V
+
+### `vdata`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+### `vindices`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+
+## W
+
+### `while`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+
+## Z
+
+### `zeros`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+### `zip`
+
+Found in:
+- [generate_sparse_data.py](generate_sparse_data_py_docs.md)
+
+
+---
+*Generated by Repo Book Generator v1.0.0*

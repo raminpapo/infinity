@@ -1,0 +1,437 @@
+# Keywords Index: hit.cppm
+
+**Source:** `src/common/analyzer/ik/hit.cppm`
+**Total Keywords:** 39
+
+---
+
+
+## B
+
+### `begin`
+
+```
+
+    int begin_ = 0;
+
+```
+
+[↑ Back to docs](hit_cppm_docs.md)
+
+### `begin_`
+
+```
+
+    int begin_ = 0;
+
+```
+
+[↑ Back to docs](hit_cppm_docs.md)
+
+### `bool`
+
+```
+
+    bool IsMatch() const { return (hit_state_ & MATCH) > 0; }
+
+```
+
+[↑ Back to docs](hit_cppm_docs.md)
+
+
+## C
+
+### `class`
+
+```
+
+export class DictSegment;
+export class Hit {
+```
+
+[↑ Back to docs](hit_cppm_docs.md)
+
+### `const`
+
+```
+public:
+    static constexpr int UNMATCH = 0x00000000;
+    static constexpr int MATCH = 0x00000001;
+```
+
+[↑ Back to docs](hit_cppm_docs.md)
+
+### `constexpr`
+
+```
+public:
+    static constexpr int UNMATCH = 0x00000000;
+    static constexpr int MATCH = 0x00000001;
+```
+
+[↑ Back to docs](hit_cppm_docs.md)
+
+
+## D
+
+### `DictSegment`
+
+```
+
+export class DictSegment;
+export class Hit {
+```
+
+[↑ Back to docs](hit_cppm_docs.md)
+
+
+## E
+
+### `end`
+
+```
+
+    int end_ = 0;
+
+```
+
+[↑ Back to docs](hit_cppm_docs.md)
+
+### `end_`
+
+```
+
+    int end_ = 0;
+
+```
+
+[↑ Back to docs](hit_cppm_docs.md)
+
+### `export`
+
+```
+export module infinity_core:hit;
+
+```
+
+[↑ Back to docs](hit_cppm_docs.md)
+
+
+## G
+
+### `GetBegin`
+
+```
+
+    int GetBegin() const { return begin_; }
+
+```
+
+[↑ Back to docs](hit_cppm_docs.md)
+
+### `GetEnd`
+
+```
+
+    int GetEnd() const { return end_; }
+
+```
+
+[↑ Back to docs](hit_cppm_docs.md)
+
+### `GetMatchedDictSegment`
+
+```
+
+    DictSegment *GetMatchedDictSegment() const { return matched_dict_segment_; }
+
+```
+
+[↑ Back to docs](hit_cppm_docs.md)
+
+
+## H
+
+### `Hit`
+
+```
+export class DictSegment;
+export class Hit {
+public:
+```
+
+[↑ Back to docs](hit_cppm_docs.md)
+
+### `hit`
+
+```
+export module infinity_core:hit;
+
+```
+
+[↑ Back to docs](hit_cppm_docs.md)
+
+### `hit_state_`
+
+```
+
+    int hit_state_{UNMATCH};
+
+```
+
+[↑ Back to docs](hit_cppm_docs.md)
+
+
+## I
+
+### `IsMatch`
+
+```
+
+    bool IsMatch() const { return (hit_state_ & MATCH) > 0; }
+
+```
+
+[↑ Back to docs](hit_cppm_docs.md)
+
+### `IsPrefix`
+
+```
+
+    bool IsPrefix() const { return (hit_state_ & PREFIX) > 0; }
+
+```
+
+[↑ Back to docs](hit_cppm_docs.md)
+
+### `IsUnmatch`
+
+```
+
+    bool IsUnmatch() const { return hit_state_ == UNMATCH; }
+
+```
+
+[↑ Back to docs](hit_cppm_docs.md)
+
+### `infinity`
+
+```
+export module infinity_core:hit;
+
+```
+
+[↑ Back to docs](hit_cppm_docs.md)
+
+### `infinity_core`
+
+```
+export module infinity_core:hit;
+
+```
+
+[↑ Back to docs](hit_cppm_docs.md)
+
+### `int`
+
+```
+public:
+    static constexpr int UNMATCH = 0x00000000;
+    static constexpr int MATCH = 0x00000001;
+```
+
+[↑ Back to docs](hit_cppm_docs.md)
+
+
+## M
+
+### `MATCH`
+
+```
+public:
+    static constexpr int UNMATCH = 0x00000000;
+    static constexpr int MATCH = 0x00000001;
+```
+
+[↑ Back to docs](hit_cppm_docs.md)
+
+### `matched_dict_segment_`
+
+```
+
+    DictSegment *matched_dict_segment_ = nullptr;
+
+```
+
+[↑ Back to docs](hit_cppm_docs.md)
+
+### `module`
+
+```
+export module infinity_core:hit;
+
+```
+
+[↑ Back to docs](hit_cppm_docs.md)
+
+
+## N
+
+### `namespace`
+
+```
+
+namespace infinity {
+
+```
+
+[↑ Back to docs](hit_cppm_docs.md)
+
+### `nullptr`
+
+```
+
+    DictSegment *matched_dict_segment_ = nullptr;
+
+```
+
+[↑ Back to docs](hit_cppm_docs.md)
+
+
+## P
+
+### `PREFIX`
+
+```
+    static constexpr int MATCH = 0x00000001;
+    static constexpr int PREFIX = 0x00000010;
+
+```
+
+[↑ Back to docs](hit_cppm_docs.md)
+
+### `public`
+
+```
+export class Hit {
+public:
+    static constexpr int UNMATCH = 0x00000000;
+```
+
+[↑ Back to docs](hit_cppm_docs.md)
+
+
+## R
+
+### `return`
+
+```
+
+    bool IsMatch() const { return (hit_state_ & MATCH) > 0; }
+
+```
+
+[↑ Back to docs](hit_cppm_docs.md)
+
+
+## S
+
+### `SetBegin`
+
+```
+
+    void SetBegin(int begin) { begin_ = begin; }
+
+```
+
+[↑ Back to docs](hit_cppm_docs.md)
+
+### `SetEnd`
+
+```
+
+    void SetEnd(int end) { end_ = end; }
+};
+```
+
+[↑ Back to docs](hit_cppm_docs.md)
+
+### `SetMatch`
+
+```
+
+    void SetMatch() { hit_state_ |= MATCH; }
+
+```
+
+[↑ Back to docs](hit_cppm_docs.md)
+
+### `SetMatchedDictSegment`
+
+```
+
+    void SetMatchedDictSegment(DictSegment *matched_dict_segment_);
+
+```
+
+[↑ Back to docs](hit_cppm_docs.md)
+
+### `SetPrefix`
+
+```
+
+    void SetPrefix() { hit_state_ |= PREFIX; }
+
+```
+
+[↑ Back to docs](hit_cppm_docs.md)
+
+### `SetUnmatch`
+
+```
+
+    void SetUnmatch() { hit_state_ = UNMATCH; }
+
+```
+
+[↑ Back to docs](hit_cppm_docs.md)
+
+### `static`
+
+```
+public:
+    static constexpr int UNMATCH = 0x00000000;
+    static constexpr int MATCH = 0x00000001;
+```
+
+[↑ Back to docs](hit_cppm_docs.md)
+
+
+## U
+
+### `UNMATCH`
+
+```
+public:
+    static constexpr int UNMATCH = 0x00000000;
+    static constexpr int MATCH = 0x00000001;
+```
+
+[↑ Back to docs](hit_cppm_docs.md)
+
+
+## V
+
+### `void`
+
+```
+
+    void SetMatch() { hit_state_ |= MATCH; }
+
+```
+
+[↑ Back to docs](hit_cppm_docs.md)
+
+
+---
+*Generated by Repo Book Generator v1.0.0*

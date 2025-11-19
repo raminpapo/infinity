@@ -1,0 +1,312 @@
+# Keywords Index: test_import_sparse_unsort.slt
+
+**Source:** `test/sql/dml/import/test_import_sparse_unsort.slt`
+**Total Keywords:** 27
+
+---
+
+
+## C
+
+### `COPY`
+
+```
+statement ok
+COPY test_import_sparse FROM '/var/infinity/test_data/sparse_float_unsort.csv' WITH (FORMAT CSV);
+
+```
+
+[↑ Back to docs](test_import_sparse_unsort_slt_docs.md)
+
+### `CREATE`
+
+```
+statement ok
+CREATE TABLE test_import_sparse (col1 INT, col2 SPARSE(DOUBLE, 30000) WITH (sort));
+
+```
+
+[↑ Back to docs](test_import_sparse_unsort_slt_docs.md)
+
+### `CSV`
+
+```
+statement ok
+COPY test_import_sparse FROM '/var/infinity/test_data/sparse_float_unsort.csv' WITH (FORMAT CSV);
+
+```
+
+[↑ Back to docs](test_import_sparse_unsort_slt_docs.md)
+
+### `col1`
+
+```
+statement ok
+CREATE TABLE test_import_sparse (col1 INT, col2 SPARSE(DOUBLE, 30000) WITH (sort));
+
+```
+
+[↑ Back to docs](test_import_sparse_unsort_slt_docs.md)
+
+### `col2`
+
+```
+statement ok
+CREATE TABLE test_import_sparse (col1 INT, col2 SPARSE(DOUBLE, 30000) WITH (sort));
+
+```
+
+[↑ Back to docs](test_import_sparse_unsort_slt_docs.md)
+
+### `csv`
+
+```
+statement ok
+COPY test_import_sparse FROM '/var/infinity/test_data/sparse_float_unsort.csv' WITH (FORMAT CSV);
+
+```
+
+[↑ Back to docs](test_import_sparse_unsort_slt_docs.md)
+
+
+## D
+
+### `DOUBLE`
+
+```
+statement ok
+CREATE TABLE test_import_sparse (col1 INT, col2 SPARSE(DOUBLE, 30000) WITH (sort));
+
+```
+
+[↑ Back to docs](test_import_sparse_unsort_slt_docs.md)
+
+### `DROP`
+
+```
+statement ok
+DROP TABLE IF EXISTS test_import_sparse;
+
+```
+
+[↑ Back to docs](test_import_sparse_unsort_slt_docs.md)
+
+
+## E
+
+### `EXISTS`
+
+```
+statement ok
+DROP TABLE IF EXISTS test_import_sparse;
+
+```
+
+[↑ Back to docs](test_import_sparse_unsort_slt_docs.md)
+
+### `empty`
+
+```
+3 [3000:3.000000,4000:4.000000,5000:5.000000]
+0 (empty)
+
+```
+
+[↑ Back to docs](test_import_sparse_unsort_slt_docs.md)
+
+
+## F
+
+### `FORMAT`
+
+```
+statement ok
+COPY test_import_sparse FROM '/var/infinity/test_data/sparse_float_unsort.csv' WITH (FORMAT CSV);
+
+```
+
+[↑ Back to docs](test_import_sparse_unsort_slt_docs.md)
+
+### `FROM`
+
+```
+statement ok
+COPY test_import_sparse FROM '/var/infinity/test_data/sparse_float_unsort.csv' WITH (FORMAT CSV);
+
+```
+
+[↑ Back to docs](test_import_sparse_unsort_slt_docs.md)
+
+
+## I
+
+### `INT`
+
+```
+statement ok
+CREATE TABLE test_import_sparse (col1 INT, col2 SPARSE(DOUBLE, 30000) WITH (sort));
+
+```
+
+[↑ Back to docs](test_import_sparse_unsort_slt_docs.md)
+
+### `infinity`
+
+```
+statement ok
+COPY test_import_sparse FROM '/var/infinity/test_data/sparse_float_unsort.csv' WITH (FORMAT CSV);
+
+```
+
+[↑ Back to docs](test_import_sparse_unsort_slt_docs.md)
+
+
+## J
+
+### `JSONL`
+
+```
+statement ok
+COPY test_import_sparse FROM '/var/infinity/test_data/sparse_float_unsort.jsonl' WITH (FORMAT JSONL);
+
+```
+
+[↑ Back to docs](test_import_sparse_unsort_slt_docs.md)
+
+### `jsonl`
+
+```
+statement ok
+COPY test_import_sparse FROM '/var/infinity/test_data/sparse_float_unsort.jsonl' WITH (FORMAT JSONL);
+
+```
+
+[↑ Back to docs](test_import_sparse_unsort_slt_docs.md)
+
+
+## Q
+
+### `query`
+
+```
+
+query I
+SELECT * FROM test_import_sparse;
+```
+
+[↑ Back to docs](test_import_sparse_unsort_slt_docs.md)
+
+
+## S
+
+### `SELECT`
+
+```
+query I
+SELECT * FROM test_import_sparse;
+----
+```
+
+[↑ Back to docs](test_import_sparse_unsort_slt_docs.md)
+
+### `SPARSE`
+
+```
+statement ok
+CREATE TABLE test_import_sparse (col1 INT, col2 SPARSE(DOUBLE, 30000) WITH (sort));
+
+```
+
+[↑ Back to docs](test_import_sparse_unsort_slt_docs.md)
+
+### `sort`
+
+```
+statement ok
+CREATE TABLE test_import_sparse (col1 INT, col2 SPARSE(DOUBLE, 30000) WITH (sort));
+
+```
+
+[↑ Back to docs](test_import_sparse_unsort_slt_docs.md)
+
+### `sparse_float_unsort`
+
+```
+statement ok
+COPY test_import_sparse FROM '/var/infinity/test_data/sparse_float_unsort.csv' WITH (FORMAT CSV);
+
+```
+
+[↑ Back to docs](test_import_sparse_unsort_slt_docs.md)
+
+### `statement`
+
+```
+statement ok
+DROP TABLE IF EXISTS test_import_sparse;
+```
+
+[↑ Back to docs](test_import_sparse_unsort_slt_docs.md)
+
+
+## T
+
+### `TABLE`
+
+```
+statement ok
+DROP TABLE IF EXISTS test_import_sparse;
+
+```
+
+[↑ Back to docs](test_import_sparse_unsort_slt_docs.md)
+
+### `test_data`
+
+```
+statement ok
+COPY test_import_sparse FROM '/var/infinity/test_data/sparse_float_unsort.csv' WITH (FORMAT CSV);
+
+```
+
+[↑ Back to docs](test_import_sparse_unsort_slt_docs.md)
+
+### `test_import_sparse`
+
+```
+statement ok
+DROP TABLE IF EXISTS test_import_sparse;
+
+```
+
+[↑ Back to docs](test_import_sparse_unsort_slt_docs.md)
+
+
+## V
+
+### `var`
+
+```
+statement ok
+COPY test_import_sparse FROM '/var/infinity/test_data/sparse_float_unsort.csv' WITH (FORMAT CSV);
+
+```
+
+[↑ Back to docs](test_import_sparse_unsort_slt_docs.md)
+
+
+## W
+
+### `WITH`
+
+```
+statement ok
+CREATE TABLE test_import_sparse (col1 INT, col2 SPARSE(DOUBLE, 30000) WITH (sort));
+
+```
+
+[↑ Back to docs](test_import_sparse_unsort_slt_docs.md)
+
+
+---
+*Generated by Repo Book Generator v1.0.0*

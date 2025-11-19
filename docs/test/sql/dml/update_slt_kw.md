@@ -1,0 +1,455 @@
+# Keywords Index: update.slt
+
+**Source:** `test/sql/dml/update.slt`
+**Total Keywords:** 40
+
+---
+
+
+## B
+
+### `boolean`
+
+```
+statement ok
+CREATE TABLE T2 (c1 boolean, c2 boolean);
+
+```
+
+[↑ Back to docs](update_slt_docs.md)
+
+
+## C
+
+### `CREATE`
+
+```
+statement ok
+CREATE TABLE products (product_no integer, price integer);
+
+```
+
+[↑ Back to docs](update_slt_docs.md)
+
+### `count`
+
+```
+query II
+SELECT count(*) FROM products;
+----
+```
+
+[↑ Back to docs](update_slt_docs.md)
+
+
+## D
+
+### `DROP`
+
+```
+statement ok
+DROP TABLE IF EXISTS products;
+
+```
+
+[↑ Back to docs](update_slt_docs.md)
+
+### `data`
+
+```
+
+# insert data
+query I
+```
+
+[↑ Back to docs](update_slt_docs.md)
+
+### `description`
+
+```
+# name: test/sql/dml/update.slt
+# description: Test update
+# group: [dml, update]
+```
+
+[↑ Back to docs](update_slt_docs.md)
+
+### `dml`
+
+```
+# name: test/sql/dml/update.slt
+# description: Test update
+```
+
+[↑ Back to docs](update_slt_docs.md)
+
+
+## E
+
+### `EXISTS`
+
+```
+statement ok
+DROP TABLE IF EXISTS products;
+
+```
+
+[↑ Back to docs](update_slt_docs.md)
+
+### `error`
+
+```
+
+statement error
+UPDATE t2 SET c1 = 1 WHERE c2 = true;
+```
+
+[↑ Back to docs](update_slt_docs.md)
+
+
+## F
+
+### `FROM`
+
+```
+query II rowsort
+SELECT * FROM products;
+----
+```
+
+[↑ Back to docs](update_slt_docs.md)
+
+
+## G
+
+### `group`
+
+```
+# description: Test update
+# group: [dml, update]
+
+```
+
+[↑ Back to docs](update_slt_docs.md)
+
+
+## I
+
+### `INDEX`
+
+```
+statement ok
+DROP INDEX idx1 ON products;
+
+```
+
+[↑ Back to docs](update_slt_docs.md)
+
+### `INSERT`
+
+```
+query I
+INSERT INTO products VALUES (1, 2), (3, 4);
+----
+```
+
+[↑ Back to docs](update_slt_docs.md)
+
+### `INTO`
+
+```
+query I
+INSERT INTO products VALUES (1, 2), (3, 4);
+----
+```
+
+[↑ Back to docs](update_slt_docs.md)
+
+### `idx1`
+
+```
+statement ok
+CREATE index idx1 on products(product_no);
+
+```
+
+[↑ Back to docs](update_slt_docs.md)
+
+### `index`
+
+```
+statement ok
+CREATE index idx1 on products(product_no);
+
+```
+
+[↑ Back to docs](update_slt_docs.md)
+
+### `insert`
+
+```
+
+# insert data
+query I
+```
+
+[↑ Back to docs](update_slt_docs.md)
+
+### `integer`
+
+```
+statement ok
+CREATE TABLE products (product_no integer, price integer);
+
+```
+
+[↑ Back to docs](update_slt_docs.md)
+
+
+## N
+
+### `name`
+
+```
+# name: test/sql/dml/update.slt
+# description: Test update
+```
+
+[↑ Back to docs](update_slt_docs.md)
+
+
+## O
+
+### `only`
+
+```
+
+# Parse only support
+statement ok
+```
+
+[↑ Back to docs](update_slt_docs.md)
+
+
+## P
+
+### `Parse`
+
+```
+
+# Parse only support
+statement ok
+```
+
+[↑ Back to docs](update_slt_docs.md)
+
+### `price`
+
+```
+statement ok
+CREATE TABLE products (product_no integer, price integer);
+
+```
+
+[↑ Back to docs](update_slt_docs.md)
+
+### `product_no`
+
+```
+statement ok
+CREATE TABLE products (product_no integer, price integer);
+
+```
+
+[↑ Back to docs](update_slt_docs.md)
+
+### `products`
+
+```
+statement ok
+DROP TABLE IF EXISTS products;
+
+```
+
+[↑ Back to docs](update_slt_docs.md)
+
+
+## Q
+
+### `query`
+
+```
+# insert data
+query I
+INSERT INTO products VALUES (1, 2), (3, 4);
+```
+
+[↑ Back to docs](update_slt_docs.md)
+
+
+## R
+
+### `rowsort`
+
+```
+
+query II rowsort
+SELECT * FROM products;
+```
+
+[↑ Back to docs](update_slt_docs.md)
+
+
+## S
+
+### `SELECT`
+
+```
+query II rowsort
+SELECT * FROM products;
+----
+```
+
+[↑ Back to docs](update_slt_docs.md)
+
+### `SET`
+
+```
+statement ok
+UPDATE products SET price=100 WHERE product_no = 3;
+
+```
+
+[↑ Back to docs](update_slt_docs.md)
+
+### `slt`
+
+```
+# name: test/sql/dml/update.slt
+# description: Test update
+```
+
+[↑ Back to docs](update_slt_docs.md)
+
+### `sql`
+
+```
+# name: test/sql/dml/update.slt
+# description: Test update
+```
+
+[↑ Back to docs](update_slt_docs.md)
+
+### `statement`
+
+```
+
+statement ok
+DROP TABLE IF EXISTS products;
+```
+
+[↑ Back to docs](update_slt_docs.md)
+
+### `support`
+
+```
+
+# Parse only support
+statement ok
+```
+
+[↑ Back to docs](update_slt_docs.md)
+
+
+## T
+
+### `TABLE`
+
+```
+statement ok
+DROP TABLE IF EXISTS products;
+
+```
+
+[↑ Back to docs](update_slt_docs.md)
+
+### `Test`
+
+```
+# name: test/sql/dml/update.slt
+# description: Test update
+# group: [dml, update]
+```
+
+[↑ Back to docs](update_slt_docs.md)
+
+### `test`
+
+```
+# name: test/sql/dml/update.slt
+# description: Test update
+```
+
+[↑ Back to docs](update_slt_docs.md)
+
+### `true`
+
+```
+statement error
+UPDATE t2 SET c1 = 1 WHERE c2 = true;
+
+```
+
+[↑ Back to docs](update_slt_docs.md)
+
+
+## U
+
+### `UPDATE`
+
+```
+statement ok
+UPDATE products SET price=100 WHERE product_no = 3;
+
+```
+
+[↑ Back to docs](update_slt_docs.md)
+
+### `update`
+
+```
+# name: test/sql/dml/update.slt
+# description: Test update
+```
+
+[↑ Back to docs](update_slt_docs.md)
+
+
+## V
+
+### `VALUES`
+
+```
+query I
+INSERT INTO products VALUES (1, 2), (3, 4);
+----
+```
+
+[↑ Back to docs](update_slt_docs.md)
+
+
+## W
+
+### `WHERE`
+
+```
+statement ok
+UPDATE products SET price=100 WHERE product_no = 3;
+
+```
+
+[↑ Back to docs](update_slt_docs.md)
+
+
+---
+*Generated by Repo Book Generator v1.0.0*

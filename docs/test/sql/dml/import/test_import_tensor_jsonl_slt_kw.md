@@ -1,0 +1,295 @@
+# Keywords Index: test_import_tensor_jsonl.slt
+
+**Source:** `test/sql/dml/import/test_import_tensor_jsonl.slt`
+**Total Keywords:** 26
+
+---
+
+
+## C
+
+### `COPY`
+
+```
+statement ok
+COPY test_import_tensor_jsonl FROM '/var/infinity/test_data/test_tensor.jsonl' WITH (FORMAT JSONL);
+
+```
+
+[↑ Back to docs](test_import_tensor_jsonl_slt_docs.md)
+
+### `CREATE`
+
+```
+statement ok
+CREATE TABLE test_import_tensor_jsonl (c1 INT, c2 TENSOR (FLOAT, 3), c3 TENSORARRAY (FLOAT, 2), c4 TENSOR (int, 3) DEFAULT [[1.0, 2.0, 3....
+```
+
+[↑ Back to docs](test_import_tensor_jsonl_slt_docs.md)
+
+### `count`
+
+```
+query III
+SELECT count(*) FROM test_import_tensor_jsonl;
+----
+```
+
+[↑ Back to docs](test_import_tensor_jsonl_slt_docs.md)
+
+
+## D
+
+### `DEFAULT`
+
+```
+statement ok
+CREATE TABLE test_import_tensor_jsonl (c1 INT, c2 TENSOR (FLOAT, 3), c3 TENSORARRAY (FLOAT, 2), c4 TENSOR (int, 3) DEFAULT [[1.0, 2.0, 3....
+```
+
+[↑ Back to docs](test_import_tensor_jsonl_slt_docs.md)
+
+### `DROP`
+
+```
+statement ok
+DROP TABLE IF EXISTS test_import_tensor_jsonl;
+
+```
+
+[↑ Back to docs](test_import_tensor_jsonl_slt_docs.md)
+
+
+## E
+
+### `EXISTS`
+
+```
+statement ok
+DROP TABLE IF EXISTS test_import_tensor_jsonl;
+
+```
+
+[↑ Back to docs](test_import_tensor_jsonl_slt_docs.md)
+
+
+## F
+
+### `FLOAT`
+
+```
+statement ok
+CREATE TABLE test_import_tensor_jsonl (c1 INT, c2 TENSOR (FLOAT, 3), c3 TENSORARRAY (FLOAT, 2), c4 TENSOR (int, 3) DEFAULT [[1.0, 2.0, 3....
+```
+
+[↑ Back to docs](test_import_tensor_jsonl_slt_docs.md)
+
+### `FORMAT`
+
+```
+statement ok
+COPY test_import_tensor_jsonl FROM '/var/infinity/test_data/test_tensor.jsonl' WITH (FORMAT JSONL);
+
+```
+
+[↑ Back to docs](test_import_tensor_jsonl_slt_docs.md)
+
+### `FROM`
+
+```
+statement ok
+COPY test_import_tensor_jsonl FROM '/var/infinity/test_data/test_tensor.jsonl' WITH (FORMAT JSONL);
+
+```
+
+[↑ Back to docs](test_import_tensor_jsonl_slt_docs.md)
+
+
+## I
+
+### `III`
+
+```
+
+query III
+SELECT * FROM test_import_tensor_jsonl;
+```
+
+[↑ Back to docs](test_import_tensor_jsonl_slt_docs.md)
+
+### `INT`
+
+```
+statement ok
+CREATE TABLE test_import_tensor_jsonl (c1 INT, c2 TENSOR (FLOAT, 3), c3 TENSORARRAY (FLOAT, 2), c4 TENSOR (int, 3) DEFAULT [[1.0, 2.0, 3....
+```
+
+[↑ Back to docs](test_import_tensor_jsonl_slt_docs.md)
+
+### `infinity`
+
+```
+statement ok
+COPY test_import_tensor_jsonl FROM '/var/infinity/test_data/test_tensor.jsonl' WITH (FORMAT JSONL);
+
+```
+
+[↑ Back to docs](test_import_tensor_jsonl_slt_docs.md)
+
+### `int`
+
+```
+statement ok
+CREATE TABLE test_import_tensor_jsonl (c1 INT, c2 TENSOR (FLOAT, 3), c3 TENSORARRAY (FLOAT, 2), c4 TENSOR (int, 3) DEFAULT [[1.0, 2.0, 3....
+```
+
+[↑ Back to docs](test_import_tensor_jsonl_slt_docs.md)
+
+
+## J
+
+### `JSONL`
+
+```
+statement ok
+COPY test_import_tensor_jsonl FROM '/var/infinity/test_data/test_tensor.jsonl' WITH (FORMAT JSONL);
+
+```
+
+[↑ Back to docs](test_import_tensor_jsonl_slt_docs.md)
+
+### `jsonl`
+
+```
+statement ok
+DROP TABLE IF EXISTS test_import_tensor_jsonl;
+
+```
+
+[↑ Back to docs](test_import_tensor_jsonl_slt_docs.md)
+
+
+## Q
+
+### `query`
+
+```
+
+query III
+SELECT * FROM test_import_tensor_jsonl;
+```
+
+[↑ Back to docs](test_import_tensor_jsonl_slt_docs.md)
+
+
+## S
+
+### `SELECT`
+
+```
+query III
+SELECT * FROM test_import_tensor_jsonl;
+----
+```
+
+[↑ Back to docs](test_import_tensor_jsonl_slt_docs.md)
+
+### `statement`
+
+```
+statement ok
+DROP TABLE IF EXISTS test_import_tensor_jsonl;
+```
+
+[↑ Back to docs](test_import_tensor_jsonl_slt_docs.md)
+
+
+## T
+
+### `TABLE`
+
+```
+statement ok
+DROP TABLE IF EXISTS test_import_tensor_jsonl;
+
+```
+
+[↑ Back to docs](test_import_tensor_jsonl_slt_docs.md)
+
+### `TENSOR`
+
+```
+statement ok
+CREATE TABLE test_import_tensor_jsonl (c1 INT, c2 TENSOR (FLOAT, 3), c3 TENSORARRAY (FLOAT, 2), c4 TENSOR (int, 3) DEFAULT [[1.0, 2.0, 3....
+```
+
+[↑ Back to docs](test_import_tensor_jsonl_slt_docs.md)
+
+### `TENSORARRAY`
+
+```
+statement ok
+CREATE TABLE test_import_tensor_jsonl (c1 INT, c2 TENSOR (FLOAT, 3), c3 TENSORARRAY (FLOAT, 2), c4 TENSOR (int, 3) DEFAULT [[1.0, 2.0, 3....
+```
+
+[↑ Back to docs](test_import_tensor_jsonl_slt_docs.md)
+
+### `test_data`
+
+```
+statement ok
+COPY test_import_tensor_jsonl FROM '/var/infinity/test_data/test_tensor.jsonl' WITH (FORMAT JSONL);
+
+```
+
+[↑ Back to docs](test_import_tensor_jsonl_slt_docs.md)
+
+### `test_import_tensor_jsonl`
+
+```
+statement ok
+DROP TABLE IF EXISTS test_import_tensor_jsonl;
+
+```
+
+[↑ Back to docs](test_import_tensor_jsonl_slt_docs.md)
+
+### `test_tensor`
+
+```
+statement ok
+COPY test_import_tensor_jsonl FROM '/var/infinity/test_data/test_tensor.jsonl' WITH (FORMAT JSONL);
+
+```
+
+[↑ Back to docs](test_import_tensor_jsonl_slt_docs.md)
+
+
+## V
+
+### `var`
+
+```
+statement ok
+COPY test_import_tensor_jsonl FROM '/var/infinity/test_data/test_tensor.jsonl' WITH (FORMAT JSONL);
+
+```
+
+[↑ Back to docs](test_import_tensor_jsonl_slt_docs.md)
+
+
+## W
+
+### `WITH`
+
+```
+statement ok
+COPY test_import_tensor_jsonl FROM '/var/infinity/test_data/test_tensor.jsonl' WITH (FORMAT JSONL);
+
+```
+
+[↑ Back to docs](test_import_tensor_jsonl_slt_docs.md)
+
+
+---
+*Generated by Repo Book Generator v1.0.0*
